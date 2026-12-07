@@ -1,0 +1,30 @@
+<?php
+
+// Rich-text editor toolbar (admin + dashboards): resources/views/components/rich-text.blade.php
+return [
+    'toolbar' => 'Text formatting',
+    'block' => 'Text style',
+    'paragraph' => 'Paragraph',
+    'h2' => 'Heading 2',
+    'h3' => 'Heading 3',
+    'h4' => 'Heading 4',
+    'bold' => 'Bold',
+    'italic' => 'Italic',
+    'bullet_list' => 'Bulleted list',
+    'ordered_list' => 'Numbered list',
+    'blockquote' => 'Quote',
+    'link' => 'Link',
+    'clear' => 'Clear formatting',
+    'undo' => 'Undo',
+    'redo' => 'Redo',
+    'link_url' => 'Link address',
+    'link_placeholder' => 'https://… or email',
+    'link_new_tab' => 'Open in a new tab',
+    'link_apply' => 'Apply',
+    'link_remove' => 'Remove',
+    'link_cancel' => 'Cancel',
+    'link_invalid' => 'Only http(s):// addresses or email addresses are allowed.',
+    'chars' => 'characters',
+    'loading' => 'Loading editor…',
+    'failed' => 'The editor could not load; you can type HTML directly.',
+];

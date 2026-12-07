@@ -1,0 +1,53 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.7 375dc00a",
+ "osm3s": {
+  "timestamp_osm_base": "2026-11-29T10:12:03Z",
+  "timestamp_areas_base": "2026-11-29T09:41:11Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "way",
+   "id": 11001,
+   "tags": {
+    "boundary": "protected_area",
+    "name": "Εθνικός Δρυμός Πάρνηθας",
+    "name:en": "Parnitha National Park",
+    "protect_class": "2",
+    "designation": "national_park",
+    "wikidata": "Q1324011"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 11002,
+   "tags": {
+    "type": "multipolygon",
+    "boundary": "protected_area",
+    "name": "Όρος Πάρνηθα (Natura 2000)",
+    "protect_class": "4",
+    "designation": "Natura 2000 SAC"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 11003,
+   "tags": {
+    "type": "multipolygon",
+    "leisure": "nature_reserve",
+    "name": "Υγρότοπος Σχινιά",
+    "name:en": "Schinias wetland"
+   }
+  },
+  {
+   "type": "way",
+   "id": 11004,
+   "tags": {
+    "boundary": "protected_area",
+    "protect_class": "22",
+    "name": "Αρχαιολογικός χώρος"
+   }
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* ---- Admin panel (/admin) ---------------------------------------------- */
+@custom-variant dark (&:where(.dark, .dark *));
+
+[x-cloak] {
+    display: none !important;
+}
+
+@layer components {
+    .a-input {
+        @apply block w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 shadow-xs placeholder:text-zinc-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none disabled:bg-zinc-100 disabled:text-zinc-500;
+    }
+    .a-label {
+        @apply mb-1 block text-sm font-medium text-zinc-700;
+    }
+    .a-help {
+        @apply mt-1 text-xs text-zinc-500;
+    }
+    .a-error {
+        @apply mt-1 text-xs font-medium text-red-600;
+    }
+    .a-card {
+        @apply rounded-lg border border-zinc-200 bg-white shadow-xs;
+    }
+    .a-btn {
+        @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm font-medium whitespace-nowrap text-zinc-700 shadow-xs transition hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+    .a-btn-primary {
+        @apply border-emerald-700 bg-emerald-700 text-white hover:bg-emerald-800;
+    }
+    .a-btn-danger {
+        @apply border-red-600 bg-red-600 text-white hover:bg-red-700;
+    }
+    .a-btn-sm {
+        @apply px-2 py-1 text-xs;
+    }
+    .a-badge {
+        @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium;
+    }
+    .a-prose p {
+        @apply mb-2;
+    }
+}

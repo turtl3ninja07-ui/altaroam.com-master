@@ -1,0 +1,36 @@
+<?php
+
+return [
+    'title' => 'REFUGES',
+    'kicker' => 'ALTA ROAM',
+    'hero_title' => 'Refuges<br>of Greece',
+    'hero_title_region' => 'Refuges in<br>:region',
+    'hero_text' => 'Find staffed and unstaffed mountain refuges by mountain, region and altitude.',
+    'description' => 'Find staffed and unstaffed mountain refuges in Greece by mountain, region and altitude.',
+    'all_regions' => 'ALL REGIONS',
+    'verified_label' => 'Verified source',
+    'verified_source' => 'Data from the Hellenic Federation of Mountaineering & Climbing',
+    'found' => '<strong>:count</strong> refuges found',
+    'beds' => ':beds beds',
+    'elevation' => ':m m',
+    'empty' => 'No refuges found.',
+    'empty_region' => 'No refuges found in this region.',
+    'pagination' => 'Refuge pages',
+
+    // Detail page
+    'back' => 'All refuges',
+    'detail_description' => ':title — mountain refuge on :mountain (:region). Altitude, beds and contact details.',
+    'facts' => 'Refuge details',
+    'mountain' => 'Mountain',
+    'region' => 'Region',
+    'location' => 'Location',
+    'altitude' => 'Altitude',
+    'capacity' => 'Beds',
+    'status' => 'Status',
+    'contact' => 'Contact',
+    'phone' => 'Phone',
+    'contact_note' => 'Contact the operator before your climb to check availability, bookings and whether the refuge is open.',
+    'other_in_region' => 'Other refuges in this region',
+    'all_in_region' => 'All refuges · :region',
+    'other_empty' => 'There are no other refuges in this region.',
+];

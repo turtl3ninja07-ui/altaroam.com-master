@@ -1,0 +1,6 @@
+body.home .ar-block-header{position:absolute;top:0;left:0;width:100%;box-sizing:border-box;background:rgba(6,20,29,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.ar-block-header-inner{min-height:72px}
+.ar-block-header .wp-block-site-logo img{max-height:64px;width:auto}
+.ar-block-header .wp-block-navigation__container{gap:34px}
+.ar-block-header .wp-block-button__link{border-radius:4px;padding:15px 23px;background:#ff6b00}
+@media(max-width:1100px){.ar-block-header .wp-block-navigation__container{gap:18px}.ar-block-header .wp-block-site-logo img{max-width:210px}}

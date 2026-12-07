@@ -1,0 +1,117 @@
+    .ar-auth-popup {
+      position: fixed;
+      inset: 0;
+      z-index: 9999999;
+      display: none;
+    }
+
+    .ar-auth-popup.is-open {
+      display: block;
+    }
+
+    .ar-auth-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(8px);
+    }
+
+    .ar-auth-box {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(92vw, 430px);
+      transform: translate(-50%, -50%);
+      background: #0b1d2a;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 22px;
+      padding: 34px;
+      color: #f7f4ef;
+      box-shadow: 0 35px 90px rgba(0,0,0,0.55);
+    }
+
+    .ar-auth-close {
+      position: absolute;
+      right: 18px;
+      top: 14px;
+      background: transparent;
+      border: 0;
+      color: #fff;
+      font-size: 30px;
+      cursor: pointer;
+    }
+
+    .ar-auth-kicker {
+      color: #ff6b00;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+    }
+
+    .ar-auth-box h2 {
+      color: #fff;
+      margin: 10px 0 10px;
+      font-size: 28px;
+    }
+
+    .ar-auth-box p {
+      color: rgba(255,255,255,0.72);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .ar-auth-box label {
+      color: #fff;
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .ar-auth-box input[type="text"],
+    .ar-auth-box input[type="email"],
+    .ar-auth-box input[type="password"] {
+      width: 100%;
+      background: rgba(255,255,255,0.06) !important;
+      border: 1px solid rgba(255,255,255,0.16) !important;
+      color: #fff !important;
+      border-radius: 12px !important;
+      padding: 13px 14px !important;
+      margin-bottom: 14px !important;
+    }
+
+    .ar-auth-box input[type="submit"],
+    .ar-auth-box button[type="submit"] {
+      width: 100%;
+      background: #ff6b00 !important;
+      color: #fff !important;
+      border: 0 !important;
+      border-radius: 999px !important;
+      padding: 14px 20px !important;
+      font-weight: 900 !important;
+      cursor: pointer;
+      margin-top: 12px !important;
+    }
+
+    .ar-auth-switch {
+      display: block;
+      margin-top: 18px;
+      color: #ff6b00;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .ar-auth-error {
+      margin-bottom: 18px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: rgba(255,74,74,.15);
+      border: 1px solid rgba(255,74,74,.35);
+      color: #ffb4b4;
+      font-weight: 700;
+    }
+
+    body.ar-auth-open {
+      overflow: hidden;
+    }

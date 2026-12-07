@@ -1,0 +1,2423 @@
+[
+  {
+    "type": "route",
+    "id": 1439,
+    "fields": {
+      "duration_raw": {
+        "source": "3",
+        "source_hash": "4e07408562bedb8b",
+        "translation": "3"
+      },
+      "elevation_raw": {
+        "source": "900",
+        "source_hash": "bdc5d8a48c238979",
+        "translation": "900"
+      },
+      "difficulty_raw": {
+        "source": "Μεσαίο",
+        "source_hash": "282b4b26af166a7f",
+        "translation": "Moderate"
+      },
+      "distance_raw": {
+        "source": "5.60",
+        "source_hash": "3ec31ea24316aa59",
+        "translation": "5.60"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "id": 2987,
+    "fields": {
+      "duration_raw": {
+        "source": "5,2",
+        "source_hash": "65d3cef3dadb5e6f",
+        "translation": "5,2"
+      },
+      "elevation_raw": {
+        "source": "533",
+        "source_hash": "fb8a0d2da8683cec",
+        "translation": "533"
+      },
+      "difficulty_raw": {
+        "source": "Εύκολο",
+        "source_hash": "e91f41da7514e157",
+        "translation": "Easy"
+      },
+      "distance_raw": {
+        "source": "11.1",
+        "source_hash": "88deca7b25b0b1ab",
+        "translation": "11.1"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "id": 3086,
+    "fields": {
+      "duration_raw": {
+        "source": "5 μέρες",
+        "source_hash": "cf7c593ab7b8ce16",
+        "translation": "5 days"
+      },
+      "elevation_raw": {
+        "source": "+-",
+        "source_hash": "6592726271b3e6bc",
+        "translation": "+-"
+      },
+      "difficulty_raw": {
+        "source": "Εύκολο",
+        "source_hash": "e91f41da7514e157",
+        "translation": "Easy"
+      },
+      "distance_raw": {
+        "source": "0",
+        "source_hash": "5feceb66ffc86f38",
+        "translation": "0"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "id": 3093,
+    "fields": {
+      "difficulty_raw": {
+        "source": "Εύκολο",
+        "source_hash": "e91f41da7514e157",
+        "translation": "Easy"
+      },
+      "distance_raw": {
+        "source": "6.83",
+        "source_hash": "dcb2b40c86109252",
+        "translation": "6.83"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "id": 3137,
+    "fields": {
+      "duration_raw": {
+        "source": "4-+",
+        "source_hash": "e96a8ab15baaa322",
+        "translation": "4-+"
+      },
+      "difficulty_raw": {
+        "source": "Εύκολο",
+        "source_hash": "e91f41da7514e157",
+        "translation": "Easy"
+      },
+      "distance_raw": {
+        "source": "9",
+        "source_hash": "19581e27de7ced00",
+        "translation": "9"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "id": 3236,
+    "fields": {
+      "duration_raw": {
+        "source": "5 ώρες",
+        "source_hash": "78b66158a858811e",
+        "translation": "5 hours"
+      },
+      "elevation_raw": {
+        "source": "1300+",
+        "source_hash": "5a54d594eef4e4d8",
+        "translation": "1300+"
+      },
+      "difficulty_raw": {
+        "source": "Εύκολο",
+        "source_hash": "e91f41da7514e157",
+        "translation": "Easy"
+      },
+      "distance_raw": {
+        "source": "23 km",
+        "source_hash": "1be96c2d2bc1d714",
+        "translation": "23 km"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "id": 3256,
+    "fields": {
+      "duration_raw": {
+        "source": "1:20",
+        "source_hash": "6f9f79f8f6cbaf60",
+        "translation": "1:20"
+      },
+      "difficulty_raw": {
+        "source": "Εύκολο",
+        "source_hash": "e91f41da7514e157",
+        "translation": "Easy"
+      },
+      "distance_raw": {
+        "source": "3.2",
+        "source_hash": "3135d2d71bff77be",
+        "translation": "3.2"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "id": 3276,
+    "fields": {
+      "duration_raw": {
+        "source": "2 ώρες 59 λεπτά",
+        "source_hash": "9584119c6dff437c",
+        "translation": "2 hours 59 minutes"
+      },
+      "difficulty_raw": {
+        "source": "Εύκολο",
+        "source_hash": "e91f41da7514e157",
+        "translation": "Easy"
+      },
+      "distance_raw": {
+        "source": "10.04 km",
+        "source_hash": "9e67f05b20964793",
+        "translation": "10.04 km"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "id": 3277,
+    "fields": {
+      "duration_raw": {
+        "source": "2 ώρες 27 λεπτά",
+        "source_hash": "7be52954ada88c5b",
+        "translation": "2 hours 27 minutes"
+      },
+      "elevation_raw": {
+        "source": "+302 m",
+        "source_hash": "8f91c4c9b751c660",
+        "translation": "+302 m"
+      },
+      "difficulty_raw": {
+        "source": "Εύκολο",
+        "source_hash": "e91f41da7514e157",
+        "translation": "Easy"
+      },
+      "distance_raw": {
+        "source": "9.46 km",
+        "source_hash": "c3db1d65f4d36f78",
+        "translation": "9.46 km"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "id": 3287,
+    "fields": {
+      "duration_raw": {
+        "source": "5 ώρες",
+        "source_hash": "78b66158a858811e",
+        "translation": "5 hours"
+      },
+      "elevation_raw": {
+        "source": "+960",
+        "source_hash": "cd92f736d77cf73a",
+        "translation": "+960"
+      },
+      "difficulty_raw": {
+        "source": "Μεσαίο",
+        "source_hash": "282b4b26af166a7f",
+        "translation": "Moderate"
+      },
+      "distance_raw": {
+        "source": "12,4",
+        "source_hash": "88695b3f1e620389",
+        "translation": "12.4"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "id": 3295,
+    "fields": {
+      "duration_raw": {
+        "source": "6:30",
+        "source_hash": "3fae676c1305f732",
+        "translation": "6:30"
+      },
+      "elevation_raw": {
+        "source": "857m",
+        "source_hash": "788694871717d7c3",
+        "translation": "857m"
+      },
+      "difficulty_raw": {
+        "source": "Μεσαίο",
+        "source_hash": "282b4b26af166a7f",
+        "translation": "Moderate"
+      },
+      "distance_raw": {
+        "source": "11km",
+        "source_hash": "4d3a30073a8e168c",
+        "translation": "11km"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "id": 3401,
+    "fields": {
+      "duration_raw": {
+        "source": "9 ώρες",
+        "source_hash": "51817b82081e7057",
+        "translation": "9 hours"
+      },
+      "elevation_raw": {
+        "source": "+1000, -1490",
+        "source_hash": "3c2c0ff2e3badd3d",
+        "translation": "+1000, -1490"
+      },
+      "difficulty_raw": {
+        "source": "Δύσκολο",
+        "source_hash": "bfdda40209991d4b",
+        "translation": "Hard"
+      },
+      "distance_raw": {
+        "source": "14.8 χιλιόμετρα",
+        "source_hash": "47173c4e2373ebcf",
+        "translation": "14.8 km"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "id": 3414,
+    "fields": {
+      "duration_raw": {
+        "source": "2 ώρες 35 λεπτά",
+        "source_hash": "910453e04aba5503",
+        "translation": "2 hours 35 minutes"
+      },
+      "difficulty_raw": {
+        "source": "Εύκολο",
+        "source_hash": "e91f41da7514e157",
+        "translation": "Easy"
+      },
+      "distance_raw": {
+        "source": "9.98",
+        "source_hash": "9d3d7fa027b49808",
+        "translation": "9.98"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "id": 3438,
+    "fields": {
+      "difficulty_raw": {
+        "source": "Εύκολο",
+        "source_hash": "e91f41da7514e157",
+        "translation": "Easy"
+      },
+      "distance_raw": {
+        "source": "18",
+        "source_hash": "4ec9599fc203d176",
+        "translation": "18"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "id": 3448,
+    "fields": {
+      "duration_raw": {
+        "source": "4",
+        "source_hash": "4b227777d4dd1fc6",
+        "translation": "4"
+      },
+      "elevation_raw": {
+        "source": "700",
+        "source_hash": "99ee50221221864d",
+        "translation": "700"
+      },
+      "distance_raw": {
+        "source": "11,5",
+        "source_hash": "890d341808221bb0",
+        "translation": "11.5"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "id": 3453,
+    "fields": {
+      "duration_raw": {
+        "source": "1.5",
+        "source_hash": "9f29a130438b8117",
+        "translation": "1.5"
+      },
+      "elevation_raw": {
+        "source": "+50",
+        "source_hash": "2a0814dab0ffc303",
+        "translation": "+50"
+      },
+      "difficulty_raw": {
+        "source": "Εύκολο",
+        "source_hash": "e91f41da7514e157",
+        "translation": "Easy"
+      },
+      "distance_raw": {
+        "source": "4km",
+        "source_hash": "531c503f93553ed8",
+        "translation": "4km"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "id": 3617,
+    "fields": {
+      "duration_raw": {
+        "source": "6 ημέρες",
+        "source_hash": "1239773eddae8888",
+        "translation": "6 days"
+      },
+      "elevation_raw": {
+        "source": "+3.935",
+        "source_hash": "d4fde5d804f2207c",
+        "translation": "+3,935"
+      },
+      "difficulty_raw": {
+        "source": "Δύσκολο",
+        "source_hash": "bfdda40209991d4b",
+        "translation": "Hard"
+      },
+      "distance_raw": {
+        "source": "80",
+        "source_hash": "48449a14a4ff7d79",
+        "translation": "80"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "id": 3663,
+    "fields": {
+      "elevation_raw": {
+        "source": "+555 m",
+        "source_hash": "dc23473fe6d279fe",
+        "translation": "+555 m"
+      },
+      "difficulty_raw": {
+        "source": "Δύσκολο",
+        "source_hash": "bfdda40209991d4b",
+        "translation": "Hard"
+      },
+      "distance_raw": {
+        "source": "41 km",
+        "source_hash": "c3b78d44524d4ea8",
+        "translation": "41 km"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "id": 3673,
+    "fields": {
+      "duration_raw": {
+        "source": "27:30 λεπτά καθαρού χρόνου · 5–8 ημέρες",
+        "source_hash": "ab9220b66712441a",
+        "translation": "27:30 net walking time · 5–8 days"
+      },
+      "elevation_raw": {
+        "source": "Ανάβαση 4.400 m · Κατάβαση 4.200 m · Υψόμετρο 420–1.550 m",
+        "source_hash": "793057a175d886f2",
+        "translation": "Ascent 4,400 m · Descent 4,200 m · Altitude 420–1,550 m"
+      },
+      "difficulty_raw": {
+        "source": "Μεσαίο",
+        "source_hash": "282b4b26af166a7f",
+        "translation": "Moderate"
+      },
+      "parking_name": {
+        "source": "Στεμνίτσα — αφετηρία Menalon Trail",
+        "source_hash": "e38f9d2764b69efa",
+        "translation": "Stemnitsa — Menalon Trail start"
+      },
+      "last_car_point": {
+        "source": "Στεμνίτσα",
+        "source_hash": "72134dcedb890886",
+        "translation": "Stemnitsa"
+      },
+      "access_type": {
+        "source": "Οδική πρόσβαση στη Στεμνίτσα · γραμμική πολυήμερη διάσχιση",
+        "source_hash": "2c60ed52cc264c20",
+        "translation": "Road access to Stemnitsa · linear multi-day traverse"
+      },
+      "access_road": {
+        "source": "Ασφαλτοστρωμένη πρόσβαση στα χωριά",
+        "source_hash": "f0f667e9cee51961",
+        "translation": "Paved road access to the villages"
+      },
+      "distance_raw": {
+        "source": "75,2 km",
+        "source_hash": "057d595a2758d9d4",
+        "translation": "75.2 km"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "id": 3675,
+    "fields": {
+      "duration_raw": {
+        "source": "36:30 λεπτά–42",
+        "source_hash": "4434dc015d42080a",
+        "translation": "36:30–42 hours"
+      },
+      "elevation_raw": {
+        "source": "≈ +5.777 / −5.876 (υπολογισμός GPX)",
+        "source_hash": "fefa672f37dd824d",
+        "translation": "≈ +5,777 / −5,876 (GPX calculation)"
+      },
+      "difficulty_raw": {
+        "source": "Δύσκολο",
+        "source_hash": "bfdda40209991d4b",
+        "translation": "Hard"
+      },
+      "parking_name": {
+        "source": "Φρουσαίοι — αφετηρία Andros Route",
+        "source_hash": "53eb3b3468e2df9a",
+        "translation": "Frousaioi — Andros Route start"
+      },
+      "last_car_point": {
+        "source": "Φρουσαίοι",
+        "source_hash": "55f258a8b45bdbc4",
+        "translation": "Frousaioi"
+      },
+      "access_type": {
+        "source": "Οδική μεταφορά προς Φρουσαίους · γραμμική πολυήμερη διάσχιση",
+        "source_hash": "3fdc755f4d6c01b3",
+        "translation": "Road transfer to Frousaioi · linear multi-day traverse"
+      },
+      "access_road": {
+        "source": "Πρόσβαση μέσω του οδικού δικτύου της Άνδρου· απαιτείται έλεγχος δρομολογίων ή ταξί",
+        "source_hash": "c929b05ab492dd75",
+        "translation": "Access via the Andros road network; check bus timetables or take a taxi"
+      },
+      "distance_raw": {
+        "source": "100",
+        "source_hash": "ad57366865126e55",
+        "translation": "100"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2489,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Φ. τηλ. 210-3807093",
+        "source_hash": "b3c3de9004cf65ec",
+        "translation": "EOF tel. 210-3807093"
+      },
+      "region_name": {
+        "source": "Πελοπόννησος",
+        "source_hash": "bab1a64a791ce043",
+        "translation": "Peloponnese"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2490,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Ο.Α τηλ: 2103645904",
+        "source_hash": "631ecf67b6da070e",
+        "translation": "EOOA tel: 2103645904"
+      },
+      "region_name": {
+        "source": "Πελοπόννησος",
+        "source_hash": "bab1a64a791ce043",
+        "translation": "Peloponnese"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2491,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Κορίνθου τηλ. 27410-29970 & 6974497107",
+        "source_hash": "d858a51e3d609ebe",
+        "translation": "EOS Korinthos tel. 27410-29970 & 6974497107"
+      },
+      "region_name": {
+        "source": "Πελοπόννησος",
+        "source_hash": "bab1a64a791ce043",
+        "translation": "Peloponnese"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2492,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Τρίπολης τηλ. 2710-232243",
+        "source_hash": "9cc09eb30544bb14",
+        "translation": "EOS Tripoli tel. 2710-232243"
+      },
+      "region_name": {
+        "source": "Πελοπόννησος",
+        "source_hash": "bab1a64a791ce043",
+        "translation": "Peloponnese"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2493,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Πατρών τηλ. 2610-273912",
+        "source_hash": "978b349aeea46977",
+        "translation": "EOS Patras tel. 2610-273912"
+      },
+      "region_name": {
+        "source": "Πελοπόννησος",
+        "source_hash": "bab1a64a791ce043",
+        "translation": "Peloponnese"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2494,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Πατρών τηλ. 2610-273912",
+        "source_hash": "978b349aeea46977",
+        "translation": "EOS Patras tel. 2610-273912"
+      },
+      "region_name": {
+        "source": "Πελοπόννησος",
+        "source_hash": "bab1a64a791ce043",
+        "translation": "Peloponnese"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2495,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Σπάρτης τηλ. 27310-22574",
+        "source_hash": "d0c683d619d8d534",
+        "translation": "EOS Sparti tel. 27310-22574"
+      },
+      "region_name": {
+        "source": "Πελοπόννησος",
+        "source_hash": "bab1a64a791ce043",
+        "translation": "Peloponnese"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2496,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Σπάρτης τηλ. 27310-22574",
+        "source_hash": "d0c683d619d8d534",
+        "translation": "EOS Sparti tel. 27310-22574"
+      },
+      "region_name": {
+        "source": "Πελοπόννησος",
+        "source_hash": "bab1a64a791ce043",
+        "translation": "Peloponnese"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2497,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Ο.Α. τηλ. 210-3645904",
+        "source_hash": "b230d17159553f85",
+        "translation": "EOOA tel. 210-3645904"
+      },
+      "region_name": {
+        "source": "Πελοπόννησος",
+        "source_hash": "bab1a64a791ce043",
+        "translation": "Peloponnese"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2498,
+    "fields": {
+      "contact_info": {
+        "source": "Ο.Χ.Σ. Μεσολογγίου τηλ. 26310-25503",
+        "source_hash": "94130a6be66ddf0f",
+        "translation": "OCHS Mesolongi tel. 26310-25503"
+      },
+      "region_name": {
+        "source": "Στερεά Ελλάδα",
+        "source_hash": "75e027009fd4ecfb",
+        "translation": "Central Greece"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2499,
+    "fields": {
+      "contact_info": {
+        "source": "Τηλ. 22650-28577 & 6974824456",
+        "source_hash": "7a7333f0e0094194",
+        "translation": "Tel. 22650-28577 & 6974824456"
+      },
+      "region_name": {
+        "source": "Στερεά Ελλάδα",
+        "source_hash": "75e027009fd4ecfb",
+        "translation": "Central Greece"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2500,
+    "fields": {
+      "contact_info": {
+        "source": "Π.Ο.Α. τηλ. 210-8218401",
+        "source_hash": "07e57b335344304d",
+        "translation": "POA tel. 210-8218401"
+      },
+      "region_name": {
+        "source": "Στερεά Ελλάδα",
+        "source_hash": "75e027009fd4ecfb",
+        "translation": "Central Greece"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2501,
+    "fields": {
+      "contact_info": {
+        "source": "Π.Ο.Α. τηλ. 210-8218401",
+        "source_hash": "07e57b335344304d",
+        "translation": "POA tel. 210-8218401"
+      },
+      "region_name": {
+        "source": "Στερεά Ελλάδα",
+        "source_hash": "75e027009fd4ecfb",
+        "translation": "Central Greece"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2502,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Καρπενησίου τηλ. 22370-23051",
+        "source_hash": "3a21415f29461dcd",
+        "translation": "EOS Karpenisi tel. 22370-23051"
+      },
+      "region_name": {
+        "source": "Στερεά Ελλάδα",
+        "source_hash": "75e027009fd4ecfb",
+        "translation": "Central Greece"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2503,
+    "fields": {
+      "contact_info": {
+        "source": "Ο.Φ.Υ. Λαμίας τηλ. 22310-22371",
+        "source_hash": "eddc1ce7d53891a3",
+        "translation": "OFY Lamia tel. 22310-22371"
+      },
+      "region_name": {
+        "source": "Στερεά Ελλάδα",
+        "source_hash": "75e027009fd4ecfb",
+        "translation": "Central Greece"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2504,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Ελευσίνας τηλ. 210-5545430",
+        "source_hash": "1f31653ed64f094a",
+        "translation": "EOS Elefsina tel. 210-5545430"
+      },
+      "region_name": {
+        "source": "Στερεά Ελλάδα",
+        "source_hash": "75e027009fd4ecfb",
+        "translation": "Central Greece"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2505,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Ελευσίνας τηλ. 210-5545430",
+        "source_hash": "1f31653ed64f094a",
+        "translation": "EOS Elefsina tel. 210-5545430"
+      },
+      "region_name": {
+        "source": "Στερεά Ελλάδα",
+        "source_hash": "75e027009fd4ecfb",
+        "translation": "Central Greece"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2506,
+    "fields": {
+      "contact_info": {
+        "source": "Φ.Ο.Α. Φοίβος τηλ. 210-5223669",
+        "source_hash": "bd071195d6028808",
+        "translation": "FOA Foivos tel. 210-5223669"
+      },
+      "region_name": {
+        "source": "Στερεά Ελλάδα",
+        "source_hash": "75e027009fd4ecfb",
+        "translation": "Central Greece"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2507,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Ο.Α τηλ: 2103645904",
+        "source_hash": "631ecf67b6da070e",
+        "translation": "EOOA tel: 2103645904"
+      },
+      "region_name": {
+        "source": "Στερεά Ελλάδα",
+        "source_hash": "75e027009fd4ecfb",
+        "translation": "Central Greece"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2508,
+    "fields": {
+      "contact_info": {
+        "source": "Τηλ. 6974339430",
+        "source_hash": "87f52deede067bcd",
+        "translation": "Tel. 6974339430"
+      },
+      "region_name": {
+        "source": "Στερεά Ελλάδα",
+        "source_hash": "75e027009fd4ecfb",
+        "translation": "Central Greece"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2509,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Αγρινίου τηλ. 26410-45512 & 6977071165",
+        "source_hash": "d42ce0efac0b7feb",
+        "translation": "EOS Agrinio tel. 26410-45512 & 6977071165"
+      },
+      "region_name": {
+        "source": "Στερεά Ελλάδα",
+        "source_hash": "75e027009fd4ecfb",
+        "translation": "Central Greece"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2510,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Αθηνών τηλ. 210-3212355",
+        "source_hash": "d2c1655215c8f0eb",
+        "translation": "EOS Athens tel. 210-3212355"
+      },
+      "region_name": {
+        "source": "Στερεά Ελλάδα",
+        "source_hash": "75e027009fd4ecfb",
+        "translation": "Central Greece"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2511,
+    "fields": {
+      "contact_info": {
+        "source": "Τηλ. 6936 861064",
+        "source_hash": "713b635fe6fa1b0c",
+        "translation": "Tel. 6936 861064"
+      },
+      "region_name": {
+        "source": "Στερεά Ελλάδα",
+        "source_hash": "75e027009fd4ecfb",
+        "translation": "Central Greece"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2512,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Αχαρνών τηλ. 210-2461528",
+        "source_hash": "ef2aca67a474e06b",
+        "translation": "EOS Acharnes tel. 210-2461528"
+      },
+      "region_name": {
+        "source": "Στερεά Ελλάδα",
+        "source_hash": "75e027009fd4ecfb",
+        "translation": "Central Greece"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2513,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Αθηνών τηλ. 210-3212429",
+        "source_hash": "f68fe293399f5c84",
+        "translation": "EOS Athens tel. 210-3212429"
+      },
+      "region_name": {
+        "source": "Στερεά Ελλάδα",
+        "source_hash": "75e027009fd4ecfb",
+        "translation": "Central Greece"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2514,
+    "fields": {
+      "contact_info": {
+        "source": "Τηλ. 6972 302777",
+        "source_hash": "b63c6c028a2540ab",
+        "translation": "Tel. 6972 302777"
+      },
+      "region_name": {
+        "source": "Στερεά Ελλάδα",
+        "source_hash": "75e027009fd4ecfb",
+        "translation": "Central Greece"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2515,
+    "fields": {
+      "contact_info": {
+        "source": "Ο.Χ.Ο. Καρδίτσας τηλ. 24410-70946",
+        "source_hash": "f39812e3af49d690",
+        "translation": "OCHO Karditsa tel. 24410-70946"
+      },
+      "region_name": {
+        "source": "Θεσσαλία",
+        "source_hash": "1e9dcb01fc1dc2ff",
+        "translation": "Thessaly"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2516,
+    "fields": {
+      "contact_info": {
+        "source": "Ο.Χ.Ο. Καρδίτσας τηλ. 24410-94434, 6932744194",
+        "source_hash": "bcaea9796bbf947b",
+        "translation": "OCHO Karditsa tel. 24410-94434, 6932744194"
+      },
+      "region_name": {
+        "source": "Θεσσαλία",
+        "source_hash": "1e9dcb01fc1dc2ff",
+        "translation": "Thessaly"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2517,
+    "fields": {
+      "contact_info": {
+        "source": "Αναπτυξιακή Καρδίτσας τηλ. 24410-26345",
+        "source_hash": "5ca71e3bfd995d9f",
+        "translation": "Karditsa Development Agency tel. 24410-26345"
+      },
+      "region_name": {
+        "source": "Θεσσαλία",
+        "source_hash": "1e9dcb01fc1dc2ff",
+        "translation": "Thessaly"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2518,
+    "fields": {
+      "contact_info": {
+        "source": "ΚΕΝ.Α.ΚΑ.Π. τηλ. 24320-75306",
+        "source_hash": "4f57f0730684e5c3",
+        "translation": "KENAKAP tel. 24320-75306"
+      },
+      "region_name": {
+        "source": "Θεσσαλία",
+        "source_hash": "1e9dcb01fc1dc2ff",
+        "translation": "Thessaly"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2519,
+    "fields": {
+      "contact_info": {
+        "source": "Χ.Ο.Σ. Ελασσόνας τηλ. 24930-23467",
+        "source_hash": "349bbdf6c4d524e1",
+        "translation": "CHOS Elassona tel. 24930-23467"
+      },
+      "region_name": {
+        "source": "Θεσσαλία",
+        "source_hash": "1e9dcb01fc1dc2ff",
+        "translation": "Thessaly"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2520,
+    "fields": {
+      "contact_info": {
+        "source": "Κ.Ε.Ο.Α.Χ. τηλ. 24930-62163",
+        "source_hash": "2628e5747cd6c5ce",
+        "translation": "KEOACH tel. 24930-62163"
+      },
+      "region_name": {
+        "source": "Θεσσαλία",
+        "source_hash": "1e9dcb01fc1dc2ff",
+        "translation": "Thessaly"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2521,
+    "fields": {
+      "contact_info": {
+        "source": "Κ.Ε.Ο.Α.Χ. τηλ. 24930-62163",
+        "source_hash": "2628e5747cd6c5ce",
+        "translation": "KEOACH tel. 24930-62163"
+      },
+      "region_name": {
+        "source": "Θεσσαλία",
+        "source_hash": "1e9dcb01fc1dc2ff",
+        "translation": "Thessaly"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2522,
+    "fields": {
+      "contact_info": {
+        "source": "Ο.Σ. Καλυβίων «Ο Χριστάκης»",
+        "source_hash": "91401b1bf028bf13",
+        "translation": "OS Kalyvia \"O Christakis\""
+      },
+      "region_name": {
+        "source": "Θεσσαλία",
+        "source_hash": "1e9dcb01fc1dc2ff",
+        "translation": "Thessaly"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2523,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Λάρισας τηλ. 2410-535097",
+        "source_hash": "f84b286b85313098",
+        "translation": "EOS Larisa tel. 2410-535097"
+      },
+      "region_name": {
+        "source": "Θεσσαλία",
+        "source_hash": "1e9dcb01fc1dc2ff",
+        "translation": "Thessaly"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2524,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Βόλου τηλ. 24210-25696 & 24210-92654",
+        "source_hash": "404e3a7c3d914720",
+        "translation": "EOS Volos tel. 24210-25696 & 24210-92654"
+      },
+      "region_name": {
+        "source": "Θεσσαλία",
+        "source_hash": "1e9dcb01fc1dc2ff",
+        "translation": "Thessaly"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2525,
+    "fields": {
+      "contact_info": {
+        "source": "Ο.Λ. Καλαμπάκας τηλ. 24320-22386",
+        "source_hash": "ade753980add7ce3",
+        "translation": "OL Kalampaka tel. 24320-22386"
+      },
+      "region_name": {
+        "source": "Θεσσαλία",
+        "source_hash": "1e9dcb01fc1dc2ff",
+        "translation": "Thessaly"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2526,
+    "fields": {
+      "contact_info": {
+        "source": "Ο.Σ. Πρέβεζας τηλ. 26820-21156 & 26850-61254",
+        "source_hash": "27aa57a29ba13e43",
+        "translation": "OS Preveza tel. 26820-21156 & 26850-61254"
+      },
+      "region_name": {
+        "source": "Ήπειρος",
+        "source_hash": "8788be6bf991cfc5",
+        "translation": "Epirus"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2527,
+    "fields": {
+      "contact_info": {
+        "source": "Τηλ. 26550-31345 & 6974389788",
+        "source_hash": "55761462d8635a56",
+        "translation": "Tel. 26550-31345 & 6974389788"
+      },
+      "region_name": {
+        "source": "Ήπειρος",
+        "source_hash": "8788be6bf991cfc5",
+        "translation": "Epirus"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2528,
+    "fields": {
+      "contact_info": {
+        "source": "Δήμος Μετσόβου τηλ. 26560-41207",
+        "source_hash": "0f253fe1a4b6f08b",
+        "translation": "Municipality of Metsovo tel. 26560-41207"
+      },
+      "region_name": {
+        "source": "Ήπειρος",
+        "source_hash": "8788be6bf991cfc5",
+        "translation": "Epirus"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2529,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Ιωαννίνων τηλ. 26510-22138",
+        "source_hash": "2e03b8c968ccc335",
+        "translation": "EOS Ioannina tel. 26510-22138"
+      },
+      "region_name": {
+        "source": "Ήπειρος",
+        "source_hash": "8788be6bf991cfc5",
+        "translation": "Epirus"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2530,
+    "fields": {
+      "contact_info": {
+        "source": "Κοινότητα Παλιοσελίου τηλ. 26550-24626",
+        "source_hash": "c98d2bf4ec1bf648",
+        "translation": "Community of Palioseli tel. 26550-24626"
+      },
+      "region_name": {
+        "source": "Ήπειρος",
+        "source_hash": "8788be6bf991cfc5",
+        "translation": "Epirus"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2531,
+    "fields": {
+      "contact_info": {
+        "source": "Τηλ. 26510-83906 & 6973223100",
+        "source_hash": "4b0248b868d0680b",
+        "translation": "Tel. 26510-83906 & 6973223100"
+      },
+      "region_name": {
+        "source": "Ήπειρος",
+        "source_hash": "8788be6bf991cfc5",
+        "translation": "Epirus"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2532,
+    "fields": {
+      "contact_info": {
+        "source": "Τηλ. 6972771295",
+        "source_hash": "28e0561e53c3ab2c",
+        "translation": "Tel. 6972771295"
+      },
+      "region_name": {
+        "source": "Ήπειρος",
+        "source_hash": "8788be6bf991cfc5",
+        "translation": "Epirus"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2533,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Κομοτηνής τηλ. 25310-29411 & 2530-30702",
+        "source_hash": "3caf59b203bd4b55",
+        "translation": "EOS Komotini tel. 25310-29411 & 2530-30702"
+      },
+      "region_name": {
+        "source": "Θράκη",
+        "source_hash": "89d972188e54a322",
+        "translation": "Thrace"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2534,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Ξάνθης τηλ. 25410-24818 & 6972003910",
+        "source_hash": "59c35077fc991368",
+        "translation": "EOS Xanthi tel. 25410-24818 & 6972003910"
+      },
+      "region_name": {
+        "source": "Θράκη",
+        "source_hash": "89d972188e54a322",
+        "translation": "Thrace"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2535,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Χαλκίδας τηλ. 22210-25230 & 6978442874",
+        "source_hash": "c7fab0030dc70352",
+        "translation": "EOS Chalkida tel. 22210-25230 & 6978442874"
+      },
+      "region_name": {
+        "source": "Εύβοια",
+        "source_hash": "7485fd55d4d642b0",
+        "translation": "Evia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2536,
+    "fields": {
+      "contact_info": {
+        "source": "Γιοκάλειο Ίδρυμα τηλ. 22240-22472 & 22240-26417",
+        "source_hash": "c37b8180fde9d51c",
+        "translation": "Giokaleio Foundation tel. 22240-22472 & 22240-26417"
+      },
+      "region_name": {
+        "source": "Εύβοια",
+        "source_hash": "7485fd55d4d642b0",
+        "translation": "Evia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2537,
+    "fields": {
+      "contact_info": {
+        "source": "6972-667591 (Γιάννης Σπυριδάκης, Αντιπρόεδρος ΕΟΣ Λασιθίου και Υπεύθυνος καταφυγίου)",
+        "source_hash": "1ca7b15afbe67a4b",
+        "translation": "6972-667591 (Giannis Spyridakis, Vice-President of EOS Lasithi and refuge warden)"
+      },
+      "region_name": {
+        "source": "Κρήτη",
+        "source_hash": "5b58966085cc053b",
+        "translation": "Crete"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2538,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Ηρακλείου τηλ. 2810-227609",
+        "source_hash": "d8e73b1139ccd001",
+        "translation": "EOS Heraklion tel. 2810-227609"
+      },
+      "region_name": {
+        "source": "Κρήτη",
+        "source_hash": "5b58966085cc053b",
+        "translation": "Crete"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2539,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Ρεθύμνης τηλ. 28310-57766",
+        "source_hash": "02ea69a5983772c7",
+        "translation": "EOS Rethymno tel. 28310-57766"
+      },
+      "region_name": {
+        "source": "Κρήτη",
+        "source_hash": "5b58966085cc053b",
+        "translation": "Crete"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2540,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Χανίων τηλ. 28210-44647",
+        "source_hash": "d1d0776470e095c9",
+        "translation": "EOS Chania tel. 28210-44647"
+      },
+      "region_name": {
+        "source": "Κρήτη",
+        "source_hash": "5b58966085cc053b",
+        "translation": "Crete"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2541,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Χανίων τηλ. 28210-44647",
+        "source_hash": "d1d0776470e095c9",
+        "translation": "EOS Chania tel. 28210-44647"
+      },
+      "region_name": {
+        "source": "Κρήτη",
+        "source_hash": "5b58966085cc053b",
+        "translation": "Crete"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2542,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Χανίων τηλ. 28210-44647",
+        "source_hash": "d1d0776470e095c9",
+        "translation": "EOS Chania tel. 28210-44647"
+      },
+      "region_name": {
+        "source": "Κρήτη",
+        "source_hash": "5b58966085cc053b",
+        "translation": "Crete"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2543,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Χανίων τηλ. 28210-44647",
+        "source_hash": "d1d0776470e095c9",
+        "translation": "EOS Chania tel. 28210-44647"
+      },
+      "region_name": {
+        "source": "Κρήτη",
+        "source_hash": "5b58966085cc053b",
+        "translation": "Crete"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2544,
+    "fields": {
+      "contact_info": {
+        "source": "Χ.Ο.Ο. Πτολεμαίδας τηλ. 24630-27501",
+        "source_hash": "f73ef649110c0f00",
+        "translation": "CHOO Ptolemaida tel. 24630-27501"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2545,
+    "fields": {
+      "contact_info": {
+        "source": "Σ.Ε.Ο. Φλώρινας τηλ. 23850-25880",
+        "source_hash": "952830561a486aac",
+        "translation": "SEO Florina tel. 23850-25880"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2546,
+    "fields": {
+      "contact_info": {
+        "source": "Σ.Ε.Ο. Φλώρινας τηλ. 23850-25880",
+        "source_hash": "952830561a486aac",
+        "translation": "SEO Florina tel. 23850-25880"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2547,
+    "fields": {
+      "contact_info": {
+        "source": "Χ.Ο.Σ. Γρεβενών τηλ. 24620-28602",
+        "source_hash": "60824a7c19ee6f40",
+        "translation": "CHOS Grevena tel. 24620-28602"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2548,
+    "fields": {
+      "contact_info": {
+        "source": "Χ.Ο.Σ. Γρεβενών τηλ. 24620-28602",
+        "source_hash": "60824a7c19ee6f40",
+        "translation": "CHOS Grevena tel. 24620-28602"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2549,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Θεσσαλονίκης τηλ. 2310-278288",
+        "source_hash": "07637e9d86a9a367",
+        "translation": "EOS Thessaloniki tel. 2310-278288"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2550,
+    "fields": {
+      "contact_info": {
+        "source": "Σ.Χ.Ο. Βέροιας τηλ. 23310-26970 & 23310-49297",
+        "source_hash": "d1aa8621f2453751",
+        "translation": "SCHO Veria tel. 23310-26970 & 23310-49297"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2551,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Νάουσας τηλ. 23320-28567",
+        "source_hash": "e7663be686521662",
+        "translation": "EOS Naousa tel. 23320-28567"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2552,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Νάουσας τηλ. 23320-28567",
+        "source_hash": "e7663be686521662",
+        "translation": "EOS Naousa tel. 23320-28567"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2553,
+    "fields": {
+      "contact_info": {
+        "source": "Σ.Ο.Χ. Φλώρινας τηλ. 23850-29939",
+        "source_hash": "8523ca193ef26ce3",
+        "translation": "SOCH Florina tel. 23850-29939"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2554,
+    "fields": {
+      "contact_info": {
+        "source": "Σ.Ε.Ο. Φλώρινας τηλ. 23850-25880",
+        "source_hash": "952830561a486aac",
+        "translation": "SEO Florina tel. 23850-25880"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2555,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Νιγρίτας τηλ. 23220-22859",
+        "source_hash": "7083bb6f696208c9",
+        "translation": "EOS Nigrita tel. 23220-22859"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2556,
+    "fields": {
+      "contact_info": {
+        "source": "Φ.Ο.Χ.Σ. Δεσκάτης τηλ. 24620-31597",
+        "source_hash": "f45f103289e2ded8",
+        "translation": "FOCHS Deskati tel. 24620-31597"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2557,
+    "fields": {
+      "contact_info": {
+        "source": "Ο.Σ. Σιάτιστας τηλ. 24650-22805",
+        "source_hash": "d76faa617c31d4b3",
+        "translation": "OS Siatista tel. 24650-22805"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2558,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Σερρών τηλ. 23210-53790",
+        "source_hash": "d60d0fe2c8cb0596",
+        "translation": "EOS Serres tel. 23210-53790"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2559,
+    "fields": {
+      "contact_info": {
+        "source": "Δήμος Ανατολικού Ολύμπου",
+        "source_hash": "3da6299dfa628646",
+        "translation": "Municipality of East Olympus"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2560,
+    "fields": {
+      "contact_info": {
+        "source": "Τηλ. 23520-84100 & 23520-84519",
+        "source_hash": "3ba29995d57f3ac8",
+        "translation": "Tel. 23520-84100 & 23520-84519"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2561,
+    "fields": {
+      "contact_info": {
+        "source": "Τηλ. 6978278548 & 6979006208",
+        "source_hash": "4345230b3481d911",
+        "translation": "Tel. 6978278548 & 6979006208"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2562,
+    "fields": {
+      "contact_info": {
+        "source": "Σ.Ε.Ο. Λεπτοκαρυάς τηλ. 23520-31585",
+        "source_hash": "5479f81409f4f770",
+        "translation": "SEO Leptokarya tel. 23520-31585"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2563,
+    "fields": {
+      "contact_info": {
+        "source": "Τηλ. 23520-81329 – Τηλ. κατ. 23520-81800",
+        "source_hash": "003dcc12e07667f1",
+        "translation": "Tel. 23520-81329 – Refuge tel. 23520-81800"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2564,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Λιτοχώρου τηλ. 23520-84544",
+        "source_hash": "ae933feaf6f1af35",
+        "translation": "EOS Litochoro tel. 23520-84544"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2565,
+    "fields": {
+      "contact_info": {
+        "source": "Μιχάλης Στύλλας τηλ: 6937361689, 2352081800",
+        "source_hash": "71a21e10fd3bcd92",
+        "translation": "Michalis Styllas tel: 6937361689, 2352081800"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2566,
+    "fields": {
+      "contact_info": {
+        "source": "Σ.Ε.Ο. Θεσσαλονίκης τηλ. 2310-224710",
+        "source_hash": "7fc1ef5719daea24",
+        "translation": "SEO Thessaloniki tel. 2310-224710"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2567,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Δ. τηλ. 2310-310649",
+        "source_hash": "d4ff7ef2e244a1ff",
+        "translation": "EOD tel. 2310-310649"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2568,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Ροδολίβους τηλ. 23240-71252 & 23240-72333",
+        "source_hash": "559468f77dd32df4",
+        "translation": "EOS Rodolivos tel. 23240-71252 & 23240-72333"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2569,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Χ.Σ. Πρώτης τηλ. 23240-81326",
+        "source_hash": "787c38d3d3b5d605",
+        "translation": "EOCHS Proti tel. 23240-81326"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2570,
+    "fields": {
+      "contact_info": {
+        "source": "Σ.Χ.Ο. Καβάλας τηλ. 2510-835952 & 2510-231067",
+        "source_hash": "e0fcc1f53e56f189",
+        "translation": "SCHO Kavala tel. 2510-835952 & 2510-231067"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2571,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Καβάλας τηλ. 2510-224294",
+        "source_hash": "03e0baab8cd1dd38",
+        "translation": "EOS Kavala tel. 2510-224294"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2572,
+    "fields": {
+      "contact_info": {
+        "source": "Σ.Χ.Ο. Καβάλας τηλ. 2510-835952 & 2510-231067",
+        "source_hash": "e0fcc1f53e56f189",
+        "translation": "SCHO Kavala tel. 2510-835952 & 2510-231067"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2573,
+    "fields": {
+      "contact_info": {
+        "source": "Β.Α.Ο. τηλ. 2310-622418",
+        "source_hash": "658999f9dad2069c",
+        "translation": "VAO tel. 2310-622418"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2574,
+    "fields": {
+      "contact_info": {
+        "source": "Φ.Ο.Ο. Γιαννιτσών τηλ. 23820-23121",
+        "source_hash": "988d96fab7fa9d3c",
+        "translation": "FOO Giannitsa tel. 23820-23121"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2575,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Κατερίνης τηλ. 2351600908 & 6977587345",
+        "source_hash": "032d6edf68d642d9",
+        "translation": "EOS Katerini tel. 2351600908 & 6977587345"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2576,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Κοζάνης τηλ. 24610-25600",
+        "source_hash": "c588bdf9b8707d91",
+        "translation": "EOS Kozani tel. 24610-25600"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2577,
+    "fields": {
+      "contact_info": {
+        "source": "Ο.Σ. Βελβεντού τηλ. 24640-31884",
+        "source_hash": "45987f032e4dfdc7",
+        "translation": "OS Velvento tel. 24640-31884"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2578,
+    "fields": {
+      "contact_info": {
+        "source": "Σ.Ε.Ο. Κατερίνης τηλ. 23510-31311 & 23510-37866",
+        "source_hash": "9f54e39bf4179ef7",
+        "translation": "SEO Katerini tel. 23510-31311 & 23510-37866"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2579,
+    "fields": {
+      "contact_info": {
+        "source": "Σ.Ε.Ο. Κοζάνης τηλ. 24610-25909",
+        "source_hash": "3691bf6be56afe04",
+        "translation": "SEO Kozani tel. 24610-25909"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2580,
+    "fields": {
+      "contact_info": {
+        "source": "Σ.Ε.Ο. Κοζάνης τηλ. 24610-25909",
+        "source_hash": "3691bf6be56afe04",
+        "translation": "SEO Kozani tel. 24610-25909"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2581,
+    "fields": {
+      "contact_info": {
+        "source": "Θάσιος Ο.Σ. τηλ. 25930-23412",
+        "source_hash": "0f8a3390e5747f15",
+        "translation": "Thasios OS tel. 25930-23412"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2582,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Δράμας τηλ. 25210-33049",
+        "source_hash": "456427ba1fc7e864",
+        "translation": "EOS Drama tel. 25210-33049"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2583,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Δράμας τηλ. 25210-33049",
+        "source_hash": "456427ba1fc7e864",
+        "translation": "EOS Drama tel. 25210-33049"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2584,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Δράμας τηλ. 25210-33049",
+        "source_hash": "456427ba1fc7e864",
+        "translation": "EOS Drama tel. 25210-33049"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2585,
+    "fields": {
+      "contact_info": {
+        "source": "Ε.Ο.Σ. Δράμας τηλ. 25210-33049",
+        "source_hash": "456427ba1fc7e864",
+        "translation": "EOS Drama tel. 25210-33049"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2586,
+    "fields": {
+      "contact_info": {
+        "source": "Υ.Ζ. Θεσσαλονίκης τηλ.",
+        "source_hash": "1aa27f3e668a5e84",
+        "translation": "YZ Thessaloniki tel."
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "refuge",
+    "id": 2587,
+    "fields": {
+      "contact_info": {
+        "source": "Σ.Ε.Ο. Θεσσαλονίκης τηλ. 2310-224710",
+        "source_hash": "7fc1ef5719daea24",
+        "translation": "SEO Thessaloniki tel. 2310-224710"
+      },
+      "region_name": {
+        "source": "Μακεδονία",
+        "source_hash": "b2352e61d0105f46",
+        "translation": "Macedonia"
+      }
+    }
+  },
+  {
+    "type": "action",
+    "id": 3222,
+    "fields": {
+      "partner_name": {
+        "source": "ΕΟΣ Χανίων",
+        "source_hash": "e4cbea1b28cb4314",
+        "translation": "EOS Chania"
+      }
+    }
+  },
+  {
+    "type": "organization",
+    "id": 3356,
+    "fields": {
+      "highlights": {
+        "source": "[\n    {\n        \"icon\": \"🐻\",\n        \"text\": \"Διατήρηση και προστασία πληθυσμών\",\n        \"title\": \"Προστασία Αρκούδας\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🛡\",\n        \"text\": \"Παρακολούθηση και προστασία ειδών\",\n        \"title\": \"Διατήρηση Λύκου\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🌲\",\n        \"text\": \"Προστασία φυσικών οικοτόπων\",\n        \"title\": \"Ορεινά Οικοσυστήματα\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🤝\",\n        \"text\": \"Λύσεις για αρμονική συνύπαρξη\",\n        \"title\": \"Συνύπαρξη Ανθρώπου & Άγριας Ζωής\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🌱\",\n        \"text\": \"Συμμετοχή σε διεθνείς δράσεις\",\n        \"title\": \"Ευρωπαϊκά Προγράμματα LIFE\",\n        \"resources\": []\n    }\n]",
+        "source_hash": "b48b887470d3670c",
+        "translation": "[\n    {\n        \"icon\": \"🐻\",\n        \"text\": \"Conservation and protection of populations\",\n        \"title\": \"Bear Protection\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🛡\",\n        \"text\": \"Species monitoring and protection\",\n        \"title\": \"Wolf Conservation\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🌲\",\n        \"text\": \"Protection of natural habitats\",\n        \"title\": \"Mountain Ecosystems\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🤝\",\n        \"text\": \"Solutions for harmonious coexistence\",\n        \"title\": \"Human & Wildlife Coexistence\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🌱\",\n        \"text\": \"Participation in international programmes\",\n        \"title\": \"European LIFE Programmes\",\n        \"resources\": []\n    }\n]"
+      },
+      "projects": {
+        "source": "[\n    {\n        \"url\": \"\",\n        \"text\": \"Βελτίωση της συνύπαρξης ανθρώπου και αρκούδας στις ορεινές περιοχές.\",\n        \"type\": \"LIFE\",\n        \"title\": \"LIFE DinPin Bear\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Προστασία οικολογικών διαδρόμων και ασφαλής μετακίνηση της καφέ αρκούδας.\",\n        \"type\": \"LIFE\",\n        \"title\": \"LIFE Bear Smart Corridors\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Ανάπτυξη εργαλείων και πρακτικών για συνύπαρξη ανθρώπου και άγριας ζωής.\",\n        \"type\": \"Research\",\n        \"title\": \"CoCo – Tools for Coexistence\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Διατήρηση και προστασία των πληθυσμών του λύκου στην Ελλάδα.\",\n        \"type\": \"LIFE\",\n        \"title\": \"LIFE Wild Wolf\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Άμεση ανταπόκριση σε περιστατικά με άγρια ζώα και υποστήριξη των τοπικών κοινωνιών.\",\n        \"type\": \"Action\",\n        \"title\": \"Ομάδα Άμεσης Επέμβασης\",\n        \"status\": \"Ongoing\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Συνεργασία φορέων για την προστασία της ελληνικής άγριας ζωής.\",\n        \"type\": \"Campaign\",\n        \"title\": \"Συμμαχία για την Άγρια Ζωή\",\n        \"status\": \"Ongoing\",\n        \"resources\": []\n    }\n]",
+        "source_hash": "cf8bd8ed30b03b8b",
+        "translation": "[\n    {\n        \"url\": \"\",\n        \"text\": \"Improving coexistence between people and bears in mountain areas.\",\n        \"type\": \"LIFE\",\n        \"title\": \"LIFE DinPin Bear\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Protecting ecological corridors and safe movement for the brown bear.\",\n        \"type\": \"LIFE\",\n        \"title\": \"LIFE Bear Smart Corridors\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Developing tools and practices for coexistence between people and wildlife.\",\n        \"type\": \"Research\",\n        \"title\": \"CoCo – Tools for Coexistence\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Conserving and protecting wolf populations in Greece.\",\n        \"type\": \"LIFE\",\n        \"title\": \"LIFE Wild Wolf\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Rapid response to wildlife incidents and support for local communities.\",\n        \"type\": \"Action\",\n        \"title\": \"Rapid Response Team\",\n        \"status\": \"Ongoing\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Cooperation between organisations to protect Greek wildlife.\",\n        \"type\": \"Campaign\",\n        \"title\": \"Wildlife Alliance\",\n        \"status\": \"Ongoing\",\n        \"resources\": []\n    }\n]"
+      },
+      "timeline": {
+        "source": "[\n    {\n        \"url\": \"https://callisto.gr/\",\n        \"text\": \"Η Περιβαλλοντική Οργάνωση για την Άγρια Ζωή και τη Φύση «Καλλιστώ» ιδρύεται στη Θεσσαλονίκη από ομάδα επιστημόνων με πολυετή εμπειρία στην προστασία της φύσης και της άγριας ζωής. Από την πρώτη ημέρα θέτει ως βασική αποστολή τη διατήρηση της βιοποικιλότητας και την αρμονική συνύπαρξη ανθρώπου και άγριας ζωής.\",\n        \"year\": \"2004\",\n        \"title\": \"\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Πρώτη συμμετοχή σε πρόγραμμα LIFE για τη δημιουργία εκπαιδευτικού υλικού σχετικά με τη βελτίωση της συνύπαρξης ανθρώπου και μεγάλων σαρκοφάγων (LIFE COEX). Από τότε μέχρι και σήμερα, η ΚΑΛΛΙΣΤΩ συμμετέχει ως συντονιστής ή εταίρος σε δέκα (10) έργα LIFE.\",\n        \"year\": \"2006\",\n        \"title\": \"πρώτα έργα LIFE,\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"https://callisto.gr/project/omada-amesis-epemvasis/\",\n        \"text\": \"η Καλλιστώ δημιούργησε την πρώτη Ομάδα Άμεσης Επέμβασης για την αρκούδα (Bear Emergency Team - BET) στην Ελλάδα, με στόχο την άμεση και αποτελεσματική διαχείριση περιστατικών αλληλεπίδρασης ανθρώπου και αρκούδας, συμβάλλοντας στην προστασία τόσο της άγριας ζωής όσο και της ανθρώπινης ασφάλειας\",\n        \"year\": \"2009\",\n        \"title\": \"Bear Emergency Team - BET\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"διπλή βράβευση της Καλλιστώς με το Natura 2000 Award και με το Best of the Best LIFE Projects 2018.\",\n        \"year\": \"2018\",\n        \"title\": \"διπλή βράβευση της Καλλιστώς\",\n        \"resources\": [\n            {\n                \"url\": \"https://callisto.gr/i-kallisto-vraveftike-sta-natura-2000-awards/\",\n                \"icon\": \"🔗\",\n                \"title\": \"Natura 2000 Award\"\n            },\n            {\n                \"url\": \"https://callisto.gr/neo-vraveio-gia-tin-kallisto-best-of-the-best-life-projects-2018/\",\n                \"icon\": \"🔗\",\n                \"title\": \"Best of the Best LIFE Projects 2018\"\n            }\n        ]\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Έναρξη του έργου LIFE ARCPROM, στο οποίο η Καλλιστώ αναλαμβάνει κεντρικό συντονιστικό ρόλο.\",\n        \"year\": \"2019\",\n        \"title\": \"Έναρξη του έργου LIFE ARCPROM\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Εκπόνηση του Εθνικού Σχεδίου Δράσης για την Αρκούδα, για λογαριασμό του Υπουργείου Περιβάλλοντος και Ενέργειας, στο πλαίσιο του έργου LIFE IP 4 Natura.\",\n        \"year\": \"2020\",\n        \"title\": \"Εκπόνηση του Εθνικού Σχεδίου Δράσης για την Αρκούδα\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \" Έναρξη του LIFE BEAR SMART CORRIDORS, με στόχο τη δημιουργία «Κοινοτήτων Ευφυούς Συνύπαρξης Ανθρώπου – Αρκούδας» στην Ελλάδα και την Ιταλία.\",\n        \"year\": \"2022\",\n        \"title\": \" Έναρξη του LIFE BEAR SMART CORRIDORS\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Έναρξη του έργου LIFE WILD WOLF, του πρώτου έργου LIFE με στοχευμένο είδος τον λύκο, στο οποίο η Καλλιστώ συμμετέχει ως εταίρος.\",\n        \"year\": \"2023\",\n        \"title\": \"Έναρξη του έργου LIFE WILD WOLF\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Η Καλλιστώ συμπληρώνει 20 χρόνια ζωής και δράσης.\",\n        \"year\": \"2024\",\n        \"title\": \"20 χρόνια ζωής και δράσης.\",\n        \"resources\": []\n    }\n]",
+        "source_hash": "e4c56a15ac48dc22",
+        "translation": "[\n    {\n        \"url\": \"https://callisto.gr/\",\n        \"text\": \"The Environmental Organisation for Wildlife and Nature “Callisto” is founded in Thessaloniki by a group of scientists with many years of experience in protecting nature and wildlife. From day one, its core mission is the conservation of biodiversity and harmonious coexistence between people and wildlife.\",\n        \"year\": \"2004\",\n        \"title\": \"\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"First participation in a LIFE project, creating educational material on improving coexistence between people and large carnivores (LIFE COEX). Since then, Callisto has taken part as coordinator or partner in ten (10) LIFE projects.\",\n        \"year\": \"2006\",\n        \"title\": \"first LIFE projects,\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"https://callisto.gr/project/omada-amesis-epemvasis/\",\n        \"text\": \"Callisto created the first Bear Emergency Team (BET) in Greece, aiming at the rapid and effective handling of human–bear interaction incidents and helping to protect both wildlife and human safety\",\n        \"year\": \"2009\",\n        \"title\": \"Bear Emergency Team - BET\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Callisto received a double award: the Natura 2000 Award and Best of the Best LIFE Projects 2018.\",\n        \"year\": \"2018\",\n        \"title\": \"Double award for Callisto\",\n        \"resources\": [\n            {\n                \"url\": \"https://callisto.gr/i-kallisto-vraveftike-sta-natura-2000-awards/\",\n                \"icon\": \"🔗\",\n                \"title\": \"Natura 2000 Award\"\n            },\n            {\n                \"url\": \"https://callisto.gr/neo-vraveio-gia-tin-kallisto-best-of-the-best-life-projects-2018/\",\n                \"icon\": \"🔗\",\n                \"title\": \"Best of the Best LIFE Projects 2018\"\n            }\n        ]\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Launch of the LIFE ARCPROM project, in which Callisto takes on a central coordinating role.\",\n        \"year\": \"2019\",\n        \"title\": \"Launch of the LIFE ARCPROM project\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Drafting of the National Action Plan for the Bear on behalf of the Ministry of Environment and Energy, as part of the LIFE IP 4 Natura project.\",\n        \"year\": \"2020\",\n        \"title\": \"Drafting of the National Action Plan for the Bear\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \" Launch of LIFE BEAR SMART CORRIDORS, aiming to create “Bear Smart Communities” of human–bear coexistence in Greece and Italy.\",\n        \"year\": \"2022\",\n        \"title\": \" Launch of LIFE BEAR SMART CORRIDORS\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Launch of the LIFE WILD WOLF project, the first LIFE project targeting the wolf, in which Callisto takes part as a partner.\",\n        \"year\": \"2023\",\n        \"title\": \"Launch of the LIFE WILD WOLF project\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Callisto celebrates 20 years of life and action.\",\n        \"year\": \"2024\",\n        \"title\": \"20 years of life and action.\",\n        \"resources\": []\n    }\n]"
+      },
+      "focus_keywords": {
+        "source": "[\n    \"Άγρια ζωή\",\n    \"Μεγάλα σαρκοφάγα\",\n    \"Βιοποικιλότητα\",\n    \"Προστατευόμενες περιοχές\",\n    \"Περιβαλλοντική εκπαίδευση\",\n    \"Έργα LIFE\"\n]",
+        "source_hash": "0e68b08f8300c613",
+        "translation": "[\n    \"Wildlife\",\n    \"Large carnivores\",\n    \"Biodiversity\",\n    \"Protected areas\",\n    \"Environmental education\",\n    \"LIFE projects\"\n]"
+      }
+    }
+  },
+  {
+    "type": "organization",
+    "id": 3368,
+    "fields": {
+      "highlights": {
+        "source": "[\n    {\n        \"icon\": \"✦\",\n        \"text\": \"Προστασία και αποκατάσταση δασικών οικοσυστημάτων με επιστημονική καθοδήγηση.\",\n        \"title\": \"Επιστημονικά Σχεδιασμένες Αναδασώσεις\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🌍\",\n        \"text\": \"Παρακολούθηση της πορείας κάθε δέντρου μετά τη φύτευση.\",\n        \"title\": \"Track Your Tree\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🤝\",\n        \"text\": \"Ενεργοποίηση πολιτών και τοπικών κοινοτήτων για κοινές περιβαλλοντικές δράσεις.\",\n        \"title\": \"Δίκτυο Εθελοντών\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🏛️\",\n        \"text\": \"Συνεργασία με δήμους, οργανισμούς και επιχειρήσεις για την υλοποίηση έργων.\",\n        \"title\": \"Συνεργασίες με Φορείς\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🎓\",\n        \"text\": \"Δράσεις ενημέρωσης και εκπαίδευσης για τη σημασία της προστασίας του φυσικού περιβάλλοντος.\",\n        \"title\": \"Περιβαλλοντική Εκπαίδευση\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🌱\",\n        \"text\": \"Χρήση κατάλληλων ελληνικών ειδών για την ενίσχυση της βιοποικιλότητας.\",\n        \"title\": \"Ενδημικά Είδη Δέντρων\",\n        \"resources\": []\n    }\n]",
+        "source_hash": "ba42b5a75429d7d7",
+        "translation": "[\n    {\n        \"icon\": \"✦\",\n        \"text\": \"Protecting and restoring forest ecosystems under scientific guidance.\",\n        \"title\": \"Scientifically Designed Reforestation\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🌍\",\n        \"text\": \"Tracking the progress of every tree after planting.\",\n        \"title\": \"Track Your Tree\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🤝\",\n        \"text\": \"Engaging citizens and local communities in joint environmental actions.\",\n        \"title\": \"Volunteer Network\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🏛️\",\n        \"text\": \"Working with municipalities, organisations and businesses to carry out projects.\",\n        \"title\": \"Partnerships with Organisations\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🎓\",\n        \"text\": \"Awareness and education activities on the importance of protecting the natural environment.\",\n        \"title\": \"Environmental Education\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🌱\",\n        \"text\": \"Using suitable Greek species to strengthen biodiversity.\",\n        \"title\": \"Native Tree Species\",\n        \"resources\": []\n    }\n]"
+      },
+      "achievements": {
+        "source": "[\n    {\n        \"icon\": \"🌲\",\n        \"text\": \"Υλοποίηση οργανωμένων δράσεων αναδάσωσης.\",\n        \"title\": \"Υλοποίηση οργανωμένων δράσεων αναδάσωσης.\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🌱\",\n        \"text\": \"\",\n        \"title\": \"Μακροχρόνια παρακολούθηση της ανάπτυξης των φυτεύσεων.\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🤝\",\n        \"text\": \"\",\n        \"title\": \"Δημιουργία δικτύου εθελοντών και συνεργατών.\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🏛️\",\n        \"text\": \"\",\n        \"title\": \"Συνεργασίες με οργανισμούς, δήμους και επιχειρήσεις.\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🎓\",\n        \"text\": \"\",\n        \"title\": \"Προώθηση της περιβαλλοντικής εκπαίδευσης και ευαισθητοποίησης.\",\n        \"resources\": []\n    }\n]",
+        "source_hash": "0b25c39323c85ea7",
+        "translation": "[\n    {\n        \"icon\": \"🌲\",\n        \"text\": \"Carrying out organised reforestation actions.\",\n        \"title\": \"Carrying out organised reforestation actions.\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🌱\",\n        \"text\": \"\",\n        \"title\": \"Long-term monitoring of how the plantings grow.\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🤝\",\n        \"text\": \"\",\n        \"title\": \"Building a network of volunteers and partners.\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🏛️\",\n        \"text\": \"\",\n        \"title\": \"Partnerships with organisations, municipalities and businesses.\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🎓\",\n        \"text\": \"\",\n        \"title\": \"Promoting environmental education and awareness.\",\n        \"resources\": []\n    }\n]"
+      },
+      "projects": {
+        "source": "[\n    {\n        \"url\": \"\",\n        \"text\": \"Σχεδιασμός και υλοποίηση αναδασώσεων σε περιοχές που έχουν πληγεί από πυρκαγιές ή περιβαλλοντική υποβάθμιση.\",\n        \"type\": \"LIFE\",\n        \"title\": \"Αναδασώσεις\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Δημιουργία και ενίσχυση χώρων πρασίνου μέσα στις πόλεις για ένα πιο βιώσιμο αστικό περιβάλλον.\",\n        \"type\": \"LIFE\",\n        \"title\": \"Αστικό Πράσινο\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Δράσεις ενημέρωσης, εκπαιδευτικά προγράμματα και ευαισθητοποίηση της κοινωνίας.\",\n        \"type\": \"Education\",\n        \"title\": \"Περιβαλλοντική Εκπαίδευση\",\n        \"status\": \"Active\",\n        \"resources\": []\n    }\n]",
+        "source_hash": "547daa79a067ea72",
+        "translation": "[\n    {\n        \"url\": \"\",\n        \"text\": \"Designing and carrying out reforestation in areas hit by wildfires or environmental degradation.\",\n        \"type\": \"LIFE\",\n        \"title\": \"Reforestation\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Creating and enhancing green spaces in cities for a more sustainable urban environment.\",\n        \"type\": \"LIFE\",\n        \"title\": \"Urban Green\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Awareness campaigns, educational programmes and public outreach.\",\n        \"type\": \"Education\",\n        \"title\": \"Environmental Education\",\n        \"status\": \"Active\",\n        \"resources\": []\n    }\n]"
+      },
+      "timeline": {
+        "source": "[\n    {\n        \"url\": \"\",\n        \"text\": \"Ίδρυση της Trees4Greece και έναρξη των πρώτων δράσεων αναδάσωσης.\",\n        \"year\": \"2023\",\n        \"title\": \"\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Επέκταση των δράσεων σε περισσότερες περιοχές της Ελλάδας.\",\n        \"year\": \"2024\",\n        \"title\": \"\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Παρουσίαση της υπηρεσίας Track Your Tree.\",\n        \"year\": \"2024\",\n        \"title\": \"\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Ανάπτυξη νέων συνεργασιών και διεύρυνση του δικτύου εθελοντών και υποστηρικτών.\",\n        \"year\": \"2025\",\n        \"title\": \"\",\n        \"resources\": []\n    }\n]",
+        "source_hash": "fe870da8df2e3169",
+        "translation": "[\n    {\n        \"url\": \"\",\n        \"text\": \"Trees4Greece is founded and its first reforestation actions begin.\",\n        \"year\": \"2023\",\n        \"title\": \"\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Actions expand to more areas of Greece.\",\n        \"year\": \"2024\",\n        \"title\": \"\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Launch of the Track Your Tree service.\",\n        \"year\": \"2024\",\n        \"title\": \"\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"New partnerships and a growing network of volunteers and supporters.\",\n        \"year\": \"2025\",\n        \"title\": \"\",\n        \"resources\": []\n    }\n]"
+      },
+      "focus_keywords": {
+        "source": "[\n    \"Αναδασώσεις\",\n    \"Περιβαλλοντική Εκπαίδευση\",\n    \"Εθελοντισμός\"\n]",
+        "source_hash": "e5e3b9d9ee1071d1",
+        "translation": "[\n    \"Reforestation\",\n    \"Environmental Education\",\n    \"Volunteering\"\n]"
+      }
+    }
+  },
+  {
+    "type": "organization",
+    "id": 3411,
+    "fields": {
+      "projects": {
+        "source": "[\n    {\n        \"url\": \"\",\n        \"text\": \"Συγκέντρωση πληροφοριών για φαράγγια, μονοπάτια, καταρράκτες και χρήσιμη βιβλιογραφία για την ελληνική φύση.\",\n        \"type\": \"Action\",\n        \"title\": \"Ψηφιακή Βιβλιοθήκη Ελληνικής Φύσης\",\n        \"status\": \"Active\",\n        \"resources\": []\n    }\n]",
+        "source_hash": "24f731807985702d",
+        "translation": "[\n    {\n        \"url\": \"\",\n        \"text\": \"Gathering information on gorges, trails, waterfalls and useful literature on Greek nature.\",\n        \"type\": \"Action\",\n        \"title\": \"Digital Library of Greek Nature\",\n        \"status\": \"Active\",\n        \"resources\": []\n    }\n]"
+      },
+      "timeline": {
+        "source": "[\n    {\n        \"url\": \"\",\n        \"text\": \"Έναρξη της διαδικτυακής βιβλιοθήκης με στόχο τη συγκέντρωση πληροφοριών για φυσικά αξιοθέατα της Ελλάδας.\",\n        \"year\": \"\",\n        \"title\": \"Δημιουργία Nature's Library\",\n        \"resources\": []\n    }\n]",
+        "source_hash": "8e02775d7575e42f",
+        "translation": "[\n    {\n        \"url\": \"\",\n        \"text\": \"Launch of the online library, aiming to gather information on the natural attractions of Greece.\",\n        \"year\": \"\",\n        \"title\": \"Creation of Nature's Library\",\n        \"resources\": []\n    }\n]"
+      },
+      "focus_keywords": {
+        "source": "[\n    \"Canyoning\",\n    \"Caving\",\n    \"Hiking\",\n    \"Mountains\",\n    \"Gorges\",\n    \"Caves\",\n    \"Adventure\",\n    \"Outdoor\",\n    \"Exploration\",\n    \"Greece\"\n]",
+        "source_hash": "fe1569100285ac03",
+        "translation": "[\n    \"Canyoning\",\n    \"Caving\",\n    \"Hiking\",\n    \"Mountains\",\n    \"Gorges\",\n    \"Caves\",\n    \"Adventure\",\n    \"Outdoor\",\n    \"Exploration\",\n    \"Greece\"\n]"
+      }
+    }
+  },
+  {
+    "type": "organization",
+    "id": 3417,
+    "fields": {
+      "highlights": {
+        "source": "[\n    {\n        \"icon\": \"🌱\",\n        \"text\": \"Restoring forests across Greece and beyond.\",\n        \"title\": \"4.000.000+ Trees Planted\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🤝\",\n        \"text\": \"Mobilizing citizens through environmental actions.\",\n        \"title\": \"Volunteer Community\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🎓\",\n        \"text\": \"Programs for schools, organizations, and local communities.\",\n        \"title\": \"Environmental Education\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🌍\",\n        \"text\": \"Supporting ecosystem restoration and sustainability initiatives.\",\n        \"title\": \"Climate Action\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🤝\",\n        \"text\": \"Collaborating with businesses to maximize environmental impact.\",\n        \"title\": \"Corporate Partnerships\",\n        \"resources\": []\n    }\n]",
+        "source_hash": "6850f1d3f4cb3120",
+        "translation": "[\n    {\n        \"icon\": \"🌱\",\n        \"text\": \"Restoring forests across Greece and beyond.\",\n        \"title\": \"4.000.000+ Trees Planted\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🤝\",\n        \"text\": \"Mobilizing citizens through environmental actions.\",\n        \"title\": \"Volunteer Community\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🎓\",\n        \"text\": \"Programs for schools, organizations, and local communities.\",\n        \"title\": \"Environmental Education\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🌍\",\n        \"text\": \"Supporting ecosystem restoration and sustainability initiatives.\",\n        \"title\": \"Climate Action\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🤝\",\n        \"text\": \"Collaborating with businesses to maximize environmental impact.\",\n        \"title\": \"Corporate Partnerships\",\n        \"resources\": []\n    }\n]"
+      },
+      "achievements": {
+        "source": "[\n    {\n        \"icon\": \"🏆\",\n        \"text\": \"Successfully delivering environmental initiatives focused on ecosystem restoration, biodiversity protection, and climate action across Greece.\",\n        \"title\": \"Environmental Impact\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🌱\",\n        \"text\": \"Leading tree planting initiatives and restoration efforts that help regenerate forests and strengthen natural ecosystems.\",\n        \"title\": \"Reforestation Projects\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🤝\",\n        \"text\": \"Building an active network of volunteers who participate in environmental actions and promote sustainable practices.\",\n        \"title\": \"Strong Volunteer Community\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🎓\",\n        \"text\": \"Developing educational programs that encourage environmental awareness among students, organizations, and local communities.\",\n        \"title\": \"Environmental Education\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🌍\",\n        \"text\": \"Collaborating with businesses, municipalities, schools, and NGOs to maximize positive environmental impact.\",\n        \"title\": \"Strategic Partnerships\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"💚\",\n        \"text\": \"Connecting people with nature through meaningful volunteer experiences and long-term environmental initiatives.\",\n        \"title\": \"Community Engagement\",\n        \"resources\": []\n    }\n]",
+        "source_hash": "3599551536744e35",
+        "translation": "[\n    {\n        \"icon\": \"🏆\",\n        \"text\": \"Successfully delivering environmental initiatives focused on ecosystem restoration, biodiversity protection, and climate action across Greece.\",\n        \"title\": \"Environmental Impact\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🌱\",\n        \"text\": \"Leading tree planting initiatives and restoration efforts that help regenerate forests and strengthen natural ecosystems.\",\n        \"title\": \"Reforestation Projects\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🤝\",\n        \"text\": \"Building an active network of volunteers who participate in environmental actions and promote sustainable practices.\",\n        \"title\": \"Strong Volunteer Community\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🎓\",\n        \"text\": \"Developing educational programs that encourage environmental awareness among students, organizations, and local communities.\",\n        \"title\": \"Environmental Education\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🌍\",\n        \"text\": \"Collaborating with businesses, municipalities, schools, and NGOs to maximize positive environmental impact.\",\n        \"title\": \"Strategic Partnerships\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"💚\",\n        \"text\": \"Connecting people with nature through meaningful volunteer experiences and long-term environmental initiatives.\",\n        \"title\": \"Community Engagement\",\n        \"resources\": []\n    }\n]"
+      },
+      "projects": {
+        "source": "[\n    {\n        \"url\": \"\",\n        \"text\": \"We4all organizes environmental restoration projects focused on reforestation, biodiversity protection, and the recovery of ecosystems affected by wildfires and environmental degradation. Every action encourages public participation and long-term environmental impact.\",\n        \"type\": \"Action\",\n        \"title\": \"Environmental Restoration & Tree Planting\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Educational workshops and awareness campaigns designed for schools, universities, organizations, and businesses to inspire responsible environmental behavior.\",\n        \"type\": \"Education\",\n        \"title\": \"Environmental Education Programs\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Volunteer initiatives including tree planting, clean-up events, and other activities that encourage citizens to actively contribute to protecting nature.\",\n        \"type\": \"Volunteer\",\n        \"title\": \"Volunteer Community Actions\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Collaboration with businesses through CSR and ESG programs that support environmental restoration, education, and long-term sustainability.\",\n        \"type\": \"Campaign\",\n        \"title\": \"Corporate Sustainability Partnerships\",\n        \"status\": \"Active\",\n        \"resources\": []\n    }\n]",
+        "source_hash": "353f23bd01390cd9",
+        "translation": "[\n    {\n        \"url\": \"\",\n        \"text\": \"We4all organizes environmental restoration projects focused on reforestation, biodiversity protection, and the recovery of ecosystems affected by wildfires and environmental degradation. Every action encourages public participation and long-term environmental impact.\",\n        \"type\": \"Action\",\n        \"title\": \"Environmental Restoration & Tree Planting\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Educational workshops and awareness campaigns designed for schools, universities, organizations, and businesses to inspire responsible environmental behavior.\",\n        \"type\": \"Education\",\n        \"title\": \"Environmental Education Programs\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Volunteer initiatives including tree planting, clean-up events, and other activities that encourage citizens to actively contribute to protecting nature.\",\n        \"type\": \"Volunteer\",\n        \"title\": \"Volunteer Community Actions\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Collaboration with businesses through CSR and ESG programs that support environmental restoration, education, and long-term sustainability.\",\n        \"type\": \"Campaign\",\n        \"title\": \"Corporate Sustainability Partnerships\",\n        \"status\": \"Active\",\n        \"resources\": []\n    }\n]"
+      },
+      "timeline": {
+        "source": "[\n    {\n        \"url\": \"\",\n        \"text\": \"We4all was established with the mission of restoring ecosystems, protecting biodiversity, and inspiring environmental action through community engagement.\",\n        \"year\": \"2018\",\n        \"title\": \"We4all Founded\",\n        \"resources\": [\n            {\n                \"url\": \"https://we4all.com\",\n                \"icon\": \"🔗\",\n                \"title\": \"Link\"\n            }\n        ]\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Launch of the first large-scale tree planting and ecosystem restoration projects with volunteers and local communities.\",\n        \"year\": \"2019\",\n        \"title\": \"First Reforestation Initiatives\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Development of educational programs and awareness campaigns for schools, organizations, and businesses across Greece.\",\n        \"year\": \"2021\",\n        \"title\": \"Environmental Education Expansion\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Expansion of collaborations with municipalities, companies, NGOs, and educational institutions to increase environmental impact.\",\n        \"year\": \"2023\",\n        \"title\": \"Strategic Partnerships\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Continuing to restore ecosystems through tree planting, volunteer initiatives, educational programs, and nationwide environmental collaborations.\",\n        \"year\": \"Today\",\n        \"title\": \"Growing Environmental Impact\",\n        \"resources\": []\n    }\n]",
+        "source_hash": "3fb65906d5c88d43",
+        "translation": "[\n    {\n        \"url\": \"\",\n        \"text\": \"We4all was established with the mission of restoring ecosystems, protecting biodiversity, and inspiring environmental action through community engagement.\",\n        \"year\": \"2018\",\n        \"title\": \"We4all Founded\",\n        \"resources\": [\n            {\n                \"url\": \"https://we4all.com\",\n                \"icon\": \"🔗\",\n                \"title\": \"Link\"\n            }\n        ]\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Launch of the first large-scale tree planting and ecosystem restoration projects with volunteers and local communities.\",\n        \"year\": \"2019\",\n        \"title\": \"First Reforestation Initiatives\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Development of educational programs and awareness campaigns for schools, organizations, and businesses across Greece.\",\n        \"year\": \"2021\",\n        \"title\": \"Environmental Education Expansion\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Expansion of collaborations with municipalities, companies, NGOs, and educational institutions to increase environmental impact.\",\n        \"year\": \"2023\",\n        \"title\": \"Strategic Partnerships\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Continuing to restore ecosystems through tree planting, volunteer initiatives, educational programs, and nationwide environmental collaborations.\",\n        \"year\": \"Today\",\n        \"title\": \"Growing Environmental Impact\",\n        \"resources\": []\n    }\n]"
+      },
+      "focus_keywords": {
+        "source": "[\n    \"Environmental NGO\",\n    \"Reforestation\",\n    \"Education\",\n    \"Volunteer Actions\"\n]",
+        "source_hash": "0ce3b599e34309e2",
+        "translation": "[\n    \"Environmental NGO\",\n    \"Reforestation\",\n    \"Education\",\n    \"Volunteer Actions\"\n]"
+      }
+    }
+  },
+  {
+    "type": "organization",
+    "id": 3444,
+    "fields": {
+      "highlights": {
+        "source": "[\n    {\n        \"icon\": \"🎯\",\n        \"text\": \"\",\n        \"title\": \" Ομαδικές MTB Εξορμήσεις\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🌲\",\n        \"text\": \"\",\n        \"title\": \"Ανάδειξη Τοπικών Διαδρομών\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🧭\",\n        \"text\": \"\",\n        \"title\": \"Trail Exploration\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🤝\",\n        \"text\": \"\",\n        \"title\": \"Ανοιχτή Κοινότητα\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🌍\",\n        \"text\": \"\",\n        \"title\": \"Δυτική Μακεδονία\",\n        \"resources\": []\n    }\n]",
+        "source_hash": "5f43f1ffbf8baa7d",
+        "translation": "[\n    {\n        \"icon\": \"🎯\",\n        \"text\": \"\",\n        \"title\": \" Group MTB Rides\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🌲\",\n        \"text\": \"\",\n        \"title\": \"Showcasing Local Routes\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🧭\",\n        \"text\": \"\",\n        \"title\": \"Trail Exploration\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🤝\",\n        \"text\": \"\",\n        \"title\": \"Open Community\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🌍\",\n        \"text\": \"\",\n        \"title\": \"Western Macedonia\",\n        \"resources\": []\n    }\n]"
+      },
+      "projects": {
+        "source": "[\n    {\n        \"url\": \"\",\n        \"text\": \"Καταγραφή και εξερεύνηση νέων μονοπατιών στη Φλώρινα και στις γύρω ορεινές περιοχές.\",\n        \"type\": \"Trail\",\n        \"title\": \"Ανακάλυψη Νέων MTB Διαδρομών\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Τακτικές ομαδικές ποδηλατικές εξορμήσεις για όλα τα επίπεδα εμπειρίας.\",\n        \"type\": \"Trail\",\n        \"title\": \"Community MTB Rides\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Ανάδειξη φυσικών τοπίων, βουνών και μονοπατιών μέσα από φωτογραφίες, GPX και εμπειρίες.\",\n        \"type\": \"Trail\",\n        \"title\": \"Προβολή της Φλώρινας μέσω του MTB\",\n        \"status\": \"Active\",\n        \"resources\": []\n    }\n]",
+        "source_hash": "cca0e7d70abf0037",
+        "translation": "[\n    {\n        \"url\": \"\",\n        \"text\": \"Recording and exploring new trails in Florina and the surrounding mountain areas.\",\n        \"type\": \"Trail\",\n        \"title\": \"Discovering New MTB Routes\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Regular group bike rides for all levels of experience.\",\n        \"type\": \"Trail\",\n        \"title\": \"Community MTB Rides\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Showcasing natural landscapes, mountains and trails through photos, GPX files and shared experiences.\",\n        \"type\": \"Trail\",\n        \"title\": \"Promoting Florina through MTB\",\n        \"status\": \"Active\",\n        \"resources\": []\n    }\n]"
+      },
+      "focus_keywords": {
+        "source": "[\n    \"ΜΤΒ\"\n]",
+        "source_hash": "11d5e3f927d38f76",
+        "translation": "[\n    \"MTB\"\n]"
+      }
+    }
+  },
+  {
+    "type": "organization",
+    "id": 3530,
+    "fields": {
+      "achievements": {
+        "source": "[\n    {\n        \"icon\": \"🏆\",\n        \"text\": \"Διοργάνωση ετήσιων εθελοντικών αποστολών από το 2001 για τη διατήρηση και φροντίδα των ιστορικών καλντεριμιών.\",\n        \"title\": \"Συνεχής συντήρηση δικτύου μονοπατιών Αγίου Όρους\",\n        \"resources\": []\n    }\n]",
+        "source_hash": "d52b29d1d85dcadf",
+        "translation": "[\n    {\n        \"icon\": \"🏆\",\n        \"text\": \"Annual volunteer expeditions since 2001 to preserve and care for the historic kalderimia (cobbled mule paths).\",\n        \"title\": \"Ongoing maintenance of the Mount Athos trail network\",\n        \"resources\": []\n    }\n]"
+      },
+      "projects": {
+        "source": "[\n    {\n        \"url\": \"https://www.athosfriends.org/index.php/footpath_clearing_project/\",\n        \"text\": \"Ετήσιο πρόγραμμα καθαρισμού, αποκατάστασης και συντήρησης των παλιών αθωνικών μονοπατιών και καλντεριμιών στο Άγιο Όρος.\",\n        \"type\": \"LIFE\",\n        \"title\": \"Footpath Clearing Project\",\n        \"status\": \"Active\",\n        \"resources\": []\n    }\n]",
+        "source_hash": "908ccbfe4dd690c0",
+        "translation": "[\n    {\n        \"url\": \"https://www.athosfriends.org/index.php/footpath_clearing_project/\",\n        \"text\": \"Annual programme of clearing, restoring and maintaining the old Athonite footpaths and kalderimia on Mount Athos.\",\n        \"type\": \"LIFE\",\n        \"title\": \"Footpath Clearing Project\",\n        \"status\": \"Active\",\n        \"resources\": []\n    }\n]"
+      },
+      "timeline": {
+        "source": "[\n    {\n        \"url\": \"\",\n        \"text\": \"Σύσταση του διεθνούς οργανισμού για την υποστήριξη και μελέτη των μοναστηριών του Αγίου Όρους.\",\n        \"year\": \"1990\",\n        \"title\": \"Ίδρυση της οργάνωσης Friends of Mount Athos\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Έναρξη της ετήσιας αποστολής καθαρισμού και συντήρησης μονοπατιών στο Άγιο Όρος.\",\n        \"year\": \"2001\",\n        \"title\": \"Έναρξη ετήσιων αποστολών καθαρισμού μονοπατιών\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Υιοθέτηση του επισημοποιημένου καταστατικού της οργάνωσης στην Ετήσια Γενική Συνέλευση.\",\n        \"year\": \"2008\",\n        \"title\": \"Υιοθέτηση καταστατικού\",\n        \"resources\": []\n    }\n]",
+        "source_hash": "1c64ecfd8b1c568a",
+        "translation": "[\n    {\n        \"url\": \"\",\n        \"text\": \"Establishment of the international organisation supporting and studying the monasteries of Mount Athos.\",\n        \"year\": \"1990\",\n        \"title\": \"Founding of Friends of Mount Athos\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Start of the annual trail-clearing and maintenance expedition on Mount Athos.\",\n        \"year\": \"2001\",\n        \"title\": \"Start of annual trail-clearing expeditions\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"\",\n        \"text\": \"Adoption of the organisation's formal constitution at the Annual General Meeting.\",\n        \"year\": \"2008\",\n        \"title\": \"Adoption of the constitution\",\n        \"resources\": []\n    }\n]"
+      },
+      "focus_keywords": {
+        "source": "[\n    \"Άγιο Όρος\",\n    \"μονοπάτια\",\n    \"καλντερίμια\",\n    \"καθαρισμός μονοπατιών\",\n    \"πεζοπορία\",\n    \"μοναστήρια\"\n]",
+        "source_hash": "2ae305b84c994c96",
+        "translation": "[\n    \"Mount Athos\",\n    \"trails\",\n    \"kalderimia\",\n    \"trail clearing\",\n    \"hiking\",\n    \"monasteries\"\n]"
+      }
+    }
+  },
+  {
+    "type": "organization",
+    "id": 3532,
+    "fields": {
+      "achievements": {
+        "source": "[\n    {\n        \"icon\": \"🏆\",\n        \"text\": \"Απόσπαση Platinum βραβείου στην κατηγορία Specialty Travel και Silver βραβείου στην κατηγορία Strategy (Τουριστική ανάπτυξη / Συνεισφορά στην τοπική ή εθνική οικονομία).\",\n        \"title\": \"Platinum & Silver Βραβεία Tourism Awards\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🏆\",\n        \"text\": \"Τιμητική διάκριση από το Ευρωπαϊκό Ίδρυμα Friedrich Naumann για την Ελευθερία ως καινοτόμο και επιτυχημένο εγχείρημα.\",\n        \"title\": \"Τιμητική βράβευση από το Ίδρυμα Friedrich Naumann\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🏆\",\n        \"text\": \"Πιστοποίηση του Menalon Trail από την Ευρωπαϊκή Ομοσπονδία Πεζοπορίας (ERA) ως Leading Quality Trails - Best of Europe.\",\n        \"title\": \"Πρώτο Πιστοποιημένο Μονοπάτι στην Ελλάδα (ERA)\",\n        \"resources\": []\n    }\n]",
+        "source_hash": "1c264db0508aa7ac",
+        "translation": "[\n    {\n        \"icon\": \"🏆\",\n        \"text\": \"Won a Platinum award in the Specialty Travel category and a Silver award in the Strategy category (Tourism development / Contribution to the local or national economy).\",\n        \"title\": \"Platinum & Silver Tourism Awards\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🏆\",\n        \"text\": \"Honorary distinction from the European Friedrich Naumann Foundation for Freedom as an innovative and successful venture.\",\n        \"title\": \"Honorary award from the Friedrich Naumann Foundation\",\n        \"resources\": []\n    },\n    {\n        \"icon\": \"🏆\",\n        \"text\": \"Certification of the Menalon Trail by the European Ramblers' Association (ERA) as a Leading Quality Trail - Best of Europe.\",\n        \"title\": \"First Certified Trail in Greece (ERA)\",\n        \"resources\": []\n    }\n]"
+      },
+      "projects": {
+        "source": "[\n    {\n        \"url\": \"https://menalontrail.eu/hermes-trail/\",\n        \"text\": \"Διοργάνωση πεζοπορικής διαδρομής 6 χιλιομέτρων στο πλαίσιο των υπαίθριων δράσεων του δικτύου.\",\n        \"type\": \"LIFE\",\n        \"title\": \"Hermes Trail\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"https://menalontrail.eu/activities/tmimata/\",\n        \"text\": \"Πεζοπορικό δίκτυο 75 χλμ που διατρέχει τη Γορτυνία και συνδέει 9 οικισμούς της Αρκαδίας.\",\n        \"type\": \"LIFE\",\n        \"title\": \"Δίκτυο 8 Τμημάτων Menalon Trail\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"https://menalontrail.eu/diethnis-daneistiki-vivliothiki/\",\n        \"text\": \"Πρωτοβουλία δημιουργίας διεθνούς δανειστικής βιβλιοθήκης στην περιοχή του Μαιναλίου.\",\n        \"type\": \"LIFE\",\n        \"title\": \"Διεθνής Δανειστική Βιβλιοθήκη\",\n        \"status\": \"Active\",\n        \"resources\": []\n    }\n]",
+        "source_hash": "c2ad06a8e83e5754",
+        "translation": "[\n    {\n        \"url\": \"https://menalontrail.eu/hermes-trail/\",\n        \"text\": \"Organisation of a 6-kilometre hiking route as part of the network's outdoor activities.\",\n        \"type\": \"LIFE\",\n        \"title\": \"Hermes Trail\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"https://menalontrail.eu/activities/tmimata/\",\n        \"text\": \"A 75 km hiking network running through Gortynia and linking 9 villages of Arcadia.\",\n        \"type\": \"LIFE\",\n        \"title\": \"Menalon Trail Network of 8 Sections\",\n        \"status\": \"Active\",\n        \"resources\": []\n    },\n    {\n        \"url\": \"https://menalontrail.eu/diethnis-daneistiki-vivliothiki/\",\n        \"text\": \"Initiative to create an international lending library in the Mainalo area.\",\n        \"type\": \"LIFE\",\n        \"title\": \"International Lending Library\",\n        \"status\": \"Active\",\n        \"resources\": []\n    }\n]"
+      },
+      "timeline": {
+        "source": "[\n    {\n        \"url\": \"\",\n        \"text\": \"Πραγματοποίηση πεζοπορίας 6 χιλιομέτρων την Κυριακή 21 Ιουνίου 2020.\",\n        \"year\": \"2020\",\n        \"title\": \"Πεζοπορία Hermes Trail\",\n        \"resources\": []\n    }\n]",
+        "source_hash": "64504fe0249bd9af",
+        "translation": "[\n    {\n        \"url\": \"\",\n        \"text\": \"A 6-kilometre hike held on Sunday 21 June 2020.\",\n        \"year\": \"2020\",\n        \"title\": \"Hermes Trail Hike\",\n        \"resources\": []\n    }\n]"
+      },
+      "focus_keywords": {
+        "source": "[\n    \"Menalon Trail\",\n    \"πεζοπορία\",\n    \"Αρκαδία\",\n    \"Γορτυνία\",\n    \"μονοπάτια\",\n    \"ορεινός τουρισμός\"\n]",
+        "source_hash": "22eaad4ac360050c",
+        "translation": "[\n    \"Menalon Trail\",\n    \"hiking\",\n    \"Arcadia\",\n    \"Gortynia\",\n    \"trails\",\n    \"mountain tourism\"\n]"
+      }
+    }
+  },
+  {
+    "type": "organization",
+    "id": 3651,
+    "fields": {
+      "achievements": {
+        "source": "[\n    {\n        \"year\": \"\",\n        \"title\": \"Έκδοση έντυπου οδηγού πεζοπορίας\",\n        \"confidence\": 95,\n        \"source_url\": \"https://lefkadatrails.com/\",\n        \"description\": \"Κυκλοφορία του έντυπου πεζοπορικού οδηγού Lefkada Trails υπό αποκλειστική άδεια από τις εκδόσεις Fagotto Books.\"\n    }\n]",
+        "source_hash": "28e55fbe76f7b1fe",
+        "translation": "[\n    {\n        \"year\": \"\",\n        \"title\": \"Printed hiking guide published\",\n        \"confidence\": 95,\n        \"source_url\": \"https://lefkadatrails.com/\",\n        \"description\": \"Release of the printed Lefkada Trails hiking guide under exclusive licence from Fagotto Books.\"\n    }\n]"
+      },
+      "projects": {
+        "source": "[\n    {\n        \"url\": \"https://lefkadatrails.com/2022/07/10/the-lefkada-trail/\",\n        \"title\": \"The Lefkada Trail\",\n        \"confidence\": 95,\n        \"source_url\": \"https://lefkadatrails.com/\",\n        \"description\": \"Πεζοπορική διαδρομή που συνδέει τα ορεινά χωριά, τα τοπία και τα παραδοσιακά μονοπάτια της Λευκάδας.\"\n    },\n    {\n        \"url\": \"https://lefkadatrails.com/\",\n        \"title\": \"Guide Me Web App\",\n        \"confidence\": 90,\n        \"source_url\": \"https://lefkadatrails.com/\",\n        \"description\": \"Ενσωματωμένη διαδικτυακή εφαρμογή GPS στην ιστοσελίδα για άμεση πλοήγηση στις διαδρομές.\"\n    },\n    {\n        \"url\": \"https://lefkadatrails.com/about/\",\n        \"title\": \"OpenStreetMap Mapping Project\",\n        \"confidence\": 95,\n        \"source_url\": \"https://lefkadatrails.com/about/\",\n        \"description\": \"Καταγραφή και προσθήκη αχαρτογράφητων παραδοσιακών μονοπατιών της Λευκάδας στη διεθνή χαρτογραφική βάση OpenStreetMap.\"\n    }\n]",
+        "source_hash": "c67c99b33b750354",
+        "translation": "[\n    {\n        \"url\": \"https://lefkadatrails.com/2022/07/10/the-lefkada-trail/\",\n        \"title\": \"The Lefkada Trail\",\n        \"confidence\": 95,\n        \"source_url\": \"https://lefkadatrails.com/\",\n        \"description\": \"A hiking route linking the mountain villages, landscapes and traditional paths of Lefkada.\"\n    },\n    {\n        \"url\": \"https://lefkadatrails.com/\",\n        \"title\": \"Guide Me Web App\",\n        \"confidence\": 90,\n        \"source_url\": \"https://lefkadatrails.com/\",\n        \"description\": \"Built-in online GPS app on the website for direct navigation on the routes.\"\n    },\n    {\n        \"url\": \"https://lefkadatrails.com/about/\",\n        \"title\": \"OpenStreetMap Mapping Project\",\n        \"confidence\": 95,\n        \"source_url\": \"https://lefkadatrails.com/about/\",\n        \"description\": \"Recording unmapped traditional paths of Lefkada and adding them to the international OpenStreetMap database.\"\n    }\n]"
+      },
+      "timeline": {
+        "source": "[\n    {\n        \"year\": \"1993\",\n        \"title\": \"Πρώτη επίσκεψη του δημιουργού στη Λευκάδα\",\n        \"confidence\": 90,\n        \"source_url\": \"https://lefkadatrails.com/about/\",\n        \"description\": \"Ο Colin Cooper επισκέπτεται για πρώτη φορά τη Λευκάδα και ξεκινά τη σταδιακή εξερεύνηση της ενδοχώρας.\"\n    },\n    {\n        \"year\": \"2021\",\n        \"title\": \"Έναρξη του Lefkada Trails\",\n        \"confidence\": 85,\n        \"source_url\": \"https://lefkadatrails.com/\",\n        \"description\": \"Δημιουργία του ψηφιακού εγχειρήματος για την καταγραφή και δημοσίευση των μονοπατιών της Λευκάδας.\"\n    }\n]",
+        "source_hash": "c2a090b4919cc11b",
+        "translation": "[\n    {\n        \"year\": \"1993\",\n        \"title\": \"The creator's first visit to Lefkada\",\n        \"confidence\": 90,\n        \"source_url\": \"https://lefkadatrails.com/about/\",\n        \"description\": \"Colin Cooper visits Lefkada for the first time and begins gradually exploring its interior.\"\n    },\n    {\n        \"year\": \"2021\",\n        \"title\": \"Lefkada Trails begins\",\n        \"confidence\": 85,\n        \"source_url\": \"https://lefkadatrails.com/\",\n        \"description\": \"Creation of the digital project to record and publish the trails of Lefkada.\"\n    }\n]"
+      },
+      "focus_keywords": {
+        "source": "[\n    \"Lefkada Trail\",\n    \"monopati\",\n    \"OpenStreetMap\",\n    \"πεζοπορικός οδηγός\",\n    \"αρχεία GPX\",\n    \"βιώσιμος τουρισμός\"\n]",
+        "source_hash": "88217b62435c1905",
+        "translation": "[\n    \"Lefkada Trail\",\n    \"monopati\",\n    \"OpenStreetMap\",\n    \"hiking guide\",\n    \"GPX files\",\n    \"sustainable tourism\"\n]"
+      }
+    }
+  },
+  {
+    "type": "route_stage",
+    "id": 325,
+    "parent_id": 3617,
+    "position": 0,
+    "fields": {
+      "start": {
+        "source": "Πόλη Λευκάδας",
+        "source_hash": "96bfbf8aa7a09803",
+        "translation": "Lefkada Town"
+      },
+      "finish": {
+        "source": "Νικιάνα",
+        "source_hash": "cb4920f719c0eed3",
+        "translation": "Nikiana"
+      }
+    }
+  },
+  {
+    "type": "route_stage",
+    "id": 326,
+    "parent_id": 3617,
+    "position": 1,
+    "fields": {
+      "start": {
+        "source": "Νικιάνα",
+        "source_hash": "cb4920f719c0eed3",
+        "translation": "Nikiana"
+      },
+      "finish": {
+        "source": "Καρυά",
+        "source_hash": "bf1a783508c70066",
+        "translation": "Karya"
+      }
+    }
+  },
+  {
+    "type": "route_stage",
+    "id": 327,
+    "parent_id": 3617,
+    "position": 2,
+    "fields": {
+      "start": {
+        "source": "Καρυά",
+        "source_hash": "bf1a783508c70066",
+        "translation": "Karya"
+      },
+      "finish": {
+        "source": "Εγκλουβή",
+        "source_hash": "0e915514778569a4",
+        "translation": "Englouvi"
+      }
+    }
+  },
+  {
+    "type": "route_stage",
+    "id": 328,
+    "parent_id": 3617,
+    "position": 3,
+    "fields": {
+      "start": {
+        "source": "Εγκλουβή",
+        "source_hash": "0e915514778569a4",
+        "translation": "Englouvi"
+      },
+      "finish": {
+        "source": "Άγιος Ηλίας",
+        "source_hash": "555aeaa6b1d1b371",
+        "translation": "Agios Ilias"
+      }
+    }
+  },
+  {
+    "type": "route_stage",
+    "id": 329,
+    "parent_id": 3617,
+    "position": 4,
+    "fields": {
+      "start": {
+        "source": "Άγιος Ηλίας",
+        "source_hash": "555aeaa6b1d1b371",
+        "translation": "Agios Ilias"
+      },
+      "finish": {
+        "source": "Άγιος Πέτρος",
+        "source_hash": "b6a9e9aeb9bc8a4b",
+        "translation": "Agios Petros"
+      }
+    }
+  },
+  {
+    "type": "route_stage",
+    "id": 330,
+    "parent_id": 3617,
+    "position": 5,
+    "fields": {
+      "start": {
+        "source": "Άγιος Πέτρος",
+        "source_hash": "b6a9e9aeb9bc8a4b",
+        "translation": "Agios Petros"
+      },
+      "finish": {
+        "source": "Ακρωτήριο Δουκάτο",
+        "source_hash": "339d5c598d77c425",
+        "translation": "Cape Doukato"
+      }
+    }
+  }
+]

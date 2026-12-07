@@ -1,0 +1,45 @@
+/* Shared MapLibre map (resources/js/site/map.js) */
+.ar-map {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 22px;
+    background: #0e2836;
+    box-shadow: 0 24px 70px rgba(0,0,0,.28);
+}
+.ar-map-canvas { width: 100%; height: var(--ar-map-height, 560px); }
+.ar-map-fallback { margin: 0; padding: 48px 24px; color: rgba(247,244,239,.7); text-align: center; }
+.ar-map .maplibregl-popup-content { padding: 10px 14px; border-radius: 12px; color: #0b1d2a; font: 600 13px/1.45 Inter, system-ui, sans-serif; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+.ar-map .maplibregl-popup-content strong { display: block; font-weight: 800; }
+.ar-map-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 14px 2px 0; padding: 0; list-style: none; color: rgba(247,244,239,.78); font-size: 13px; font-weight: 600; }
+.ar-map-legend li { display: inline-flex; align-items: center; gap: 8px; }
+.ar-map-legend i { width: 12px; height: 12px; border: 2px solid #fff; border-radius: 50%; }
+.ar-map-legend .is-track { width: 22px; height: 4px; border: 0; border-radius: 4px; background: #ff6b00; }
+
+@media (max-width: 768px) {
+    .ar-map { border-radius: 18px; }
+    .ar-map-canvas { height: min(var(--ar-map-height, 560px), 70vh); max-height: 420px; }
+}
+.ar-map-legend a { color: #ff9a57; font-weight: 800; text-decoration: none; }
+.ar-v3-hero-ar-map { height: 100%; min-height: 420px; border-radius: 28px; }
+
+/* Elevation profile under route maps */
+.ar-map-wrap { position: relative; }
+.ar-elev { margin: 16px 0 0; padding: 18px 20px 14px; border: 1px solid rgba(255,255,255,.1); border-radius: 18px; background: rgba(255,255,255,.03); }
+.ar-elev-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; margin-bottom: 12px; color: rgba(247,244,239,.72); font-size: 13px; font-weight: 600; }
+.ar-elev-head strong { margin-right: auto; color: #fff; font-size: 15px; font-weight: 800; }
+.ar-elev-head b { color: #fff; font-weight: 800; }
+.ar-elev-plot { position: relative; height: 150px; cursor: crosshair; touch-action: pan-y; }
+.ar-elev-plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ar-elev-cursor { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.55); pointer-events: none; }
+.ar-elev-dot { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 2px solid #fff; border-radius: 50%; background: #ff6b00; pointer-events: none; }
+.ar-elev-tip { position: absolute; top: 6px; transform: translateX(10px); padding: 5px 9px; border-radius: 8px; background: #0b1d2a; color: #fff; font-size: 12px; font-weight: 800; white-space: nowrap; pointer-events: none; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+.ar-elev-tip.is-right { transform: translateX(calc(-100% - 10px)); }
+.ar-map-hover-dot { width: 16px; height: 16px; border: 3px solid #fff; border-radius: 50%; background: #ff6b00; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+
+@media (max-width: 768px) {
+    .ar-elev { padding: 14px 14px 10px; }
+    .ar-elev-plot { height: 120px; }
+}
+.ar-map .ar-map-orbit { display: grid; place-items: center; color: #0b1d2a; }
+.ar-map .ar-map-orbit.is-active { color: #ff6b00; }

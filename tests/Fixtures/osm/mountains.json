@@ -1,0 +1,58 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.7 375dc00a",
+ "osm3s": {
+  "timestamp_osm_base": "2026-11-29T10:12:03Z",
+  "timestamp_areas_base": "2026-11-29T09:41:11Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 359423111,
+   "lat": 38.1745,
+   "lon": 23.723,
+   "tags": {
+    "natural": "peak",
+    "name": "Καραμπόλα",
+    "ele": "1413"
+   }
+  },
+  {
+   "type": "way",
+   "id": 512345678,
+   "center": {
+    "lat": 38.17,
+    "lon": 23.7
+   },
+   "tags": {
+    "natural": "mountain_range",
+    "name": "Πάρνηθα",
+    "name:en": "Parnitha"
+   }
+  },
+  {
+   "type": "node",
+   "id": 359423222,
+   "lat": 38.18,
+   "lon": 23.45,
+   "tags": {
+    "natural": "peak",
+    "name": "Κιθαιρώνας",
+    "name:en": "Kithaironas",
+    "ele": "1409"
+   }
+  },
+  {
+   "type": "node",
+   "id": 359423333,
+   "lat": 37.95,
+   "lon": 22.39,
+   "tags": {
+    "natural": "peak",
+    "name": "Ζήρεια",
+    "ele": "2374"
+   }
+  }
+ ]
+}

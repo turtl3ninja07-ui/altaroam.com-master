@@ -1,0 +1,455 @@
+/* =========================================================
+   GUIDES — CSS the legacy modules printed inline.
+   Archive /tips/: core module 021. Single /tips-guides/{slug}/: core module 078.
+   (single-guides.css holds the theme-level single guide styles.)
+========================================================= */
+
+/* ---------- Archive (module 021) ---------- */
+/* =========================================================
+   ALTA ROAM — FULL CINEMATIC TIPS & GUIDES
+========================================================= */
+
+/* MAIN PAGE */
+.alt-guides-page{
+    position:relative !important;
+
+    width:100vw !important;
+    max-width:100vw !important;
+
+    margin-left:calc(50% - 50vw) !important;
+    margin-right:calc(50% - 50vw) !important;
+
+     overflow:visible !important;
+
+    background:#06141d !important;
+}
+
+/* BACKGROUND IMAGE ONLY */
+.alt-guides-page::before{
+    content:'' !important;
+
+    position:absolute !important;
+    inset:0 !important;
+
+    z-index:0 !important;
+
+    background:url('/images/site/back.webp') center -180px / cover no-repeat !important;
+
+    pointer-events:none !important;
+}
+
+/* DARK OVERLAY ONLY */
+.alt-guides-page::after{
+    content:'' !important;
+
+    position:absolute !important;
+    inset:0 !important;
+
+    z-index:1 !important;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(4,17,27,.58) 0%,
+rgba(4,17,27,.28) 24%,
+rgba(4,17,27,.02) 52%,
+rgba(4,17,27,.34) 78%,
+rgba(4,17,27,.62) 100%
+        ),
+        linear-gradient(
+            180deg,
+         rgba(4,17,27,.12) 0%,
+rgba(4,17,27,.34) 58%,
+rgba(4,17,27,.58) 100%
+        );
+
+    pointer-events:none !important;
+}
+
+/* REMOVE OLD WRAP LAYERS */
+.alt-guides-wrap::before,
+.alt-guides-wrap::after{
+    display:none !important;
+}
+
+/* REMOVE OLD HERO IMAGE */
+.alt-guides-hero{
+    background:transparent !important;
+    min-height:500px !important;
+
+    display:flex !important;
+    align-items:center !important;
+
+    position:relative !important;
+    z-index:3 !important;
+
+    border-bottom:none !important;
+    box-shadow:none !important;
+}
+
+.alt-guides-hero::before,
+.alt-guides-hero::after,
+.alt-guides-hero-overlay{
+    display:none !important;
+}
+
+/* KEEP CONTENT CENTERED */
+.alt-guides-hero-inner,
+.alt-guides-wrap{
+    width:min(1320px,92vw) !important;
+    max-width:none !important;
+
+    margin-left:auto !important;
+    margin-right:auto !important;
+
+    position:relative !important;
+    z-index:3 !important;
+}
+
+/* MAIN WRAP */
+.alt-guides-wrap{
+    padding:42px 0 70px !important;
+    background:transparent !important;
+}
+
+/* GRID */
+.alt-guides-grid{
+    position:relative !important;
+    z-index:3 !important;
+    padding-bottom:120px !important;
+}
+
+/* GUIDE CARDS */
+.alt-guide-card{
+    background:rgba(4,17,27,.72) !important;
+    backdrop-filter:blur(5px);
+    border:1px solid rgba(255,255,255,.06);
+}
+
+/* FILTER BAR */
+.alt-guides-filters{
+    backdrop-filter:blur(12px);
+    background:rgba(4,17,27,.38) !important;
+    border:1px solid rgba(255,255,255,.08);
+}
+
+/* BODY */
+body.page-id-2647{
+    background:#06141d !important;
+}
+
+/* MOBILE */
+@media(max-width:1100px){
+
+    .alt-guides-page::before{
+        background-position:center top !important;
+    }
+
+    .alt-guides-wrap,
+    .alt-guides-hero-inner{
+        width:calc(100% - 28px) !important;
+    }
+}
+	.ar-newsletter-popup-success{
+
+    position:fixed;
+    bottom:30px;
+    right:30px;
+
+    background:#ff6b00;
+    color:#fff;
+
+    padding:18px 24px;
+
+    border-radius:18px;
+
+    font-weight:800;
+    font-size:14px;
+
+    z-index:999999;
+
+    box-shadow:0 10px 40px rgba(0,0,0,.35);
+
+    animation:arFadeIn .35s ease;
+}
+
+@keyframes arFadeIn{
+    from{
+        opacity:0;
+        transform:translateY(12px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ---------- Port additions ---------- */
+.alt-guides-newsletter-form { flex: 0 1 auto; }
+.alt-guides-newsletter-form .ar-newsletter-error { margin: 8px 0 0; color: #ff8a8a; font-size: 13px; }
+.alt-guides-pagination { position: relative; z-index: 3; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: -80px 0 40px; }
+.alt-guides-pagination .page-numbers { min-width: 44px; height: 44px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; color: rgba(255,255,255,.86); background: rgba(255,255,255,.045); text-decoration: none; font-weight: 700; }
+.alt-guides-pagination a.page-numbers:hover,
+.alt-guides-pagination .current { color: #fff; border-color: #ff6b00; background: #ff6b00; }
+.alt-guides-empty { position: relative; z-index: 3; padding: 60px 0 80px; text-align: center; }
+.alt-guides-empty h3 { margin: 0 0 8px; color: #fff; font-size: 24px; }
+.alt-guides-empty p { margin: 0; color: rgba(255,255,255,.72); }
+.alt-guides-newsletter { position: relative; z-index: 3; }
+
+/* ---------- Single guide (module 078) ---------- */
+/* =========================================
+   GUIDE CONTENT SOURCE
+========================================= */
+.single-guides .alt-guide-source{
+    display:grid;
+    grid-template-columns:88px minmax(0,1fr) auto;
+    gap:24px;
+    align-items:center;
+    margin:42px 0 10px;
+    padding:28px;
+    border:1px solid rgba(255,107,0,.34);
+    border-radius:22px;
+    background:linear-gradient(135deg,rgba(255,107,0,.10),rgba(5,20,29,.82));
+    box-shadow:0 18px 50px rgba(0,0,0,.18);
+}
+.single-guides .alt-guide-source-mark{
+    width:88px;
+    height:88px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    border-radius:18px;
+    border:1px solid rgba(255,255,255,.12);
+    background:#fff;
+}
+.single-guides .alt-guide-source-mark img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    padding:9px;
+}
+.single-guides .alt-guide-source-mark span{
+    color:#0b1d2a;
+    font-size:34px;
+    font-weight:800;
+}
+.single-guides .alt-guide-source-kicker{
+    display:block;
+    margin-bottom:8px;
+    color:#ff6b00;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.18em;
+}
+.single-guides .alt-guide-source h3{
+    margin:0 0 9px;
+    color:#fff;
+    font-size:24px;
+    line-height:1.2;
+}
+.single-guides .alt-guide-source-text,
+.single-guides .alt-guide-source-text p{
+    margin:0;
+    color:rgba(255,255,255,.72);
+    line-height:1.65;
+}
+.single-guides .alt-guide-source-link{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    min-height:46px;
+    padding:0 18px;
+    border:1px solid rgba(255,107,0,.55);
+    border-radius:13px;
+    color:#fff;
+    text-decoration:none;
+    font-weight:700;
+    white-space:nowrap;
+    transition:.25s ease;
+}
+.single-guides .alt-guide-source-link:hover{
+    color:#fff;
+    background:#ff6b00;
+    border-color:#ff6b00;
+    transform:translateY(-2px);
+}
+@media(max-width:768px){
+    .single-guides .alt-guide-source{
+        grid-template-columns:68px minmax(0,1fr);
+        padding:22px;
+        gap:18px;
+    }
+    .single-guides .alt-guide-source-mark{
+        width:68px;
+        height:68px;
+        border-radius:15px;
+    }
+    .single-guides .alt-guide-source-link{
+        grid-column:1 / -1;
+        justify-content:center;
+        width:100%;
+    }
+}
+
+/* =========================================
+   SINGLE GUIDE HERO SPACING FIX
+========================================= */
+
+.single-guides .alt-single-guide-meta-top{
+    margin-top:20px !important;
+}
+
+.single-guides .alt-single-guide-hero-content{
+    padding-top:40px !important;
+}
+
+/* =========================================
+   GUIDE BODY LAYOUT
+========================================= */
+
+.single-guides .alt-single-guide-body{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) 320px !important;
+    gap:50px !important;
+    align-items:start !important;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:1200px){
+
+    .single-guides .alt-single-guide-body{
+        grid-template-columns:1fr !important;
+    }
+
+    .single-guides .alt-single-guide-sidebar{
+        width:100% !important;
+    }
+}
+.single-guides .alt-guide-share-box h3{
+    margin-bottom:22px !important;
+}
+
+.single-guides .alt-guide-share-icons{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.single-guides .alt-guide-share-icons a,
+.single-guides .alt-guide-share-icons button{
+    width:48px;
+    height:48px;
+    border-radius:13px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.12);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    font-size:17px;
+    cursor:pointer;
+    transition:.25s ease;
+}
+
+.single-guides .alt-guide-share-icons a:hover,
+.single-guides .alt-guide-share-icons button:hover{
+    background:#ff6b00;
+    border-color:#ff6b00;
+    transform:translateY(-2px);
+}
+		.single-guides .alt-guide-author-box{
+    text-align:center;
+}
+
+.single-guides .alt-guide-author-avatar{
+    margin-bottom:18px;
+}
+
+.single-guides .alt-guide-author-avatar img{
+    width:90px;
+    height:90px;
+    border-radius:999px;
+    border:2px solid rgba(255,107,0,.35);
+    object-fit:cover;
+}
+
+.single-guides .alt-guide-author-label{
+    display:block;
+    color:#ff6b00;
+    font-size:11px;
+    letter-spacing:.28em;
+    margin-bottom:12px;
+    font-weight:700;
+}
+
+.single-guides .alt-guide-author-box h3{
+    font-size:38px;
+    line-height:1;
+    margin:0 0 16px;
+    color:#fff;
+}
+
+.single-guides .alt-guide-author-box p{
+    color:rgba(255,255,255,.72);
+    line-height:1.7;
+    margin:0;
+}
+		/* SINGLE GUIDE — badge/date fix only */
+
+.single-guides .alt-single-guide-meta-top{
+  margin-top: 50px !important;
+  margin-bottom: 22px !important;
+}
+		/* =========================================================
+   SINGLE GUIDES — MOBILE HERO FIX
+========================================================= */
+
+@media (max-width: 768px){
+
+  .single-guides .alt-single-guide-hero{
+    min-height: 900px !important;
+    padding: 210px 28px 70px !important;
+    align-items: flex-start !important;
+  }
+
+  .single-guides .alt-single-guide-hero-content{
+    max-width: 100% !important;
+    padding-top: 0 !important;
+  }
+
+  .single-guides .alt-single-guide-meta-top{
+    margin-top: 0 !important;
+    margin-bottom: 28px !important;
+    gap: 12px !important;
+    flex-wrap: wrap !important;
+  }
+
+  .single-guides .alt-single-guide-hero-content h1{
+    font-size: clamp(44px, 12vw, 58px) !important;
+    line-height: 1.05 !important;
+    letter-spacing: -0.045em !important;
+    margin: 0 0 30px !important;
+  }
+
+  .single-guides .alt-single-guide-excerpt{
+    font-size: 24px !important;
+    line-height: 1.65 !important;
+    margin: 0 !important;
+  }
+	  .single-guides .alt-single-guide-hero-content h1{
+    font-size: clamp(38px, 10vw, 50px) !important;
+    line-height: 1.08 !important;
+    margin: 0 0 28px !important;
+  }
+
+}
+
+/* ---------- Port additions ---------- */
+.single-guides .alt-guide-author-initial { width: 90px; height: 90px; margin: 0 auto; display: flex; align-items: center; justify-content: center; border-radius: 999px; border: 2px solid rgba(255,107,0,.35); color: #fff; background: rgba(255,107,0,.18); font-size: 36px; font-weight: 800; }
+.single-guides .alt-guide-newsletter-box .ar-newsletter-success { margin: 12px 0 0; color: #7fe39c; font-size: 13px; font-weight: 700; }
+.single-guides .alt-guide-newsletter-box .ar-newsletter-error { margin: 10px 0 0; color: #ff8a8a; font-size: 13px; }

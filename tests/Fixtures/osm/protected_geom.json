@@ -1,0 +1,181 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.7 375dc00a",
+ "osm3s": {
+  "timestamp_osm_base": "2026-11-29T10:12:03Z",
+  "timestamp_areas_base": "2026-11-29T09:41:11Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "way",
+   "id": 11001,
+   "timestamp": "2025-01-10T12:00:00Z",
+   "version": 12,
+   "bounds": {
+    "minlat": 38.16,
+    "minlon": 23.69,
+    "maxlat": 38.19,
+    "maxlon": 23.73
+   },
+   "geometry": [
+    {
+     "lat": 38.16,
+     "lon": 23.69
+    },
+    {
+     "lat": 38.16,
+     "lon": 23.73
+    },
+    {
+     "lat": 38.19,
+     "lon": 23.73
+    },
+    {
+     "lat": 38.19,
+     "lon": 23.69
+    },
+    {
+     "lat": 38.16,
+     "lon": 23.69
+    }
+   ],
+   "nodes": [
+    1,
+    2,
+    3,
+    4,
+    1
+   ],
+   "tags": {
+    "boundary": "protected_area",
+    "name": "Εθνικός Δρυμός Πάρνηθας",
+    "name:en": "Parnitha National Park",
+    "protect_class": "2",
+    "designation": "national_park",
+    "wikidata": "Q1324011"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 11002,
+   "timestamp": "2025-02-01T12:00:00Z",
+   "version": 3,
+   "members": [
+    {
+     "type": "way",
+     "ref": 12001,
+     "role": "outer",
+     "geometry": [
+      {
+       "lat": 38.0,
+       "lon": 23.6
+      },
+      {
+       "lat": 38.0,
+       "lon": 23.8
+      },
+      {
+       "lat": 38.3,
+       "lon": 23.8
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 12002,
+     "role": "outer",
+     "geometry": [
+      {
+       "lat": 38.3,
+       "lon": 23.8
+      },
+      {
+       "lat": 38.3,
+       "lon": 23.6
+      },
+      {
+       "lat": 38.0,
+       "lon": 23.6
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 12003,
+     "role": "inner",
+     "geometry": [
+      {
+       "lat": 38.165,
+       "lon": 23.695
+      },
+      {
+       "lat": 38.165,
+       "lon": 23.725
+      },
+      {
+       "lat": 38.185,
+       "lon": 23.725
+      },
+      {
+       "lat": 38.185,
+       "lon": 23.695
+      },
+      {
+       "lat": 38.165,
+       "lon": 23.695
+      }
+     ]
+    }
+   ],
+   "tags": {
+    "type": "multipolygon",
+    "boundary": "protected_area",
+    "name": "Όρος Πάρνηθα (Natura 2000)",
+    "protect_class": "4",
+    "designation": "Natura 2000 SAC"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 11003,
+   "timestamp": "2024-08-01T12:00:00Z",
+   "version": 5,
+   "members": [
+    {
+     "type": "way",
+     "ref": 13001,
+     "role": "outer",
+     "geometry": [
+      {
+       "lat": 38.12,
+       "lon": 24.02
+      },
+      {
+       "lat": 38.12,
+       "lon": 24.06
+      },
+      {
+       "lat": 38.16,
+       "lon": 24.06
+      },
+      {
+       "lat": 38.16,
+       "lon": 24.02
+      },
+      {
+       "lat": 38.12,
+       "lon": 24.02
+      }
+     ]
+    }
+   ],
+   "tags": {
+    "type": "multipolygon",
+    "leisure": "nature_reserve",
+    "name": "Υγρότοπος Σχινιά",
+    "name:en": "Schinias wetland"
+   }
+  }
+ ]
+}

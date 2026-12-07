@@ -1,0 +1,136 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.7 375dc00a",
+ "osm3s": {
+  "timestamp_osm_base": "2026-11-29T10:12:03Z",
+  "timestamp_areas_base": "2026-11-29T09:41:11Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "relation",
+   "id": 9001,
+   "timestamp": "2025-06-14T08:21:44Z",
+   "version": 7,
+   "changeset": 166000000,
+   "user": "hiker",
+   "uid": 1,
+   "bounds": {
+    "minlat": 38.17,
+    "minlon": 23.7,
+    "maxlat": 38.19,
+    "maxlon": 23.73
+   },
+   "members": [
+    {
+     "type": "node",
+     "ref": 5551,
+     "role": "guidepost",
+     "lat": 38.17,
+     "lon": 23.7
+    },
+    {
+     "type": "way",
+     "ref": 8001,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 38.17,
+       "lon": 23.7
+      },
+      {
+       "lat": 38.1725,
+       "lon": 23.705
+      },
+      {
+       "lat": 38.175,
+       "lon": 23.71
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 8002,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 38.18,
+       "lon": 23.72
+      },
+      {
+       "lat": 38.1775,
+       "lon": 23.715
+      },
+      {
+       "lat": 38.175,
+       "lon": 23.71
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 8003,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 38.18,
+       "lon": 23.72
+      },
+      {
+       "lat": 38.185,
+       "lon": 23.725
+      },
+      {
+       "lat": 38.19,
+       "lon": 23.73
+      }
+     ]
+    }
+   ],
+   "tags": {
+    "type": "route",
+    "route": "hiking",
+    "network": "lwn",
+    "name": "Μονοπάτι Μπάφι – Φλαμπούρι",
+    "name:en": "Bafi – Flambouri trail",
+    "ref": "Π1",
+    "operator": "ΕΟΣ Αχαρνών",
+    "osmc:symbol": "red:white:red_bar",
+    "website": "https://example.org/p1"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9004,
+   "timestamp": "2024-03-02T10:00:00Z",
+   "version": 2,
+   "members": [
+    {
+     "type": "way",
+     "ref": 8101,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 38.17,
+       "lon": 23.7
+      },
+      {
+       "lat": 38.175,
+       "lon": 23.71
+      },
+      {
+       "lat": 38.18,
+       "lon": 23.72
+      }
+     ]
+    }
+   ],
+   "tags": {
+    "type": "route",
+    "route": "hiking",
+    "network": "rwn",
+    "name": "Διπλότυπο της δημοσιευμένης"
+   }
+  }
+ ]
+}

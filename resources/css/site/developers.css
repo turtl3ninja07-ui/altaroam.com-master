@@ -1,0 +1,46 @@
+/* /developers (resources/views/developers) and the shared shell of /offline (resources/views/offline) */
+body.page-developers, body.page-offline { background: #06141d; }
+.ar-dev {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 120px 24px 96px;
+    color: #f7f4ef;
+    font-size: 16px;
+    line-height: 1.65;
+}
+.ar-dev a { color: #ff9a57; font-weight: 700; }
+.ar-dev a:hover { color: #ffb37f; }
+.ar-dev-hero { max-width: 760px; margin-bottom: 40px; }
+.ar-dev-kicker { display: inline-block; margin-bottom: 14px; color: #ff6b00; font-size: 13px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+.ar-dev-hero h1 { margin: 0 0 18px; color: #fff; font-size: clamp(36px, 5vw, 58px); font-weight: 900; line-height: 1.04; letter-spacing: -.02em; }
+.ar-dev-hero p { margin: 0; color: rgba(247, 244, 239, .78); font-size: 18px; }
+.ar-dev-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.ar-dev .ar-dev-nav a { padding: 8px 14px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px; color: #f7f4ef; font-size: 14px; text-decoration: none; }
+.ar-dev .ar-dev-nav a:hover { border-color: #ff6b00; color: #ff9a57; }
+
+.ar-dev-section { padding: 36px 0; border-top: 1px solid rgba(255, 255, 255, .1); scroll-margin-top: 96px; }
+.ar-dev-section h2 { margin: 0 0 18px; color: #fff; font-size: 28px; font-weight: 900; letter-spacing: -.01em; }
+.ar-dev-section h3 { margin: 28px 0 12px; color: #fff; font-size: 18px; font-weight: 800; }
+.ar-dev-section p { margin: 0 0 14px; color: rgba(247, 244, 239, .86); }
+.ar-dev-points { margin: 0; padding-left: 20px; color: rgba(247, 244, 239, .86); }
+.ar-dev-points li { margin-bottom: 8px; }
+.ar-dev-note { color: rgba(247, 244, 239, .62) !important; font-size: 14px; }
+
+.ar-dev-table-wrap { overflow-x: auto; border: 1px solid rgba(255, 255, 255, .1); border-radius: 16px; }
+.ar-dev-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.ar-dev-table th { padding: 12px 16px; background: rgba(255, 255, 255, .04); color: rgba(247, 244, 239, .7); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-align: left; text-transform: uppercase; }
+.ar-dev-table td { padding: 12px 16px; border-top: 1px solid rgba(255, 255, 255, .08); color: rgba(247, 244, 239, .86); vertical-align: top; }
+.ar-dev-table td:first-child { white-space: nowrap; }
+.ar-dev code { color: #ffd2b0; font: 500 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.ar-dev-code { margin: 0 0 18px; padding: 16px 18px; overflow-x: auto; border: 1px solid rgba(255, 255, 255, .1); border-radius: 14px; background: #030c12; }
+.ar-dev-code code { color: #e8e3da; white-space: pre; }
+.ar-dev-params { display: grid; gap: 10px; margin: 0 0 18px; }
+.ar-dev-params div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; }
+.ar-dev-params dd { margin: 0; color: rgba(247, 244, 239, .86); }
+
+@media (max-width: 768px) {
+    .ar-dev { padding: 96px 16px 72px; }
+    .ar-dev-hero p { font-size: 16px; }
+    .ar-dev-params div { grid-template-columns: 1fr; gap: 2px; }
+    .ar-dev-table td:first-child { white-space: normal; word-break: break-all; }
+}

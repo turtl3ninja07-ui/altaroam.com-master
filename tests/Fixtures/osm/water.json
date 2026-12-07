@@ -1,0 +1,64 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.7 375dc00a",
+ "osm3s": {
+  "timestamp_osm_base": "2026-11-29T10:12:03Z",
+  "timestamp_areas_base": "2026-11-29T09:41:11Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 6001,
+   "lat": 38.1755,
+   "lon": 23.71,
+   "tags": {
+    "natural": "spring",
+    "name": "Πηγή Κιθάρα",
+    "drinking_water": "yes",
+    "seasonal": "spring"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6002,
+   "lat": 38.1701,
+   "lon": 23.7003,
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6003,
+   "lat": 38.1795,
+   "lon": 23.7192,
+   "tags": {
+    "man_made": "water_well",
+    "name:en": "Old well"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6004,
+   "lat": 38.195,
+   "lon": 23.71,
+   "tags": {
+    "natural": "spring",
+    "name": "Μακρινή πηγή"
+   }
+  },
+  {
+   "type": "way",
+   "id": 6005,
+   "center": {
+    "lat": 38.1726,
+    "lon": 23.7049
+   },
+   "tags": {
+    "man_made": "water_tap",
+    "drinking_water": "no"
+   }
+  }
+ ]
+}

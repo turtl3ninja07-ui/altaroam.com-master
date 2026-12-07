@@ -1,0 +1,30 @@
+<?php
+
+// Rich-text editor toolbar (admin + dashboards): resources/views/components/rich-text.blade.php
+return [
+    'toolbar' => 'Μορφοποίηση κειμένου',
+    'block' => 'Τύπος κειμένου',
+    'paragraph' => 'Παράγραφος',
+    'h2' => 'Επικεφαλίδα 2',
+    'h3' => 'Επικεφαλίδα 3',
+    'h4' => 'Επικεφαλίδα 4',
+    'bold' => 'Έντονα',
+    'italic' => 'Πλάγια',
+    'bullet_list' => 'Λίστα με κουκκίδες',
+    'ordered_list' => 'Αριθμημένη λίστα',
+    'blockquote' => 'Παράθεση',
+    'link' => 'Σύνδεσμος',
+    'clear' => 'Καθαρισμός μορφοποίησης',
+    'undo' => 'Αναίρεση',
+    'redo' => 'Επανάληψη',
+    'link_url' => 'Διεύθυνση συνδέσμου',
+    'link_placeholder' => 'https://… ή email',
+    'link_new_tab' => 'Άνοιγμα σε νέα καρτέλα',
+    'link_apply' => 'Εφαρμογή',
+    'link_remove' => 'Αφαίρεση',
+    'link_cancel' => 'Άκυρο',
+    'link_invalid' => 'Επιτρέπονται μόνο διευθύνσεις http(s):// ή email.',
+    'chars' => 'χαρακτήρες',
+    'loading' => 'Φόρτωση επεξεργαστή…',
+    'failed' => 'Ο επεξεργαστής δεν φόρτωσε· μπορείτε να γράψετε HTML απευθείας.',
+];

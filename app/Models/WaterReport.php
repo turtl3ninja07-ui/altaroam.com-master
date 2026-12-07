@@ -1,0 +1,12 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class WaterReport extends Model
+{
+    protected $table = 'water_reports';
+
+    protected $guarded = [];
+}

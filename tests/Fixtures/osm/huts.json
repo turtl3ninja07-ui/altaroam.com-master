@@ -1,0 +1,93 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.7 375dc00a",
+ "osm3s": {
+  "timestamp_osm_base": "2026-11-29T10:12:03Z",
+  "timestamp_areas_base": "2026-11-29T09:41:11Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 1228309003,
+   "lat": 38.188662,
+   "lon": 23.470615,
+   "tags": {
+    "ele": "1090",
+    "name": "Καταφύγιο \"Βαγγέλης Τσάκος\"",
+    "operator": "ΕΟΣ Αθηνών",
+    "tourism": "alpine_hut"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2010101010,
+   "lat": 38.17825,
+   "lon": 23.71543,
+   "tags": {
+    "ele": "1160",
+    "name": "Καταφύγιο Μπάφι",
+    "name:en": "Bafi Refuge",
+    "tourism": "alpine_hut",
+    "operator": "ΕΟΣ Αχαρνών"
+   }
+  },
+  {
+   "type": "way",
+   "id": 3020202020,
+   "center": {
+    "lat": 37.946,
+    "lon": 22.38
+   },
+   "tags": {
+    "name:en": "Chatzidis Refuge",
+    "name": "Chatzidi Refuge",
+    "ele": "1545",
+    "tourism": "alpine_hut"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1210445788,
+   "lat": 38.695,
+   "lon": 21.44,
+   "tags": {
+    "ele": "1154",
+    "name": "Καταφύγιο ΕΟΣ Αγρινίου",
+    "tourism": "alpine_hut"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4040404040,
+   "lat": 38.53,
+   "lon": 22.3,
+   "tags": {
+    "amenity": "shelter",
+    "shelter_type": "basic_hut",
+    "name": "Καταφύγιο Παπαθανασίου",
+    "ele": "1400"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4050505050,
+   "lat": 37.05,
+   "lon": 22.35,
+   "tags": {
+    "amenity": "shelter",
+    "name": "Στέγαστρο Αγίου Νικολάου"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1514928128,
+   "lat": 39.9,
+   "lon": 21.1,
+   "tags": {
+    "tourism": "wilderness_hut",
+    "ele": "959"
+   }
+  }
+ ]
+}

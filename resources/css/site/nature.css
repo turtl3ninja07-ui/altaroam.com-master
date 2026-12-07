@@ -1,0 +1,193 @@
+/* OpenStreetMap-derived content: route "nature" section (routes/partials/nature) and refuge location panel (refuges/partials/location).
+   Same language as the single route page (routes.css): dark gradient cards, #ff6b00 accent, #f7f4ef text. */
+
+/* ===== Route — #nature ===== */
+.ar-v3-nature .ar-v3-nature-kicker{
+display:block;
+margin:0 0 10px;
+color:#7ED957;
+font-size:12px;
+font-weight:900;
+letter-spacing:.16em;
+text-transform:uppercase;
+}
+.ar-v3-nature h2{margin-bottom:22px}
+.ar-v3-nature .ar-v3-nature-intro{margin:0 0 30px;font-size:16px;line-height:1.7;color:rgba(247,244,239,.72)}
+
+.ar-nature-block + .ar-nature-block{margin-top:34px;padding-top:30px;border-top:1px solid rgba(255,255,255,.06)}
+.ar-nature-block h3{
+margin:0 0 16px;
+color:#f7f4ef;
+font-size:13px;
+font-weight:900;
+letter-spacing:.14em;
+text-transform:uppercase;
+}
+.ar-nature-block h3::before{content:"";display:inline-block;width:18px;height:3px;margin:0 10px 3px 0;border-radius:999px;background:#ff6b00;vertical-align:middle}
+.ar-v3-nature .ar-nature-lead{margin:0 0 14px;font-size:14px;line-height:1.6;color:rgba(247,244,239,.66)}
+
+/* Protected areas: badges */
+.ar-nature-areas{display:flex;flex-wrap:wrap;gap:12px}
+.ar-nature-area{
+display:inline-flex;
+align-items:center;
+gap:12px;
+min-height:54px;
+padding:10px 18px 10px 12px;
+border:1px solid rgba(126,217,87,.32);
+border-radius:14px;
+background:linear-gradient(135deg,rgba(126,217,87,.10),rgba(8,25,36,.86));
+color:#f7f4ef;
+text-decoration:none;
+transition:border-color .2s ease,transform .2s ease;
+}
+.ar-nature-area:hover{border-color:rgba(126,217,87,.7);transform:translateY(-1px)}
+.ar-nature-area-national_park{border-color:rgba(255,107,0,.45);background:linear-gradient(135deg,rgba(255,107,0,.12),rgba(8,25,36,.86))}
+.ar-nature-area-national_park:hover{border-color:#ff6b00}
+.ar-nature-area-icon{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+flex:0 0 32px;
+width:32px;
+height:32px;
+border-radius:10px;
+background:rgba(126,217,87,.16);
+color:#7ED957;
+font-size:16px;
+}
+.ar-nature-area-national_park .ar-nature-area-icon{background:rgba(255,107,0,.16);color:#ff8a33}
+.ar-nature-area-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ar-nature-area-copy strong{font-size:14px;font-weight:800;line-height:1.3}
+.ar-nature-area-copy small{font-size:11px;font-weight:700;letter-spacing:.04em;color:rgba(247,244,239,.6)}
+
+/* Peaks / water: along-track list */
+.ar-nature-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.ar-nature-item{
+display:grid;
+grid-template-columns:38px minmax(0,1fr) auto;
+align-items:center;
+gap:12px;
+padding:12px 14px;
+border:1px solid rgba(255,255,255,.07);
+border-radius:14px;
+background:rgba(255,255,255,.022);
+}
+.ar-nature-item:hover{border-color:rgba(255,107,0,.4)}
+.ar-nature-icon{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+width:38px;
+height:38px;
+border-radius:11px;
+background:rgba(255,107,0,.12);
+color:#ff8a33;
+font-size:16px;
+line-height:1;
+}
+.ar-nature-viewpoint .ar-nature-icon,.ar-nature-cave_entrance .ar-nature-icon{background:rgba(69,167,255,.13);color:#7cc2ff}
+.ar-nature-alpine_hut .ar-nature-icon,.ar-nature-wilderness_hut .ar-nature-icon{background:rgba(126,217,87,.13);color:#9be07c}
+.ar-nature-water-item .ar-nature-icon{background:rgba(69,167,255,.13);font-size:15px}
+.ar-nature-body{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ar-nature-body strong{color:#f7f4ef;font-size:15px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.ar-nature-body span{color:rgba(247,244,239,.58);font-size:12px;line-height:1.45}
+.ar-nature-km{
+padding:6px 10px;
+border:1px solid rgba(255,255,255,.1);
+border-radius:999px;
+color:#ffb27a;
+font-size:12px;
+font-weight:800;
+white-space:nowrap;
+text-decoration:none;
+}
+.ar-nature-km:hover{border-color:#ff6b00;color:#fff}
+.ar-nature-more{
+margin-top:14px;
+padding:9px 18px;
+border:1px solid rgba(255,107,0,.5);
+border-radius:999px;
+background:transparent;
+color:#ffb27a;
+font-size:13px;
+font-weight:800;
+cursor:pointer;
+}
+.ar-nature-more:hover{background:#ff6b00;color:#fff}
+.ar-v3-nature .ar-nature-hint{margin:14px 0 0;font-size:13px;line-height:1.6;color:rgba(247,244,239,.6)}
+
+.ar-v3-nature .ar-nature-attribution{
+margin:30px 0 0;
+padding-top:16px;
+border-top:1px solid rgba(255,255,255,.06);
+font-size:12px;
+line-height:1.6;
+color:rgba(247,244,239,.5);
+}
+.ar-nature-attribution a,.alt-refuge-location-source a{color:#ffb27a;text-decoration:none}
+.ar-nature-attribution a:hover,.alt-refuge-location-source a:hover{color:#fff;text-decoration:underline}
+
+@media(max-width:1100px){
+.ar-nature-list{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+.ar-v3-nature .ar-v3-nature-intro{font-size:15px}
+.ar-nature-area{width:100%}
+.ar-nature-item{grid-template-columns:34px minmax(0,1fr) auto;padding:10px 12px}
+.ar-nature-icon{width:34px;height:34px}
+}
+
+/* ===== Refuge — location panel (sits in the main column of .alt-refuge-layout) ===== */
+.alt-refuge-layout:has(> .alt-refuge-location){grid-auto-flow:row dense}
+.alt-refuge-layout > .alt-refuge-location{grid-column:1}
+.alt-refuge-location-map{
+--ar-map-height:340px;
+overflow:hidden;
+border:1px solid rgba(255,255,255,.12);
+border-radius:14px;
+background:#0b2230;
+}
+.alt-refuge-location-meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;margin-top:18px}
+.alt-refuge-location-coords,.alt-refuge-location-links{
+padding:16px 18px;
+border:1px solid rgba(255,255,255,.12);
+border-radius:14px;
+background:rgba(10,30,42,.6);
+}
+.alt-refuge-location-coords strong{display:block;color:#fff;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.alt-refuge-location-coords small{display:block;margin-top:4px;color:rgba(255,255,255,.55);font-size:12px}
+.alt-refuge-location-copy{
+margin-top:10px;
+padding:6px 12px;
+border:1px solid rgba(255,255,255,.18);
+border-radius:999px;
+background:transparent;
+color:#fff;
+font-size:12px;
+font-weight:800;
+cursor:pointer;
+}
+.alt-refuge-location-copy:hover{border-color:#ff6b00;color:#ff7a3d}
+.alt-refuge-location-links > div{display:flex;flex-wrap:wrap;gap:8px}
+.alt-refuge-location-link{
+display:inline-flex;
+align-items:center;
+min-height:36px;
+padding:0 14px;
+border:1px solid rgba(255,255,255,.14);
+border-radius:10px;
+background:rgba(5,20,29,.7);
+color:#fff;
+font-size:13px;
+font-weight:800;
+text-decoration:none;
+}
+.alt-refuge-location-link:hover{border-color:#ff6b00;color:#ff7a3d}
+.alt-refuge-location-link.is-google{border-color:rgba(255,107,0,.45)}
+.alt-refuge-location-source{margin:16px 0 0;color:rgba(255,255,255,.55);font-size:12px;line-height:1.6}
+
+@media(max-width:768px){
+.alt-refuge-location-map{--ar-map-height:260px}
+.alt-refuge-location-meta{grid-template-columns:1fr}
+}

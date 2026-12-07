@@ -1,0 +1,55 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.7 375dc00a",
+ "osm3s": {
+  "timestamp_osm_base": "2026-11-29T10:12:03Z",
+  "timestamp_areas_base": "2026-11-29T09:41:11Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "relation",
+   "id": 9001,
+   "tags": {
+    "type": "route",
+    "route": "hiking",
+    "network": "lwn",
+    "name": "Μονοπάτι Μπάφι – Φλαμπούρι",
+    "name:en": "Bafi – Flambouri trail",
+    "ref": "Π1",
+    "operator": "ΕΟΣ Αχαρνών",
+    "osmc:symbol": "red:white:red_bar"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9002,
+   "tags": {
+    "type": "route",
+    "route": "foot",
+    "network": "rwn",
+    "name": "Ήδη εισαγμένο"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9003,
+   "tags": {
+    "type": "route",
+    "route": "hiking",
+    "network": "lwn",
+    "ref": "3"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9004,
+   "tags": {
+    "type": "route",
+    "route": "hiking",
+    "network": "rwn",
+    "name": "Διπλότυπο της δημοσιευμένης"
+   }
+  }
+ ]
+}

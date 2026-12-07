@@ -1,0 +1,23 @@
+/* /register page: the auth popup box (auth-popup.css) rendered in-flow. */
+.ar-register-page {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 16px 88px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,107,0,.12), transparent 40%),
+    #06141d;
+}
+.ar-register-page .ar-register-box {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+  width: min(100%, 430px);
+}
+.ar-register-box h1 {
+  color: #fff;
+  margin: 10px 0;
+  font-size: 28px;
+}

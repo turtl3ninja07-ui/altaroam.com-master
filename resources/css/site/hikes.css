@@ -1,0 +1,285 @@
+/* Community: hike logs, ratings + difficulty votes, save (heart) and region follow buttons,
+   map photo layer, dashboard "My hikes" / "Saved routes", passport hikes. Dark route page look. */
+
+/* ---------- Save (heart) button ---------- */
+.alt-route-card-wrap { position: relative; min-width: 0; }
+.ar-save-form { margin: 0; }
+.ar-save-card { position: absolute; top: 14px; right: 14px; z-index: 6; }
+.ar-save-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 42px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 99px;
+  background: rgba(6,20,29,.62);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: .18s ease;
+}
+.ar-save-btn .ar-save-icon { font-size: 20px; line-height: 1; }
+.ar-save-btn:hover { border-color: #ff6b00; transform: translateY(-1px); }
+.ar-save-btn.is-saved { border-color: #ff6b00; color: #ff8a3d; }
+.ar-save-btn.is-saved .ar-save-text { color: #fff; }
+.ar-save-btn:focus-visible { outline: 2px solid #ff6b00; outline-offset: 2px; }
+.ar-save-btn:disabled { opacity: .7; cursor: progress; }
+.ar-save-page .ar-save-btn { min-height: 46px; padding: 0 18px; }
+.ar-card-rating { color: #ffd27a; font-weight: 800; }
+.ar-card-voted { opacity: .9; }
+
+/* ---------- Region follow ---------- */
+.ar-follow-form { display: inline-flex; margin: 0; }
+.ar-follow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 99px;
+  background: transparent;
+  color: rgba(247,244,239,.9);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .18s ease;
+}
+.ar-follow-btn:hover { border-color: #ff6b00; }
+.ar-follow-btn.is-following { border-color: rgba(74,222,128,.5); background: rgba(74,222,128,.1); color: #bbf7d0; }
+.ar-follow-btn:focus-visible { outline: 2px solid #ff6b00; outline-offset: 2px; }
+.ar-archive-follow { width: min(1080px, calc(100% - 48px)); margin: -6px auto 18px; }
+
+/* ---------- Recent hikes (single route) ---------- */
+.ar-hikes-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.ar-hikes-section .ar-hikes-intro { margin: -10px 0 22px; color: rgba(247,244,239,.72); font-size: 16px; line-height: 1.7; }
+.ar-hikes-last { color: #fff; }
+.ar-hikes-flash { margin: 0 0 20px; padding: 14px 18px; border: 1px solid rgba(74,222,128,.4); border-radius: 16px; background: rgba(74,222,128,.10); color: #bbf7d0; font-weight: 700; }
+.ar-hikes-error { margin: 6px 0 0; color: #ffb3b3; font-size: 14px; }
+.ar-hikes-errors { margin-bottom: 18px; padding: 12px 16px; border: 1px solid rgba(255,74,74,.45); border-radius: 14px; background: rgba(255,74,74,.10); color: #ffc9cb; font-size: 14px; }
+.ar-hikes-errors ul { margin: 0; padding-left: 18px; }
+
+.ar-rating-summary {
+  display: grid;
+  grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
+  gap: 18px 28px;
+  margin: 0 0 24px;
+  padding: 20px 22px;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 22px;
+  background: rgba(255,255,255,.025);
+}
+.ar-rating-score { display: grid; align-content: start; gap: 4px; }
+.ar-rating-score strong { color: #fff; font-size: 40px; font-weight: 900; line-height: 1; }
+.ar-rating-score small { color: rgba(247,244,239,.6); font-size: 13px; }
+/* Fractional stars: grey row + gold row clipped to rating/5 */
+.ar-stars {
+  --rating: 0;
+  position: relative;
+  display: inline-block;
+  width: max-content;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,.22);
+  white-space: nowrap;
+}
+.ar-stars::before { content: "★★★★★"; }
+.ar-stars::after {
+  content: "★★★★★";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--rating) / 5 * 100%);
+  overflow: hidden;
+  color: #ffb020;
+}
+.ar-difficulty-votes-title { display: block; margin-bottom: 8px; color: rgba(247,244,239,.75); font-size: 12px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+.ar-difficulty-votes ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ar-difficulty-votes li { display: grid; grid-template-columns: 90px minmax(0, 1fr) 80px; align-items: center; gap: 10px; color: rgba(247,244,239,.85); font-size: 14px; }
+.ar-difficulty-votes small { color: rgba(247,244,239,.55); }
+.ar-vote-bar { height: 8px; overflow: hidden; border-radius: 99px; background: rgba(255,255,255,.08); }
+.ar-vote-bar b { display: block; height: 100%; border-radius: inherit; background: #ff6b00; }
+.ar-voted-easy .ar-vote-bar b { background: #3f8f55; }
+.ar-voted-hard .ar-vote-bar b { background: #b9341c; }
+.ar-vote-pct { text-align: right; font-weight: 800; }
+.ar-rate-form { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 22px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.07); }
+
+.ar-star-input { display: inline-flex; flex-direction: row-reverse; justify-content: flex-end; gap: 2px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.ar-star-input legend { float: left; width: 100%; margin-bottom: 6px; color: rgba(247,244,239,.75); font-size: 12px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+.ar-star-input input { position: absolute; opacity: 0; pointer-events: none; }
+.ar-star-input label { color: rgba(255,255,255,.25); font-size: 30px; line-height: 1; cursor: pointer; transition: color .12s ease; }
+.ar-star-input label:hover,
+.ar-star-input label:hover ~ label,
+.ar-star-input input:checked ~ label { color: #ffb020; }
+.ar-star-input input:focus-visible + label { outline: 2px solid #ff6b00; outline-offset: 2px; border-radius: 4px; }
+
+.ar-chip-input { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; margin: 0 0 18px; padding: 0; border: 0; }
+.ar-chip-input legend { display: block; width: 100%; margin-bottom: 10px; color: rgba(247,244,239,.75); font-size: 12px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+.ar-rate-form .ar-chip-input { margin: 0; }
+.ar-chip { position: relative; cursor: pointer; }
+.ar-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.ar-chip span,
+.ar-chip-static {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 99px;
+  color: rgba(247,244,239,.85);
+  font-size: 14px;
+  font-weight: 700;
+  transition: .18s ease;
+}
+.ar-chip-static { min-height: 30px; padding: 0 12px; font-size: 13px; }
+.ar-chip:hover span { border-color: rgba(255,107,0,.6); }
+.ar-chip input:checked + span { border-color: #ff6b00; background: rgba(255,107,0,.18); color: #fff; }
+.ar-chip input:focus-visible + span { outline: 2px solid #ff6b00; outline-offset: 2px; }
+
+.ar-hike-list { display: grid; gap: 14px; margin: 0 0 24px; padding: 0; list-style: none; }
+.ar-hike { padding: 18px 20px; border: 1px solid rgba(255,255,255,.07); border-radius: 22px; background: rgba(255,255,255,.025); }
+.ar-hike-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.ar-hike-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.ar-hike-name { display: block; color: #fff; font-weight: 800; text-decoration: none; }
+a.ar-hike-name:hover { color: #ffb27a; }
+.ar-hike-head time { color: rgba(247,244,239,.55); font-size: 13px; }
+.ar-hike-conditions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.ar-hike-report { color: rgba(247,244,239,.88); font-size: 15px; line-height: 1.7; }
+.ar-hike-report p { margin: 0 0 8px; }
+.ar-hike-report a { color: #ffb27a; }
+.ar-hike-photos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ar-hike-photos a { display: block; width: 96px; height: 96px; overflow: hidden; border-radius: 12px; }
+.ar-hike-photos img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.ar-hike-photos a:hover img { transform: scale(1.06); }
+.ar-hike-flag { margin-top: 10px; color: rgba(247,244,239,.5); font-size: 13px; }
+.ar-hike-flag summary { cursor: pointer; }
+.ar-hike-flag form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.ar-hike-flag input[type="text"] { flex: 1 1 220px; min-height: 36px; padding: 0 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; background: rgba(0,0,0,.25); color: #fff; font: inherit; font-size: 14px; }
+
+.ar-hikes-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 24px;
+  border: 1px solid #ff6b00;
+  border-radius: 14px;
+  background: #ff6b00;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .22s ease;
+}
+.ar-hikes-btn:hover { background: #ff7a1a; border-color: #ff7a1a; transform: translateY(-2px); }
+.ar-hikes-btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+.ar-hikes-btn.is-small { min-height: 42px; padding: 0 18px; font-size: 14px; }
+.ar-hikes-link { padding: 0; border: 0; background: none; color: #ffb27a; font: inherit; font-size: 14px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+.ar-hike-form { margin-top: 10px; padding: 26px; border: 1px solid rgba(255,107,0,.3); border-radius: 24px; background: rgba(255,107,0,.04); scroll-margin-top: 140px; }
+.ar-hike-form h3 { margin: 0 0 6px; color: #fff; font-size: 24px; }
+.ar-hikes-section .ar-hike-form-intro { margin: 0 0 18px; color: rgba(247,244,239,.62); font-size: 14px; line-height: 1.6; }
+.ar-hike-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 22px; margin-bottom: 18px; }
+.ar-hike-label { display: block; margin-bottom: 10px; color: rgba(247,244,239,.75); font-size: 12px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+.ar-hike-form textarea,
+.ar-hike-form input[type="file"],
+.ar-hike-form input[type="date"],
+.ar-hike-edit input[type="date"],
+.ar-hike-edit input[type="number"],
+.ar-hike-edit textarea,
+.ar-hike-edit input[type="file"] {
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 14px;
+  background: rgba(0,0,0,.25);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  color-scheme: dark;
+}
+.ar-hike-form input[type="file"],
+.ar-hike-edit input[type="file"] { margin-bottom: 6px; padding: 10px; font-size: 13px; }
+.ar-hike-form textarea:focus,
+.ar-hike-form input:focus { outline: none; border-color: #ff6b00; }
+.ar-hike-help { display: block; margin: 0 0 18px; color: rgba(247,244,239,.55); font-size: 13px; line-height: 1.5; }
+.ar-hike-check { display: flex; align-items: center; gap: 10px; margin: 4px 0 4px; color: #fff; font-weight: 700; cursor: pointer; }
+.ar-hike-check input[type="checkbox"] { width: 20px; height: 20px; accent-color: #ff6b00; }
+.ar-hike-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.ar-hike-regions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.07); color: rgba(247,244,239,.7); font-size: 14px; }
+
+.ar-hike-lightbox figure { display: grid; justify-items: center; gap: 10px; margin: 0; }
+.ar-hike-lightbox figcaption { color: rgba(255,255,255,.8); font-size: 14px; }
+
+/* ---------- Map photo layer ---------- */
+.ar-map-photo {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 3px solid #fff;
+  border-radius: 12px;
+  background: #0b1d2a center / cover no-repeat;
+  box-shadow: 0 4px 14px rgba(11,29,42,.4);
+  cursor: pointer;
+  transition: transform .15s ease;
+}
+.ar-map-photo:hover,
+.ar-map-photo:focus-visible { z-index: 5; transform: scale(1.18); outline: none; }
+.ar-map-photos-toggle.is-active { color: #ff6b00; }
+
+/* ---------- Dashboard: My hikes / Saved routes ---------- */
+.ar-hub-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ar-hub-hike { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 14px 16px; border: 1px solid rgba(255,255,255,.08); border-radius: 18px; background: rgba(255,255,255,.03); }
+.ar-hub-hike img,
+.ar-hub-hike .ar-hub-thumb { width: 72px; height: 56px; border-radius: 12px; object-fit: cover; background: rgba(255,255,255,.06); }
+.ar-hub-hike h3 { margin: 0 0 4px; font-size: 17px; }
+.ar-hub-hike h3 a { color: #fff; text-decoration: none; }
+.ar-hub-hike-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; color: rgba(247,244,239,.6); font-size: 13px; }
+.ar-hub-badge { padding: 2px 9px; border-radius: 99px; background: rgba(255,255,255,.08); color: rgba(247,244,239,.85); font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.ar-hub-badge.is-public { background: rgba(74,222,128,.14); color: #bbf7d0; }
+.ar-hub-badge.is-reported { background: rgba(255,176,32,.16); color: #ffd27a; }
+.ar-hub-badge.is-rejected { background: rgba(255,74,74,.15); color: #ffb3b3; }
+.ar-hub-hike-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ar-hub-empty { color: rgba(247,244,239,.62); }
+.ar-hike-edit-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; margin: 0 0 18px; }
+.ar-hike-edit-photo { padding: 10px; border: 1px solid rgba(255,255,255,.08); border-radius: 16px; background: rgba(255,255,255,.03); font-size: 13px; }
+.ar-hike-edit-photo img { width: 100%; height: 120px; margin-bottom: 8px; border-radius: 10px; object-fit: cover; }
+.ar-hike-edit-photo input[type="number"] { margin-bottom: 6px; padding: 8px 10px; }
+.ar-hike-edit-photo small { display: block; color: rgba(247,244,239,.55); }
+.ar-saved-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-bottom: 30px; }
+.ar-region-follows { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- Passport: hikes ---------- */
+.ar-hikes-passport .ar-hike-list { margin: 16px 0 0; }
+.ar-passport-hike { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: center; }
+.ar-passport-hike img,
+.ar-passport-hike .ar-hub-thumb { width: 84px; height: 64px; border-radius: 12px; object-fit: cover; background: rgba(0,0,0,.08); }
+.ar-passport-hike h4 { margin: 0 0 4px; }
+.ar-passport-hike h4 a { color: inherit; }
+
+@media (max-width: 700px) {
+  .ar-rating-summary { grid-template-columns: 1fr; }
+  .ar-difficulty-votes li { grid-template-columns: 76px minmax(0, 1fr) 70px; }
+  .ar-hub-hike { grid-template-columns: 56px minmax(0, 1fr); }
+  .ar-hub-hike-actions { grid-column: 1 / -1; }
+  .ar-save-card { top: 10px; right: 10px; }
+}
+
+/* Contributor Hub: click-to-place map for hike photos */
+.ar-hike-place-map { margin: 0 0 16px; }
+.ar-hike-place-map .ar-map-wrap { margin-top: 8px; }
+.ar-hike-place-active { color: var(--ar-d-orange, #ff6b00); font-weight: 700; }
+.ar-hike-place-btn { display: inline-block; margin: 6px 0 2px; }
+.ar-hike-place-btn.is-active { color: var(--ar-d-orange, #ff6b00); font-weight: 700; }
+.ar-hike-edit-photo.is-placed input[type="number"] { border-color: var(--ar-d-orange, #ff6b00); }

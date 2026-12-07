@@ -1,0 +1,141 @@
+<?php
+
+use App\Http\Controllers\ActionController;
+use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\DevelopersController;
+use App\Http\Controllers\Discovery\CollectionController;
+use App\Http\Controllers\Discovery\NearbyController;
+use App\Http\Controllers\Discovery\RegionController;
+use App\Http\Controllers\Discovery\TripController;
+use App\Http\Controllers\EcosystemController;
+use App\Http\Controllers\EventController;
+use App\Http\Controllers\GuideController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LegacyController;
+use App\Http\Controllers\NewsletterController;
+use App\Http\Controllers\OfflineController;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\PartnerController;
+use App\Http\Controllers\PassportController;
+use App\Http\Controllers\RefugeController;
+use App\Http\Controllers\Refuges\StayRequestController;
+use App\Http\Controllers\RouteController;
+use App\Http\Controllers\RouteMapController;
+use App\Http\Controllers\Safety\HikePlanController;
+use App\Http\Controllers\SearchController;
+use App\Http\Controllers\SiteGateController;
+use Illuminate\Support\Facades\Route;
+
+/*
+| Public pages are registered once per locale. Greek (default) keeps the legacy
+| WordPress paths; English lives under /en/ with English slugs. Route names are
+| the same in both, with an "en." prefix for English: use lroute() in views.
+*/
+$paths = [
+    'el' => ['routes' => 'diadromes', 'refuges' => 'katafigia', 'refuge' => 'katafygia', 'actions' => 'draseis', 'action' => 'draseis', 'privacy' => 'privacy-policy-2', 'regions' => 'perioxes', 'region' => 'route-region'],
+    'en' => ['routes' => 'routes', 'refuges' => 'refuges', 'refuge' => 'refuges', 'actions' => 'actions', 'action' => 'actions', 'privacy' => 'privacy-policy', 'regions' => 'regions', 'region' => 'regions'],
+];
+
+foreach ($paths as $locale => $p) {
+    Route::middleware("locale:{$locale}")
+        ->prefix($locale === 'el' ? '' : $locale)
+        ->name($locale === 'el' ? '' : "{$locale}.")
+        ->group(function () use ($p) {
+            Route::get('/', HomeController::class)->name('home');
+            Route::get('search', SearchController::class)->name('search');
+
+            Route::get($p['routes'], [RouteController::class, 'index'])->name('routes.index');
+            Route::get('routes/{trail:slug}', [RouteController::class, 'show'])->name('routes.show');
+
+            Route::get($p['refuges'], [RefugeController::class, 'index'])->name('refuges.index');
+            Route::get("{$p['refuge']}/{refuge:slug}", [RefugeController::class, 'show'])->name('refuges.show');
+
+            Route::get('tips', [GuideController::class, 'index'])->name('guides.index');
+            Route::get('tips-guides/{guide:slug}', [GuideController::class, 'show'])->name('guides.show');
+
+            Route::get($p['actions'], [ActionController::class, 'index'])->name('actions.index');
+            Route::get("{$p['action']}/{action:slug}", [ActionController::class, 'show'])->name('actions.show');
+
+            Route::get('ecosystem', [EcosystemController::class, 'index'])->name('ecosystem.index');
+            Route::get('ecosystem/{organization:slug}', [EcosystemController::class, 'show'])->name('ecosystem.show');
+
+            Route::get('author/{user:slug}', PassportController::class)->name('passport');
+
+            Route::get('about', [PageController::class, 'about'])->name('about');
+            Route::get('contact', [ContactController::class, 'show'])->name('contact');
+            Route::get($p['privacy'], [PageController::class, 'privacy'])->name('privacy');
+            Route::get('terms', [PageController::class, 'terms'])->name('terms');
+            Route::get('register', [AuthController::class, 'registerPage'])->name('register');
+
+            // "Share my hike" (noindex): public share page + the creator's secret manage page; posts in routes/safety.php
+            Route::get('hike/{plan}', [HikePlanController::class, 'show'])->name('hike.show');
+            Route::get('hike/{plan}/manage/{secret}', [HikePlanController::class, 'manage'])->name('hike.manage');
+            // Saved routes on this device (service worker / Cache Storage) and the open data + embed docs
+            Route::get('offline', [OfflineController::class, 'page'])->name('offline');
+            Route::get('developers', DevelopersController::class)->name('developers');
+            // Discovery & planning: region landing pages, seasonal collections, nearby, trip planner
+            Route::get($p['regions'], [RegionController::class, 'index'])->name('regions.index');
+            Route::get("{$p['region']}/{region:slug}", [RegionController::class, 'show'])->name('regions.show');
+            Route::get("{$p['region']}/{region:slug}/map.json", [RegionController::class, 'map'])->middleware('throttle:60,1')->name('regions.map');
+            Route::get('collections', [CollectionController::class, 'index'])->name('collections.index');
+            Route::get('collections/{slug}', [CollectionController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('collections.show');
+            Route::get('nearby', [NearbyController::class, 'index'])->name('nearby');
+            Route::get('nearby/data.json', [NearbyController::class, 'data'])->middleware('throttle:60,1')->name('nearby.data');
+            Route::get('trips/plan', [TripController::class, 'plan'])->name('trips.plan');
+            Route::get('trips/search.json', [TripController::class, 'search'])->middleware('throttle:120,1')->name('trips.search');
+            Route::get('trips/draft/map.json', [TripController::class, 'draftMap'])->middleware('throttle:60,1')->name('trips.draft.map');
+            Route::get('trips/draft/trip.gpx', [TripController::class, 'draftGpx'])->middleware('throttle:30,1')->name('trips.draft.gpx');
+            Route::get('trips', [TripController::class, 'index'])->middleware('auth')->name('trips.index');
+            Route::get('trips/{trip:share_token}', [TripController::class, 'show'])->where('trip', '[a-z0-9]{12,24}')->name('trips.show');
+            Route::get('trips/{trip:share_token}/map.json', [TripController::class, 'map'])->where('trip', '[a-z0-9]{12,24}')->middleware('throttle:60,1')->name('trips.map');
+            Route::get('trips/{trip:share_token}/trip.gpx', [TripController::class, 'gpx'])->where('trip', '[a-z0-9]{12,24}')->middleware('throttle:30,1')->name('trips.gpx');
+            // Refuge stay requests, events calendar, local partners (POSTs too, so validation and emails follow the locale)
+            Route::post("{$p['refuge']}/{refuge:slug}/stay-request", [StayRequestController::class, 'store'])->middleware('throttle:5,10')->name('refuges.stay-request');
+
+            Route::get('events', [EventController::class, 'index'])->name('events.index');
+            Route::get('events/{event:slug}', [EventController::class, 'show'])->name('events.show');
+            Route::post('events/{event:slug}/register', [EventController::class, 'register'])->middleware('throttle:10,10')->name('events.register');
+            Route::get('events/registration/{registration:token}', [EventController::class, 'registration'])->name('events.registration');
+            Route::post('events/registration/{registration:token}/cancel', [EventController::class, 'cancel'])->middleware('throttle:10,1')->name('events.cancel');
+
+            Route::get('partners', [PartnerController::class, 'index'])->name('partners.index');
+            Route::get('partners/become', [PartnerController::class, 'become'])->name('partners.become');
+            Route::post('partners/become', [PartnerController::class, 'inquire'])->middleware('throttle:5,10')->name('partners.inquiry');
+        });
+}
+
+// Event calendar file and partner click tracking; same URL for both locales
+Route::get('events/{event:slug}/calendar.ics', [EventController::class, 'ics'])->name('events.ics');
+Route::get('partners/{partner:slug}/visit', [PartnerController::class, 'visit'])->middleware('throttle:60,1')->name('partners.visit');
+Route::post('partners/{partner:slug}/click/{target}', [PartnerController::class, 'click'])->middleware('throttle:60,1')->name('partners.click');
+
+// Route page map data (GeoJSON); same URL for both locales
+Route::get('routes/{trail:slug}/map.json', RouteMapController::class)->middleware('throttle:120,1')->name('routes.map');
+// "Save for offline": the URLs and map area to cache for a route (resources/js/site/offline.js)
+Route::get('routes/{trail:slug}/offline.json', [OfflineController::class, 'manifest'])->middleware('throttle:30,1')->name('routes.offline');
+
+Route::get('gate', [SiteGateController::class, 'show'])->name('gate.show');
+Route::post('gate', [SiteGateController::class, 'unlock'])->middleware('throttle:10,1')->name('gate.unlock');
+
+Route::post('contact', [ContactController::class, 'store'])->middleware('throttle:5,10')->name('contact.store');
+Route::post('ecosystem/{organization:slug}/join', [EcosystemController::class, 'join'])->middleware('throttle:10,10')->name('ecosystem.join');
+Route::post('newsletter', NewsletterController::class)->middleware('throttle:10,10')->name('newsletter.store');
+
+// Saved trips (members only; JSON from the planner)
+Route::middleware(['auth', 'throttle:30,1'])->group(function () {
+    Route::post('trips', [TripController::class, 'store'])->name('trips.store');
+    Route::put('trips/{trip:share_token}', [TripController::class, 'update'])->name('trips.update');
+    Route::delete('trips/{trip:share_token}', [TripController::class, 'destroy'])->name('trips.destroy');
+});
+
+Route::post('login', [AuthController::class, 'login'])->middleware('throttle:10,1')->name('login');
+Route::post('register', [AuthController::class, 'register'])->middleware('throttle:5,10')->name('register.store');
+Route::post('logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+Route::get('login', fn () => redirect()->route('home', ['login' => 1]))->name('login.page');
+
+// Legacy WordPress URLs that no longer exist as pages
+Route::get('katafygia', fn () => redirect()->route('refuges.index', status: 301));
+Route::get('perifereia/{region}', [LegacyController::class, 'refugeRegion']);
+Route::get('en/{any}', [LegacyController::class, 'englishFallback'])->where('any', '.*');
+Route::fallback([LegacyController::class, 'fallback']);

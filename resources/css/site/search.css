@@ -1,0 +1,95 @@
+/* Search results — DB template 3631 (constrained 1180px, 3-col cards) as rendered on live. */
+.ar-search-page {
+  padding: 72px 24px 88px;
+  box-sizing: border-box;
+}
+.ar-search-page > * {
+  max-width: 1180px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.ar-search-page .wp-block-query-title {
+  font-size: var(--wp--preset--font-size--x-large);
+  font-style: normal;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 36px;
+  overflow-wrap: anywhere;
+}
+.ar-search-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ar-search-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #112735;
+  border: 1px solid #244052;
+  border-radius: 16px;
+  padding: 20px 20px 22px;
+  min-width: 0;
+}
+.ar-search-card .wp-block-post-featured-image { margin: 0; }
+.ar-search-card .wp-block-post-featured-image a { display: block; }
+.ar-search-card .wp-block-post-featured-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.ar-search-card--organization .wp-block-post-featured-image img {
+  object-fit: contain;
+  background: rgba(255,255,255,.04);
+  padding: 18px;
+}
+.ar-search-type {
+  color: #ff6b00;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.ar-search-card .wp-block-post-title {
+  margin: -10px 0 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.ar-search-card .wp-block-post-title a { color: #fff; text-decoration: none; }
+.ar-search-card .wp-block-post-title a:hover { color: #ff6b00; }
+.ar-search-card .wp-block-post-excerpt p { margin: 0; color: #c7d3da; font-size: 15px; line-height: 1.6; }
+.ar-search-card .wp-block-post-excerpt__more-text { margin-top: 8px !important; }
+.ar-search-card .wp-block-post-excerpt__more-link { color: #ff6b00; font-weight: 700; text-decoration: none; }
+.ar-search-card .wp-block-post-date { margin-top: auto; color: #91a6b2; font-size: 13px; }
+
+.ar-search-empty {
+  text-align: center;
+  color: #c7d3da;
+  padding: 48px 0;
+  margin: 0;
+  font-size: clamp(14px, 0.875rem + ((1vw - 3.2px) * 0.435), 18px);
+}
+
+.ar-search-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 48px;
+  font-weight: 700;
+}
+.ar-search-pagination a,
+.ar-search-pagination span { color: #fff; text-decoration: none; }
+.ar-search-pagination .wp-block-query-pagination-numbers { display: flex; gap: 12px; }
+.ar-search-pagination .current { color: #ff6b00; }
+.ar-search-pagination .is-disabled { opacity: .3; }
+.ar-search-pagination a:hover { color: #ff6b00; }
+
+@media (max-width: 1000px) { .ar-search-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .ar-search-grid { grid-template-columns: 1fr; } .ar-search-page { padding: 48px 16px 64px; } }

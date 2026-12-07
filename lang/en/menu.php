@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'primary' => 'Primary navigation',
+    'open' => 'Open menu',
+    'home' => 'Home',
+    'routes' => 'Routes',
+    'more' => 'More',
+    'refuges' => 'Refuges',
+    'actions' => 'Actions',
+    'guides' => 'Tips & Guides',
+    'ecosystem' => 'EcoSystem',
+    'contact' => 'Contact',
+    'account' => 'Account',
+    'dashboard' => 'Dashboard',
+    'search' => 'Search',
+    'language' => 'Language',
+    'footer' => 'Footer navigation',
+    'privacy' => 'Privacy Policy',
+    'terms' => 'Terms of Use',
+    'about' => 'AltaRoam',
+    'copyright' => 'Copyright © :year – AltaRoam',
+    'regions' => 'Regions',
+    'trips' => 'Trip planner',
+    'events' => 'Events',
+    'partners' => 'Partners',
+];

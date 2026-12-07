@@ -1,0 +1,51 @@
+/* WordPress global styles as rendered on production (theme.json + DB overrides) */
+:root {
+    --wp--preset--color--navy: #0b1d2a;
+    --wp--preset--color--navy-light: #122b3d;
+    --wp--preset--color--orange: #ff6b00;
+    --wp--preset--color--off-white: #f7f4ef;
+    --wp--preset--color--white: #ffffff;
+    --wp--preset--font-size--small: 13px;
+    --wp--preset--font-size--medium: clamp(14px, 0.875rem + ((1vw - 3.2px) * 0.652), 20px);
+    --wp--preset--font-size--large: clamp(22.041px, 1.378rem + ((1vw - 3.2px) * 1.517), 36px);
+    --wp--preset--font-size--x-large: clamp(25.014px, 1.563rem + ((1vw - 3.2px) * 1.846), 42px);
+    --wp--preset--spacing--60: 2.25rem;
+    --ar-font: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --ar-font-display: 'Abril Fatface', Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background: var(--wp--preset--color--navy);
+    color: var(--wp--preset--color--off-white);
+    font-family: var(--ar-font);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 { font-family: var(--ar-font); font-weight: 800; line-height: 1.08; }
+
+a { color: var(--wp--preset--color--orange); }
+
+img { max-width: 100%; height: auto; }
+
+button, input, select, textarea { font: inherit; }
+
+.screen-reader-text {
+    border: 0; clip: rect(1px, 1px, 1px, 1px); clip-path: inset(50%);
+    height: 1px; margin: -1px; overflow: hidden; padding: 0; position: absolute;
+    width: 1px; word-wrap: normal !important;
+}
+
+.has-small-font-size { font-size: var(--wp--preset--font-size--small); }
+
+[x-cloak] { display: none !important; }
+
+/* Generic page shell (page.html / index.html / 404) */
+.ar-platform-main { width: 100%; max-width: none; margin: 0; padding: 0; }
+.ar-generic-main { padding: var(--wp--preset--spacing--60) 24px; max-width: 1240px; margin: 0 auto; }
+.ar-generic-main > .ar-constrained { max-width: 780px; margin-inline: auto; }

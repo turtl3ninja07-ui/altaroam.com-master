@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="AltaRoam test" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk><name>Μπάφι test</name><trkseg>
+    <trkpt lat="38.170000" lon="23.700000"><ele>900</ele></trkpt>
+    <trkpt lat="38.170500" lon="23.701000"><ele>915</ele></trkpt>
+    <trkpt lat="38.171000" lon="23.702000"><ele>930</ele></trkpt>
+    <trkpt lat="38.171500" lon="23.703000"><ele>945</ele></trkpt>
+    <trkpt lat="38.172000" lon="23.704000"><ele>960</ele></trkpt>
+    <trkpt lat="38.172500" lon="23.705000"><ele>975</ele></trkpt>
+    <trkpt lat="38.173000" lon="23.706000"><ele>990</ele></trkpt>
+    <trkpt lat="38.173500" lon="23.707000"><ele>1005</ele></trkpt>
+    <trkpt lat="38.174000" lon="23.708000"><ele>1020</ele></trkpt>
+    <trkpt lat="38.174500" lon="23.709000"><ele>1035</ele></trkpt>
+    <trkpt lat="38.175000" lon="23.710000"><ele>1050</ele></trkpt>
+    <trkpt lat="38.175500" lon="23.711000"><ele>1065</ele></trkpt>
+    <trkpt lat="38.176000" lon="23.712000"><ele>1080</ele></trkpt>
+    <trkpt lat="38.176500" lon="23.713000"><ele>1095</ele></trkpt>
+    <trkpt lat="38.177000" lon="23.714000"><ele>1110</ele></trkpt>
+    <trkpt lat="38.177500" lon="23.715000"><ele>1125</ele></trkpt>
+    <trkpt lat="38.178000" lon="23.716000"><ele>1140</ele></trkpt>
+    <trkpt lat="38.178500" lon="23.717000"><ele>1155</ele></trkpt>
+    <trkpt lat="38.179000" lon="23.718000"><ele>1170</ele></trkpt>
+    <trkpt lat="38.179500" lon="23.719000"><ele>1185</ele></trkpt>
+    <trkpt lat="38.180000" lon="23.720000"><ele>1200</ele></trkpt>
+  </trkseg></trk>
+</gpx>

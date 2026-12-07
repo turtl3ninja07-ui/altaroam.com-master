@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'primary' => 'Κύρια πλοήγηση',
+    'open' => 'Άνοιγμα μενού',
+    'home' => 'Αρχική',
+    'routes' => 'Διαδρομές',
+    'more' => 'Περισσότερα',
+    'refuges' => 'Καταφύγια',
+    'actions' => 'Δράσεις',
+    'guides' => 'Tips & Guides',
+    'ecosystem' => 'EcoSystem',
+    'contact' => 'Επικοινωνία',
+    'account' => 'Λογαριασμός',
+    'dashboard' => 'Dashboard',
+    'search' => 'Αναζήτηση',
+    'language' => 'Γλώσσα',
+    'footer' => 'Πλοήγηση υποσέλιδου',
+    'privacy' => 'Πολιτική Απορρήτου',
+    'terms' => 'Όροι Χρήσης',
+    'about' => 'AltaRoam',
+    'copyright' => 'Copyright © :year – AltaRoam',
+    'regions' => 'Περιοχές',
+    'trips' => 'Σχεδιασμός ταξιδιού',
+    'events' => 'Εκδηλώσεις',
+    'partners' => 'Συνεργάτες',
+];

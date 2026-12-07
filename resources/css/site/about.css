@@ -1,0 +1,242 @@
+/* About — legacy [altaroam_about_wow] inline CSS (altaroam-core pages/027), final overrides folded in.
+   Generic legacy class names (.ar-hero, .ar-btn, .ar-section…) are scoped under .ar-wow so they
+   cannot leak into other pages of the bundled stylesheet. Background images come in as --ar-bg-image. */
+
+body:has(.ar-wow) { background: #061118 !important; overflow-x: hidden; }
+
+.ar-wow {
+  --bg: #061118;
+  --bg2: #0a1a23;
+  --text: #f4f0e7;
+  --muted: rgba(244,240,231,.74);
+  --orange: #ff6b00;
+  --gold: #b88a45;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  width: 100%;
+  margin-top: -1px;
+}
+
+.ar-wow * { box-sizing: border-box; }
+.ar-wow h1, .ar-wow h2, .ar-wow h3, .ar-wow p { margin-top: 0; }
+.ar-wow h1, .ar-wow h2, .ar-wow h3 { color: var(--text) !important; }
+.ar-wow p { color: var(--muted); }
+.ar-wow .ar-inner { width: min(1180px, calc(100% - 56px)); margin: auto; }
+
+.ar-wow:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .035;
+  z-index: 9999;
+  background-image: var(--ar-noise);
+}
+
+/* HERO */
+.ar-wow .ar-hero {
+  position: relative;
+  min-height: 760px;
+  padding-top: 90px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(2,8,12,.98) 0%, rgba(2,8,12,.90) 32%, rgba(2,8,12,.48) 62%, rgba(2,8,12,.18) 100%),
+    linear-gradient(180deg, rgba(0,0,0,.08) 0%, rgba(0,0,0,.68) 100%),
+    var(--ar-bg-image) center/cover no-repeat;
+}
+.ar-wow .ar-hero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 70% 35%, rgba(255,107,0,.20), transparent 28%),
+    radial-gradient(circle at center, transparent 42%, rgba(0,0,0,.46));
+}
+.ar-wow .ar-hero .ar-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 40px 0 24px;
+}
+.ar-wow .ar-kicker {
+  color: var(--orange) !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  margin-bottom: 18px !important;
+}
+.ar-wow .ar-hero h1 {
+  max-width: 980px;
+  font-size: clamp(32px, 3.8vw, 62px);
+  line-height: .95;
+  font-weight: 900;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  margin-bottom: 26px;
+}
+.ar-wow .ar-hero h1 span { color: var(--orange); }
+.ar-wow .ar-hero p { max-width: 580px; font-size: 18px; line-height: 1.8; color: rgba(255,255,255,.86); }
+
+.ar-wow .ar-btn-row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 28px; }
+.ar-wow .ar-btn {
+  display: inline-flex;
+  padding: 14px 22px;
+  border-radius: 3px;
+  border: 1px solid rgba(255,107,0,.75);
+  color: #fff !important;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  transition: .25s ease;
+}
+.ar-wow .ar-btn:hover { transform: translateY(-3px); }
+.ar-wow .ar-btn-primary { background: var(--orange); color: #071218 !important; }
+
+/* SECTIONS */
+.ar-wow .ar-section { padding: 105px 0; border-top: 1px solid rgba(255,255,255,.07); }
+.ar-wow .ar-intro { padding: 0; border-top: 0; }
+.ar-wow .ar-intro-row { display: grid; grid-template-columns: 1fr 1fr; }
+.ar-wow .ar-hut {
+  min-height: 500px;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.55)),
+    var(--ar-bg-image) center/cover no-repeat;
+}
+.ar-wow .ar-intro-text {
+  padding: 110px 90px;
+  background:
+    radial-gradient(circle at 80% 25%, rgba(255,107,0,.10), transparent 28%),
+    linear-gradient(180deg, #071218 0%, #08151d 100%);
+  display: flex;
+  align-items: center;
+}
+.ar-wow .ar-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(38px, 4vw, 60px);
+  line-height: 1.02;
+  letter-spacing: -.04em;
+  margin-bottom: 25px;
+}
+.ar-wow .ar-copy { font-size: 17px; line-height: 1.85; }
+.ar-wow .ar-checklist { margin: 28px 0 0; padding: 0; list-style: none; color: var(--muted); line-height: 2; }
+.ar-wow .ar-checklist li:before { content: '⊗'; color: var(--orange); margin-right: 12px; }
+.ar-wow .ar-361 {
+  margin-top: 32px;
+  max-width: 300px;
+  border: 1px solid rgba(255,107,0,.35);
+  border-radius: 18px;
+  padding: 24px;
+  background: rgba(7,18,24,.82);
+  box-shadow: 0 25px 70px rgba(0,0,0,.38);
+}
+.ar-wow .ar-361 h3 { font-size: 36px; margin-bottom: 10px; }
+.ar-wow .ar-361 h3 span { color: var(--orange); }
+
+.ar-wow .ar-big { font-size: clamp(42px, 5vw, 68px); line-height: 1.03; letter-spacing: -.04em; margin-bottom: 48px; }
+.ar-wow .ar-big span { color: var(--orange); }
+
+/* VALUES */
+.ar-wow .ar-value-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.ar-wow .ar-value-card {
+  min-height: 340px;
+  border: 1px solid rgba(184,138,69,.26);
+  border-radius: 6px;
+  padding: 70px 34px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background:
+    linear-gradient(180deg, rgba(5,14,20,.20), rgba(5,14,20,.82)),
+    var(--ar-bg-image) center/cover no-repeat;
+  box-shadow: 0 30px 90px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.04);
+  transition: .4s ease;
+}
+.ar-wow .ar-value-card:first-child {
+  background:
+    linear-gradient(180deg, rgba(5,14,20,.06), rgba(5,14,20,.92)),
+    var(--ar-bg-image) center/cover no-repeat;
+}
+.ar-wow .ar-value-card:hover { transform: translateY(-8px); border-color: rgba(255,107,0,.8); }
+.ar-wow .ar-icon { color: var(--orange) !important; font-size: 34px !important; min-height: 38px; margin-bottom: 22px; }
+.ar-wow .ar-card-title {
+  font-size: 22px !important;
+  font-weight: 900 !important;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin-bottom: 12px;
+  min-height: 58px;
+  display: flex;
+  align-items: flex-start;
+}
+.ar-wow .ar-card-copy { font-size: 15px !important; line-height: 1.7 !important; color: rgba(255,255,255,.78) !important; min-height: 90px; }
+
+/* STORY */
+.ar-wow .ar-story-row { display: grid; grid-template-columns: .85fr 1.15fr; gap: 58px; align-items: center; }
+.ar-wow .ar-story-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(38px, 4.8vw, 62px);
+  line-height: 1.05;
+  letter-spacing: -.04em;
+  margin-bottom: 24px;
+}
+.ar-wow .ar-story-text { font-size: 17px; line-height: 1.85; }
+.ar-wow .ar-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ar-wow .ar-gallery img {
+  width: 100%;
+  height: 205px;
+  object-fit: cover;
+  border-radius: 4px;
+  filter: saturate(.82) contrast(1.08);
+}
+
+/* BANNER */
+.ar-wow .ar-banner {
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  background:
+    linear-gradient(180deg, rgba(5,14,20,.50), rgba(5,14,20,.86)),
+    var(--ar-bg-image) center/cover no-repeat;
+}
+.ar-wow .ar-banner h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(36px, 4.8vw, 62px);
+  line-height: 1.08;
+  margin-bottom: 14px;
+}
+.ar-wow .ar-banner p { font-family: Georgia, serif; font-style: italic; font-size: 28px; color: #c09048 !important; }
+
+/* FINAL */
+.ar-wow .ar-final {
+  padding: 90px 0 110px;
+  background:
+    radial-gradient(circle at 78% 60%, rgba(184,138,69,.10), transparent 30%),
+    linear-gradient(180deg, #071218 0%, #050d12 100%);
+}
+.ar-wow .ar-final-row { display: flex; align-items: center; gap: 42px; }
+.ar-wow .ar-mark { font-size: 56px; color: var(--orange); }
+.ar-wow .ar-final h3 { font-size: 25px !important; color: #a5ad67 !important; margin-bottom: 8px; }
+.ar-wow .ar-final p { font-size: 17px; margin-bottom: 0; }
+.ar-wow .ar-final .ar-btn { margin-left: auto; }
+
+@media (max-width: 1000px) {
+  .ar-wow .ar-intro-row, .ar-wow .ar-story-row { grid-template-columns: 1fr; }
+  .ar-wow .ar-intro-text { padding: 65px 28px; }
+  .ar-wow .ar-value-grid { grid-template-columns: repeat(2, 1fr); }
+  .ar-wow .ar-final-row { flex-direction: column; align-items: flex-start; }
+  .ar-wow .ar-final .ar-btn { margin-left: 0; }
+}
+@media (max-width: 640px) {
+  .ar-wow .ar-inner { width: min(100% - 36px, 1180px); }
+  .ar-wow .ar-value-grid, .ar-wow .ar-gallery { grid-template-columns: 1fr; }
+  .ar-wow .ar-section { padding: 78px 0; }
+  .ar-wow .ar-hut { min-height: 330px; }
+}

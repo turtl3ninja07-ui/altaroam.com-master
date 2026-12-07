@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'failed' => 'These credentials do not match our records.',
+    'password' => 'The provided password is incorrect.',
+    'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
+    'kicker' => 'ALTA ROAM',
+    'login_title' => 'Sign in',
+    'login_text' => 'Sign in to manage your routes and profile.',
+    'login_field' => 'Email or username',
+    'password_field' => 'Password',
+    'password_confirm' => 'Confirm password',
+    'remember' => 'Remember me',
+    'login_submit' => 'Sign in',
+    'to_register' => 'No account yet? Sign up',
+    'register_title' => 'Join',
+    'register_text' => 'Create an account and join the AltaRoam community.',
+    'username' => 'Username',
+    'email' => 'Email',
+    'register_submit' => 'Create account',
+    'to_login' => 'Already have an account? Sign in',
+    'account_exists' => 'An account with these details already exists.',
+    'error' => 'Something went wrong. Please try again.',
+    'close' => 'Close',
+    'logout' => 'Sign out',
+];

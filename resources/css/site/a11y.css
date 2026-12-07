@@ -1,0 +1,116 @@
+/*
+ * Accessibility layer (WCAG 2.2 AA), loaded last from site.css.
+ * - Skip link, visible focus ring, reduced motion.
+ * - Brand orange #ff6b00 with white text is 2.86:1; filled controls with white
+ *   labels use --ar-orange-aa (#c44d00, 4.76:1). Orange on navy stays #ff6b00 (6:1).
+ *   Selectors are prefixed with `html` (and !important) to beat the legacy rules.
+ */
+:root { --ar-orange-aa: #c44d00; --ar-focus: #c44d00; }
+
+.ar-skip-link {
+    position: fixed; left: 12px; top: -200px; z-index: 100000000;
+    padding: 12px 18px; border-radius: 10px;
+    background: #0b1d2a; color: #fff; font-weight: 800; text-decoration: none;
+    box-shadow: 0 0 0 3px #ff6b00;
+}
+.ar-skip-link:focus, .ar-skip-link:focus-visible { top: 12px; }
+#ar-main:focus { outline: none; }
+
+html body :focus-visible {
+    outline: 3px solid var(--ar-focus) !important;
+    outline-offset: 2px !important;
+}
+
+/* Visually hidden, still announced */
+.ar-sr-only {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Filled orange controls with white text */
+html .alt-eco-btn.primary,
+html .alt-eco-member-avatar i,
+html .alt-eco-member-passport:hover,
+html .alt-eco-members-sidebar-cta:hover,
+html .alt-guide-cats a:hover,
+html .alt-guide-cats a.active,
+html .alt-guides-pagination .current,
+html .alt-guides-pagination a.page-numbers:hover,
+html .alt-refuge-contact-icon,
+html .alt-refuges-page .alt-filters a:hover,
+html .alt-refuges-page .alt-filters a.is-active,
+html .alt-refuges-page .alt-pagination .current,
+html .alt-refuges-page .alt-pagination a:hover,
+html .alt-refuges-page .alt-verified-icon,
+html .altaroam-demo-banner,
+html .ar-action-btn,
+html .ar-action-label,
+html .ar-auth-box button[type="submit"],
+html .ar-auth-box input[type="submit"],
+html .ar-block-header .wp-block-button__link,
+html body.ar-dashboard-page .ar-btn:not(.ar-btn-ghost):not(.ar-btn-danger),
+html .ar-da-actions a,
+html .ar-da-btn-main,
+html .ar-da-community-cta a,
+html .ar-da-featured-image span,
+html .ar-da-report-photo span,
+html .ar-da-upcoming-img span,
+html .ar-filter-pills a:hover,
+html .ar-filter-pills a.active,
+html .ar-hero-cta,
+html .ar-hub-bell em,
+html .ar-hub-nav a:hover,
+html .ar-hub-nav a.active,
+html .ar-legacy-account,
+html .ar-nature-more:hover,
+html .ar-newsletter-form button,
+html .ar-newsletter-popup-success,
+html .ar-primary-menu-list > .menu-item-3640 > a,
+html .ar-privacy-btn,
+html .ar-reports-submit,
+html .ar-route-form button[type="submit"]:not(.ar-btn),
+html .ar-tabs button.active,
+html .ar-terms-btn,
+html .ar-v3-author-socials a:hover,
+html .ar-v3-btn-main,
+html .ar-v3-btn-map:hover,
+html .ar-v3-gpx-btn,
+html .single-guides .alt-guide-source-link:hover,
+html body.author .ar-avatar:after,
+html body.author .ar-btn:hover,
+html body.author .ar-region-list li.is-active .ar-region-count,
+html body.author .arx-community__card:hover .arx-community__action,
+html body.home .ar-v2-action-img span,
+html body.home .ar-v2-btn,
+html body.home .ar-v2-community a,
+html body.home .ar-v2-newsletter button,
+html body.home .ar-v2-start a,
+html body.page-id-3101 .ct-header .ct-button,
+html body.single-draseis .ct-header .ct-button,
+html body.single-guides .alt-guide-bottom-cta > a,
+html body.single-guides .alt-guide-newsletter-box button,
+html body.single-guides .alt-single-guide-meta-top .alt-guide-badge
+,
+html body.page-id-1765 .alt-filter-submit,
+html .ar-auth-box .ar-register-form button[type="submit"] {
+    background-color: var(--ar-orange-aa) !important;
+    background-image: none !important;
+}
+
+/* Auth popups / password reset: success notice + forgot-password link */
+.ar-auth-notice {
+    margin-bottom: 18px; padding: 13px 14px; border-radius: 12px;
+    background: rgba(126, 217, 87, .14); border: 1px solid rgba(126, 217, 87, .4);
+    color: #d7f5c9; font-weight: 700;
+}
+.ar-auth-forgot { display: inline-block; margin: 0 0 14px; color: #ffb27a; font-weight: 700; text-decoration: underline; }
+.ar-auth-forgot:hover { color: #fff; }

@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-29T18:24:20.137Z",
+        "reason": "Port fidelity: Inter is the font the live altaroam.com renders everywhere (legacy theme spec 01 §7.2); the rebuild must match the existing brand"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "resources/css/rich-text.css"
+        ],
+        "createdAt": "2026-11-29T22:41:17.721Z",
+        "reason": "Lead review: the flagged rule is the editor's blockquote style (conventional quotation rule inside rich text), not a card accent"
+      }
+    ]
+  }
+}
