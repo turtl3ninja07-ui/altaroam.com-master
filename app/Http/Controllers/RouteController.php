@@ -32,7 +32,8 @@ class RouteController extends Controller
     public function index(Request $request): View|JsonResponse
     {
         $filters = $this->filters($request);
-        $query = $this->query($filters);
+        // Cards show the route's region (routes.partials.archive-card)
+        $query = $this->query($filters)->with('regions.translations');
         // reorder(): the "best rated" sort orders by select aliases a COUNT query does not have
         $total = (clone $query)->reorder()->count();
 

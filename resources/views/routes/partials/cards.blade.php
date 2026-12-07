@@ -1,3 +1,3 @@
 @foreach ($routes as $route)
-    @include('routes.partials.card', ['route' => $route, 'eager' => false])
+    @include('routes.partials.archive-card', ['route' => $route, 'eager' => false])
 @endforeach

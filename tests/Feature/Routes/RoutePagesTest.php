@@ -46,8 +46,9 @@ it('lists published routes on the Greek and English archives', function () {
         ->assertSee('Βρέθηκαν <strong>2</strong> διαδρομές', false)
         ->assertSee('Πλατάνι 1777μ')
         ->assertSee('Andros Route — 100 km')
-        ->assertSee('📏 3.2 χλμ.')
-        ->assertSee('⏱ 1 ώρα 20 λεπτά')
+        ->assertSee('Πελοπόννησος · 3.2 χλμ. · 1 ώρα 20 λεπτά · ▲ +302 μ.')
+        ->assertSee('alt-rk-diff-easy', false)
+        ->assertSee('Η εποχή δεν έχει δηλωθεί')
         ->assertSee('<option value="peloponnisos" >Πελοπόννησος</option>', false)
         ->assertDontSee('value="attiki"', false)
         ->assertSee('Leave No Trace')
@@ -61,6 +62,18 @@ it('lists published routes on the Greek and English archives', function () {
         ->assertSee('Platani 1777m')
         ->assertSee(url('/en/routes/platani-1777m'), false)
         ->assertDontSee('Πρόχειρη διαδρομή');
+});
+
+it('shows the best-season strip on archive cards', function () {
+    $this->platani->update(['season' => 'Μάιο με Νοέμβριο']);
+
+    $html = $this->get('/diadromes')->assertOk()
+        ->assertSee('Εποχή: Μάιο με Νοέμβριο')
+        ->assertSee('Καλύτερη εποχή: Μαΐ, Ιουν, Ιουλ, Αυγ, Σεπ, Οκτ, Νοε')
+        ->getContent();
+
+    // Platani has its 7 months on (Andros has no season)
+    expect(substr_count($html, 'class="on'))->toBeGreaterThanOrEqual(7);
 });
 
 it('filters the archive', function () {
@@ -89,7 +102,7 @@ it('loads more routes as an appendable partial', function () {
 
     $response = $this->getJson('/diadromes?partial=1&page=2')->assertOk()
         ->assertJson(['found_posts' => 15, 'page' => 2, 'has_more' => false]);
-    expect(substr_count($response->json('html'), 'class="alt-route-card"'))->toBe(3);
+    expect(substr_count($response->json('html'), 'class="alt-rk-card"'))->toBe(3);
 
     $this->getJson('/diadromes?partial=1&page=2&difficulty=hard')
         ->assertJson(['found_posts' => 1, 'has_more' => false]);

@@ -1892,3 +1892,75 @@ html:has(body.single-routes){
 .ar-connected-content-shared .alt-eco-connected-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ar-connected-content-shared .alt-eco-connected-card{min-height:100%;background:rgba(255,255,255,.025)}
 @media(max-width:760px){.ar-connected-content-shared .alt-eco-connected-cards{grid-template-columns:1fr}}
+
+/* =========================================================
+   ROUTES ARCHIVE — results in direction K (from AltaRoam-Laravel):
+   photo cards with difficulty badge, region + stats, 12-month best-season strip
+========================================================= */
+body.page-id-1765 .alt-rk-head,
+body.page-id-1765 .alt-rk-grid,
+body.page-id-1765 .alt-rk-more { width: min(1180px, 100%); margin-left: auto; margin-right: auto; }
+body.page-id-1765 .alt-rk-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+body.page-id-1765 .alt-rk-head .ar-archive-follow { width: auto; margin: 0; }
+.alt-rk-count { color: #a9b6c0; font-size: 16px; }
+.alt-rk-count strong { color: #f7f4ef; font-weight: 800; }
+
+.alt-rk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.alt-rk-grid .alt-route-card-wrap { display: flex; }
+.alt-rk-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #122b3d;
+  border-radius: 20px;
+  color: #f7f4ef;
+  background: #0b1d2a;
+  text-decoration: none;
+  transition: border-color .2s ease, transform .2s ease;
+}
+.alt-rk-card:hover { border-color: #1e3a50; transform: translateY(-3px); color: #f7f4ef; }
+.alt-rk-card:focus-visible { outline: 2px solid #ff6b00; outline-offset: 2px; }
+.alt-rk-card:hover .alt-rk-title { color: #ff8a33; }
+.alt-rk-media { position: relative; height: 170px; overflow: hidden; background: #122b3d; }
+.alt-rk-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.alt-rk-card:hover .alt-rk-media img { transform: scale(1.04); }
+.alt-rk-ridge { position: absolute; inset: 0; width: 100%; height: 100%; }
+.alt-rk-nophoto { position: absolute; right: 12px; bottom: 12px; padding: 4px 9px; border-radius: 7px; color: #a9b6c0; background: rgba(6,20,29,.72); font-size: 11px; font-weight: 700; }
+.alt-rk-badge { position: absolute; top: 12px; left: 12px; z-index: 2; padding: 5px 10px; border-radius: 8px; color: #fff; background: rgba(6,20,29,.82); font-size: 12px; font-weight: 800; }
+.alt-rk-diff-easy { color: #6fe0a4; }
+.alt-rk-diff-moderate { color: #ffb27a; }
+.alt-rk-diff-hard { color: #ff8a8a; }
+.alt-rk-media .alt-rk-hazard { top: auto; bottom: 12px; left: 12px; }
+
+.alt-rk-body { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; }
+.alt-rk-title { margin: 0; color: #fff; font-size: 17px; font-weight: 700; line-height: 1.3; transition: color .2s ease; }
+.alt-rk-meta { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: #a9b6c0; font-size: 14px; line-height: 1.4; }
+.alt-rk-rating { display: flex; flex-wrap: wrap; gap: 4px 12px; color: #ffb27a; font-size: 13px; font-weight: 700; }
+.alt-rk-rating .ar-voted-easy { color: #6fe0a4; }
+.alt-rk-rating .ar-voted-moderate { color: #ffb27a; }
+.alt-rk-rating .ar-voted-hard { color: #ff8a8a; }
+.alt-rk-season { display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding-top: 10px; }
+.alt-rk-strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; }
+.alt-rk-strip span { height: 8px; border-radius: 3px; background: #122b3d; }
+.alt-rk-strip span.on { background: #ff6b00; }
+.alt-rk-strip span.now { box-shadow: 0 0 0 1.5px #f7f4ef; }
+.alt-rk-season-text { color: #a9b6c0; font-size: 12px; }
+
+.alt-rk-empty { grid-column: 1 / -1; padding: 28px; border: 1px dashed #1e3a50; border-radius: 20px; color: #a9b6c0; text-align: center; }
+.alt-rk-empty a { color: #ff8a33; font-weight: 700; }
+
+body.page-id-1765 .alt-rk-more { display: flex; justify-content: center; margin-top: 28px; }
+body.page-id-1765 .alt-rk-more .alt-load-more-btn { min-height: 48px; padding: 0 24px; border: 1px solid #1e3a50; border-radius: 12px; color: #f7f4ef; background: #0b1d2a; font-weight: 700; transition: border-color .2s ease; }
+body.page-id-1765 .alt-rk-more .alt-load-more-btn:hover:not(:disabled) { border-color: #ff6b00; }
+
+@media (max-width: 1500px) {
+  body.page-id-1765 .alt-rk-head,
+  body.page-id-1765 .alt-rk-grid,
+  body.page-id-1765 .alt-rk-more { width: min(1080px, calc(100% - 48px)); }
+}
+@media (max-width: 760px) {
+  body.page-id-1765 .alt-rk-head,
+  body.page-id-1765 .alt-rk-grid,
+  body.page-id-1765 .alt-rk-more { width: 100%; }
+}

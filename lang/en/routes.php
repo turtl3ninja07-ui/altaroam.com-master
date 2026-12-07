@@ -49,6 +49,14 @@ return [
     'error' => 'Something went wrong',
     'no_photo' => 'No photo available',
 
+    // Archive cards: 12-month "best season" strip
+    'season_label' => 'Season: :season',
+    'season_unknown' => 'Season not specified',
+    'season_strip' => 'Best season: :months',
+    'season_all_year' => 'all year',
+    'months' => ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    'months_short' => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+
     // Single route
     'breadcrumb_home' => 'Home',
     'breadcrumb_routes' => 'Routes',

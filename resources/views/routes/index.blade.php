@@ -100,20 +100,22 @@
         <section class="alt-routes-grid-section"
                  x-data="routesLoadMore({ url: @js(request()->fullUrl()), page: {{ $page }}, hasMore: @js($hasMore), labels: @js(['more' => __('routes.load_more'), 'loading' => __('routes.loading'), 'none' => __('routes.no_more'), 'error' => __('routes.error')]) })">
             <h2 class="ar-sr-only">{{ __('routes.results_heading') }}</h2>
-            <div class="alt-routes-count">{!! __('routes.found', ['count' => $total]) !!}</div>
-            @if ($followRegion = $regions->firstWhere('slug', $filters['region']))
-                <div class="ar-archive-follow">@include('community.follow-button', ['region' => $followRegion])</div>
-            @endif
-            <div class="alt-routes-grid" x-ref="grid">
+            <div class="alt-rk-head">
+                <div class="alt-rk-count">{!! __('routes.found', ['count' => $total]) !!}</div>
+                @if ($followRegion = $regions->firstWhere('slug', $filters['region']))
+                    <div class="ar-archive-follow">@include('community.follow-button', ['region' => $followRegion])</div>
+                @endif
+            </div>
+            <div class="alt-rk-grid" x-ref="grid">
                 @forelse ($routes as $route)
-                    @include('routes.partials.card', ['route' => $route, 'eager' => $loop->first])
+                    @include('routes.partials.archive-card', ['route' => $route, 'eager' => $loop->first])
                 @empty
-                    <p class="alt-routes-empty">{{ __('routes.empty') }}</p>
+                    <p class="alt-rk-empty">{{ __('routes.empty') }} <a href="{{ $indexUrl }}">{{ __('routes.clear') }}</a></p>
                 @endforelse
             </div>
 
             @if ($hasMore)
-                <div class="alt-load-more-wrap" x-show="hasMore || label !== @js(__('routes.load_more'))">
+                <div class="alt-load-more-wrap alt-rk-more" x-show="hasMore || label !== @js(__('routes.load_more'))">
                     <button class="alt-load-more-btn alt-ajax-load-more" type="button"
                             data-next-page="{{ $page + 1 }}" data-step="12"
                             :disabled="loading || !hasMore" x-text="label" @click="load()">{{ __('routes.load_more') }}</button>
