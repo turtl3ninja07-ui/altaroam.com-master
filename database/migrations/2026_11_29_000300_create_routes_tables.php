@@ -89,7 +89,10 @@ return new class extends Migration
             $table->json('meta')->nullable();
             $table->timestamps();
             $table->softDeletes();
-            $table->fullText(['title', 'overview', 'description']);
+            // SQLite (local preview without MySQL) has no FULLTEXT indexes
+            if (Schema::getConnection()->getDriverName() !== 'sqlite') {
+                $table->fullText(['title', 'overview', 'description']);
+            }
         });
 
         Schema::create('route_stages', function (Blueprint $table) {

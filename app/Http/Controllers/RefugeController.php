@@ -11,18 +11,31 @@ class RefugeController extends Controller
 {
     private const PER_PAGE = 24;
 
-    /** /katafigia/ — [altaroam_refuges posts=24]: region chips (?refuge_region=), paged by ?refuge_page= */
+    /** Archive sort options (?sort=); the first one is the default and stays out of the URL. */
+    public const SORTS = ['alt', 'name', 'new'];
+
+    /** /katafigia/ — region chips with counts (?refuge_region=), sort (?sort=), paged by ?refuge_page= */
     public function index(Request $request): View
     {
         $selected = trim((string) $request->query('refuge_region', ''));
+        $sort = in_array($request->query('sort'), self::SORTS, true) ? $request->query('sort') : self::SORTS[0];
         $regions = RefugeRegion::with('translations')->orderBy('name')->get();
         $region = $selected !== '' ? $regions->firstWhere('slug', $selected) : null;
 
-        $query = Refuge::query()
-            ->with('translations')
-            ->where('status', 'published')
-            ->orderByDesc('created_at')
-            ->orderByDesc('id');
+        // Published refuges per region, for the chip counts (one grouped query)
+        $counts = Refuge::where('status', 'published')
+            ->selectRaw('refuge_region_id, count(*) as n')
+            ->groupBy('refuge_region_id')
+            ->pluck('n', 'refuge_region_id');
+
+        $query = Refuge::query()->with('translations')->where('status', 'published');
+
+        match ($sort) {
+            'alt' => $query->orderByRaw('elevation_m is null')->orderByDesc('elevation_m'),
+            'name' => $query->orderBy('title'),
+            'new' => $query->orderByDesc('created_at'),
+        };
+        $query->orderByDesc('id');
 
         if ($selected !== '') {
             // Unknown slug → no results (legacy tax_query on a missing term)
@@ -30,9 +43,28 @@ class RefugeController extends Controller
         }
 
         $refuges = $query->paginate(self::PER_PAGE, ['*'], 'refuge_page')
-            ->appends(array_filter(['refuge_region' => $selected]));
+            ->appends(self::filters($selected, $sort));
 
-        return view('refuges.index', compact('refuges', 'regions', 'region', 'selected'));
+        // Sidebar: the highest refuges (of the selected region, or of Greece)
+        $highest = Refuge::with('translations')
+            ->where('status', 'published')
+            ->whereNotNull('elevation_m')
+            ->when($selected !== '', fn ($q) => $q->where('refuge_region_id', $region?->id ?? 0))
+            ->orderByDesc('elevation_m')
+            ->limit(5)
+            ->get();
+
+        return view('refuges.index', compact('refuges', 'regions', 'region', 'selected', 'sort', 'counts', 'highest'));
+    }
+
+    /** Query string for archive links: empty values and the default sort are left out. */
+    public static function filters(string $region, string $sort, array $extra = []): array
+    {
+        return array_filter([
+            'refuge_region' => $region,
+            'sort' => $sort === self::SORTS[0] ? null : $sort,
+            ...$extra,
+        ], fn ($v) => filled($v));
     }
 
     /** /katafygia/{slug}/ — new detail page (the legacy single was blank). */

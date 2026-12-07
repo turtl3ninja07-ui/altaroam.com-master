@@ -50,6 +50,22 @@ it('filters refuges by region', function () {
         ->assertDontSee('Καταφύγιο Τζέκη');
 });
 
+it('sorts by altitude by default, by name on request, and counts refuges per region', function () {
+    Refuge::create(['title' => 'Καταφύγιο Άλφα', 'slug' => 'alfa', 'status' => 'published', 'refuge_region_id' => $this->crete->id, 'elevation_raw' => '2100', 'elevation_m' => 2100]);
+
+    $this->get('/katafigia')
+        ->assertOk()
+        ->assertSeeInOrder(['Καταφύγιο Άλφα', 'Καταφύγιο Τζέκη', 'Καταφύγιο Καλέργη'])
+        ->assertSee('Τα ψηλότερα καταφύγια')
+        ->assertSee('Κρήτη <span class="alt-rf-count">2</span>', false)
+        ->assertSee('?sort=name', false);
+
+    $this->get('/katafigia?sort=name')
+        ->assertOk()
+        ->assertSeeInOrder(['Καταφύγιο Άλφα', 'Καταφύγιο Καλέργη', 'Καταφύγιο Τζέκη'])
+        ->assertSee('?refuge_region=krhth&amp;sort=name', false);
+});
+
 it('shows the empty state for an unknown region', function () {
     $this->get('/katafigia?refuge_region=atlantis')
         ->assertOk()

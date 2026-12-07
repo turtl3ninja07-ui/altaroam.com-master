@@ -16,6 +16,18 @@ return [
     'empty' => 'No refuges found.',
     'empty_region' => 'No refuges found in this region.',
     'pagination' => 'Refuge pages',
+    'sort_label' => 'Sort',
+    'sort_alt' => 'Altitude',
+    'sort_name' => 'A–Z',
+    'sort_new' => 'Newest',
+    'beds_unknown' => 'beds: —',
+    'state_open' => 'Open',
+    'state_closed' => 'Closed',
+    'highest' => 'Highest refuges',
+    'highest_in' => 'Highest · :region',
+    'suggest_title' => 'Know a refuge?',
+    'suggest_text' => 'Send us a correction or a photo and help the community.',
+    'suggest_cta' => 'Suggest a change',
 
     // Detail page
     'back' => 'All refuges',
