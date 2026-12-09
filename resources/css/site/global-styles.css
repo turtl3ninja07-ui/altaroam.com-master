@@ -46,8 +46,10 @@
   }
 }
 
-/* Match the live adaptive navigation on wide desktop */
-@media (min-width: 1700px) {
+/* Match the live adaptive navigation on wide desktop.
+   The expanded "More" items (logo + 11 links + search + account) need ~2280px;
+   below that they pushed search and account off-screen, so keep the dropdown. */
+@media (min-width: 2300px) {
   .ar-primary-menu-list > .menu-item-3622 {
     display: contents !important;
   }
