@@ -76,6 +76,7 @@ return [
     'stat_elevation' => 'Elevation',
     'stat_difficulty' => 'Difficulty',
     'stat_season' => 'Season',
+    'stat_type' => 'Type',
 
     'nav' => [
         'authority' => 'Reliability',

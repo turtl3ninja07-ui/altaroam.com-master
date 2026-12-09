@@ -76,6 +76,7 @@ return [
     'stat_elevation' => 'Υψομετρική',
     'stat_difficulty' => 'Δυσκολία',
     'stat_season' => 'Εποχή',
+    'stat_type' => 'Τύπος',
 
     'nav' => [
         'authority' => 'Αξιοπιστία',

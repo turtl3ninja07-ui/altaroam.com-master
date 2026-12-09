@@ -561,46 +561,42 @@ html:has(body.single-routes){
 
 /* STATS */
 
+/* Stat tiles in the AltaRoam-Laravel (direction K) style: plain row of panels, no outer frame */
 .ar-v3-stats{
     display:grid !important;
-    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-    gap:18px !important;
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+    gap:10px !important;
     align-items:stretch;
     margin:35px 0 !important;
-    padding:14px;
-    background:rgba(7,23,34,.75);
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:26px;
 }
 
 .ar-v3-stat-card{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
     min-width:0;
     width:100%;
-    background:#071722;
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:24px;
-    padding:24px;
-    transition:.25s ease;
-}
-
-.ar-v3-stat-card:hover{
-    transform:translateY(-3px);
-    border-color:rgba(255,107,0,.45);
+    background:#0B1D2A;
+    border:1px solid #122B3D;
+    border-radius:18px;
+    padding:18px 20px;
 }
 
 .ar-v3-stat-card span{
     display:block;
-    color:rgba(247,244,239,.58);
+    color:#A9B6C0;
     font-size:12px;
-    font-weight:800;
+    font-weight:700;
     text-transform:uppercase;
     letter-spacing:.12em;
-    margin-bottom:8px;
 }
 
 .ar-v3-stat-card strong{
-    color:#fff;
-    font-size:18px;
+    color:#F7F4EF;
+    font-size:20px;
+    font-weight:800;
+    line-height:1.3;
+    letter-spacing:-.02em;
 }
 
 /* NAV */
@@ -1182,20 +1178,7 @@ html:has(body.single-routes){
     }
 
     .ar-v3-stats{
-        display:flex !important;
-        overflow-x:auto;
-        gap:14px !important;
-        padding-bottom:8px;
-        scrollbar-width:none;
-    }
-
-    .ar-v3-stats::-webkit-scrollbar{
-        display:none;
-    }
-
-    .ar-v3-stat-card{
-        min-width:190px;
-        flex:0 0 auto;
+        grid-template-columns:repeat(2,minmax(0,1fr));
     }
 
     .ar-v3-nav{
@@ -1337,13 +1320,6 @@ html:has(body.single-routes){
 
 }
 
-@media(max-width:520px){
-
-    .ar-v3-stats{
-        grid-template-columns:1fr;
-    }
-
-}
 		   /* HERO GALLERY STRIP — MOCKUP STYLE */
 
 .ar-v3-hero-gallery-strip{

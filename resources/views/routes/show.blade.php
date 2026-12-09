@@ -155,14 +155,14 @@
                 </section>
             @endif
 
-            {{-- STATS --}}
+            {{-- STATS: AltaRoam-Laravel order (distance, difficulty, duration, ascent, type); season lives in the sidebar info card --}}
             @php
                 $stats = array_filter([
                     [__('routes.stat_distance'), $distanceStat, ''],
+                    [__('routes.stat_difficulty'), $difficulty, ''],
                     [__('routes.stat_duration'), $durationStat, $isMultiday && $totalDays ? 'ar-v3-stat-multiday' : ''],
                     [__('routes.stat_elevation'), $elevationStat, ''],
-                    [__('routes.stat_difficulty'), $difficulty, ''],
-                    [__('routes.stat_season'), $season, ''],
+                    [__('routes.stat_type'), $routeType, ''],
                 ], fn ($stat) => filled($stat[1]));
             @endphp
             @if ($stats)
