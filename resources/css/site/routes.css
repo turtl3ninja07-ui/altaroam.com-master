@@ -385,7 +385,7 @@ html:has(body.single-routes){
 }
 
 .ar-v3-route{
-    max-width:1500px;
+    max-width:1840px;
     margin:0 auto;
     background:#06141d;
     color:#f7f4ef;
@@ -677,6 +677,13 @@ html:has(body.single-routes){
 .ar-v3-layout--3col > .ar-v3-weather-col{ grid-area:weather; }
 .ar-v3-layout--3col > .ar-v3-main{ grid-area:main; }
 .ar-v3-layout--3col > .ar-v3-sidebar{ grid-area:side; }
+
+@media(min-width:1700px){
+    .ar-v3-layout--3col{
+        grid-template-columns:340px minmax(0,1fr) 380px;
+        gap:36px;
+    }
+}
 
 .ar-v3-weather-col{
     display:flex;
