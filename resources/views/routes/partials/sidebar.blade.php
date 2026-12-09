@@ -25,8 +25,6 @@
     ];
 @endphp
 <aside class="ar-v3-sidebar">
-    {{-- Live weather + sunrise/sunset for the start point (routes/partials/conditions) --}}
-    @includeIf('routes.partials.conditions')
     {{-- "Share my hike" plan form (resources/views/safety/hike/form) --}}
     @includeIf('safety.hike.form')
     <div class="ar-v3-side-card ar-v3-authority-side-card ar-v3-status-premium ar-status-theme-{{ $source }}">

@@ -666,6 +666,57 @@ html:has(body.single-routes){
     gap:34px;
 }
 
+/* 3-column trial: weather left | content middle | sidebar right */
+
+.ar-v3-layout--3col{
+    grid-template-columns:300px minmax(0,1fr) 340px;
+    grid-template-areas:"weather main side";
+    gap:28px;
+}
+
+.ar-v3-layout--3col > .ar-v3-weather-col{ grid-area:weather; }
+.ar-v3-layout--3col > .ar-v3-main{ grid-area:main; }
+.ar-v3-layout--3col > .ar-v3-sidebar{ grid-area:side; }
+
+.ar-v3-weather-col{
+    display:flex;
+    flex-direction:column;
+    gap:26px;
+    min-width:0;
+}
+
+.ar-v3-weather-col:empty{
+    display:none;
+}
+
+.ar-v3-layout--3col .ar-v3-section{
+    padding:38px;
+}
+
+.ar-v3-layout--3col .ar-v3-section h2{
+    font-size:32px;
+}
+
+@media(max-width:1280px){
+    .ar-v3-layout--3col{
+        grid-template-columns:minmax(0,1fr) 340px;
+        grid-template-rows:auto 1fr;
+        grid-template-areas:
+            "main weather"
+            "main side";
+    }
+}
+
+@media(max-width:1100px){
+    .ar-v3-layout--3col{
+        grid-template-rows:auto;
+        grid-template-areas:
+            "main"
+            "weather"
+            "side" !important;
+    }
+}
+
 /* CONTENT SECTIONS */
 
 .ar-v3-section{

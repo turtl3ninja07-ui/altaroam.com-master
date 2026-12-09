@@ -183,7 +183,12 @@
                 @endforeach
             </nav>
 
-            <div class="ar-v3-layout">
+            <div class="ar-v3-layout ar-v3-layout--3col">
+                {{-- Left column: live weather (routes/partials/conditions); moved out of the right sidebar --}}
+                <aside class="ar-v3-weather-col">
+                    @includeIf('routes.partials.conditions')
+                </aside>
+
                 <div class="ar-v3-main">
                     @include('routes.partials.authority')
 
