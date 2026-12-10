@@ -1907,6 +1907,13 @@ html:has(body.single-routes){
 .ar-v3-author-compact .ar-v3-author-socials a{width:32px;height:32px;min-height:32px}
 .ar-v3-author-compact .ar-v3-author-socials svg{width:14px;height:14px}
 .ar-v3-author-compact:hover{border-color:rgba(255,107,0,.35)}
+
+/* Best season card (AltaRoam-Laravel style): 12 month boxes, good months in green */
+.ar-v3-season-card h3{margin:0 0 14px;font-size:17px}
+.ar-season-boxes{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
+.ar-season-boxes span{display:flex;align-items:center;justify-content:center;height:34px;border-radius:6px;background:#122B3D;color:#A9B6C0;font-size:12px;font-weight:700}
+.ar-season-boxes span.is-good{background:#2E7D5B;color:#F7F4EF}
+.ar-season-text{margin:12px 0 0;color:#A9B6C0;font-size:14px;line-height:1.5}
 .ar-md-public-section{padding:0!important;overflow:hidden}
 .ar-md-public-section::before{height:3px;background:linear-gradient(90deg,#ff6b00,#f7aa57 45%,rgba(255,107,0,0))}
 .ar-md-public-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:28px;padding:48px 50px 36px;background:radial-gradient(circle at 100% 0,rgba(255,107,0,.14),transparent 42%)}

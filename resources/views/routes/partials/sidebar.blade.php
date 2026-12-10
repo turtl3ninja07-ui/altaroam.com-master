@@ -1,4 +1,4 @@
-{{-- Sidebar (core 083): status, organization, author, share, info, GPX --}}
+{{-- Sidebar (core 083): author, status, organization, safety, share, best season, GPX --}}
 @use('App\Support\RoutePresenter')
 @php
     $author = $trail->author;
@@ -13,16 +13,8 @@
     $updated = $source !== 'community' && $trail->last_inspection_at
         ? $date($trail->last_inspection_at)
         : ($trail->last_verified_at ? $date($trail->last_verified_at) : $date($trail->updated_at));
-    $info = array_filter([
-        [__('routes.info_location'), $location],
-        [__('routes.info_distance'), $distanceStat],
-        [__('routes.info_duration'), $durationStat],
-        [__('routes.info_stages'), $isMultiday && $stages->isNotEmpty() ? (string) $stages->count() : null],
-        [__('routes.info_elevation'), $elevationStat],
-        [__('routes.info_difficulty'), $difficulty],
-        [__('routes.info_season'), $season],
-        [__('routes.info_type'), $routeType],
-    ], fn ($row) => filled($row[1]));
+    // Best-season strip: month indexes 0-11 parsed from the free-text season ("Άνοιξη – Φθινόπωρο" etc.)
+    $seasonMonths = \App\Support\SeasonMonths::months($season);
     $icons = [
         'instagram' => 'M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm0 2h10c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3zm11.5 1a1.5 1.5 0 100 3 1.5 1.5 0 000-3zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z',
         'facebook' => 'M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.6 1.6-1.6H17V4.8c-.3 0-.9-.1-1.8-.1-2.7 0-4.4 1.6-4.4 4.6V11H8v3h2.8v8h2.7z',
@@ -104,6 +96,18 @@
         </div>
     @endif
 
+    {{-- Best season: 12-month strip (AltaRoam-Laravel style), months read from the free-text season field --}}
+    <div class="ar-v3-side-card ar-v3-season-card">
+        <h3>{{ __('routes.season_title') }}</h3>
+        <div class="ar-season-boxes" role="list" aria-label="{{ __('routes.season_title') }}">
+            @foreach (__('routes.season_months') as $i => $monthName)
+                @php($good = in_array($i, $seasonMonths, true))
+                <span role="listitem" @class(['is-good' => $good]) title="{{ $monthName }}{{ $good ? __('routes.season_good') : '' }}" aria-label="{{ $monthName }}{{ $good ? __('routes.season_good') : '' }}">{{ mb_substr($monthName, 0, 1) }}</span>
+            @endforeach
+        </div>
+        <p class="ar-season-text">{{ $season ?: __('routes.season_none') }}</p>
+    </div>
+
     {{-- "Share my hike" plan form (resources/views/safety/hike/form) --}}
     @includeIf('safety.hike.form')
 
@@ -117,18 +121,6 @@
         </div>
         <p class="ar-v3-copy-message">{{ __('routes.copied') }}</p>
     </div>
-
-    @if ($info)
-        <div class="ar-v3-side-card">
-            <h3>{{ __('routes.info_title') }}</h3>
-            @foreach ($info as [$label, $value])
-                <div class="ar-v3-side-row">
-                    <span>{{ $label }}</span>
-                    <strong>{{ $value }}</strong>
-                </div>
-            @endforeach
-        </div>
-    @endif
 
     @if ($gpxUrl)
         <div class="ar-v3-side-card ar-v3-gpx-card">

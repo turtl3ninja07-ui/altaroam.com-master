@@ -77,6 +77,10 @@ return [
     'stat_difficulty' => 'Difficulty',
     'stat_season' => 'Season',
     'stat_type' => 'Type',
+    'season_title' => 'Best season',
+    'season_good' => ': good season',
+    'season_none' => 'The season has not been declared yet.',
+    'season_months' => ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
 
     'nav' => [
         'authority' => 'Reliability',
