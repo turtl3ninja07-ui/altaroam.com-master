@@ -1,4 +1,4 @@
-{{-- Sidebar (core 083): author, status, organization, safety, share, best season, GPX --}}
+{{-- Sidebar (core 083): author, status, organization, best season, safety, GPX. Share sits in the left weather column (show.blade.php) --}}
 @use('App\Support\RoutePresenter')
 @php
     $author = $trail->author;
@@ -110,17 +110,6 @@
 
     {{-- "Share my hike" plan form (resources/views/safety/hike/form) --}}
     @includeIf('safety.hike.form')
-
-    <div class="ar-v3-side-card ar-v3-share-card" :class="{ copied: copied }">
-        <h3>{{ __('routes.share_title') }}</h3>
-        <div class="ar-v3-share-icons">
-            <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($url) }}" target="_blank" rel="noopener" class="ar-v3-share-icon" aria-label="Facebook">f</a>
-            <a href="https://x.com/intent/tweet?url={{ urlencode($url) }}&amp;text={{ urlencode($title) }}" target="_blank" rel="noopener" class="ar-v3-share-icon" aria-label="X">𝕏</a>
-            <a href="mailto:?subject={{ rawurlencode($title) }}&amp;body={{ rawurlencode($url) }}" class="ar-v3-share-icon" aria-label="Email">✉</a>
-            <button type="button" class="ar-v3-share-icon ar-v3-copy-link" data-url="{{ $url }}" @click="copy(@js($url))" aria-label="{{ __('routes.copy_link') }}">🔗</button>
-        </div>
-        <p class="ar-v3-copy-message">{{ __('routes.copied') }}</p>
-    </div>
 
     @if ($gpxUrl)
         <div class="ar-v3-side-card ar-v3-gpx-card">

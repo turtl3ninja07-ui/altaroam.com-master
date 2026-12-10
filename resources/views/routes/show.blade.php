@@ -35,10 +35,9 @@
     $nav = array_filter([
         'authority' => true,
         'stages' => $isMultiday && $stages->isNotEmpty(),
-        'description' => filled($texts['description']),
-        'tips' => filled($texts['tips']),
-        'attention' => filled($texts['attention']),
-        'highlights' => filled($texts['highlights']),
+        // AltaRoam-Laravel layout: highlights sit inside Description, tips + attention share one section
+        'description' => filled($texts['description']) || filled($texts['highlights']),
+        'tips' => filled($texts['tips']) || filled($texts['attention']),
         'extra' => filled($texts['extra']),
         'gallery' => $gallery->isNotEmpty(),
         'social' => ! empty($socialEmbeds),
@@ -187,6 +186,18 @@
                 {{-- Left column: live weather (routes/partials/conditions); moved out of the right sidebar --}}
                 <aside class="ar-v3-weather-col">
                     @includeIf('routes.partials.conditions')
+
+                    {{-- Share the route (moved from the right sidebar to sit under the weather) --}}
+                    <div class="ar-v3-side-card ar-v3-share-card" :class="{ copied: copied }">
+                        <h3>{{ __('routes.share_title') }}</h3>
+                        <div class="ar-v3-share-icons">
+                            <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($url) }}" target="_blank" rel="noopener" class="ar-v3-share-icon" aria-label="Facebook">f</a>
+                            <a href="https://x.com/intent/tweet?url={{ urlencode($url) }}&amp;text={{ urlencode($title) }}" target="_blank" rel="noopener" class="ar-v3-share-icon" aria-label="X">𝕏</a>
+                            <a href="mailto:?subject={{ rawurlencode($title) }}&amp;body={{ rawurlencode($url) }}" class="ar-v3-share-icon" aria-label="Email">✉</a>
+                            <button type="button" class="ar-v3-share-icon ar-v3-copy-link" data-url="{{ $url }}" @click="copy(@js($url))" aria-label="{{ __('routes.copy_link') }}">🔗</button>
+                        </div>
+                        <p class="ar-v3-copy-message">{{ __('routes.copied') }}</p>
+                    </div>
                 </aside>
 
                 <div class="ar-v3-main">
@@ -196,14 +207,39 @@
                         @include('routes.partials.stages')
                     @endif
 
-                    @foreach (['description', 'tips', 'attention', 'highlights'] as $key)
-                        @if (filled($texts[$key]))
-                            <section id="{{ $key }}" @class(['ar-v3-section', 'ar-v3-attention' => $key === 'attention'])>
-                                <h2>{{ __("routes.section_{$key}") }}</h2>
-                                <p>{!! nl2br(e($texts[$key])) !!}</p>
-                            </section>
-                        @endif
-                    @endforeach
+                    {{-- Description + "what you'll see" box, then one "Tips & Caution" section (AltaRoam-Laravel layout) --}}
+                    @if (filled($texts['description']) || filled($texts['highlights']))
+                        <section id="description" class="ar-v3-section">
+                            <h2>{{ __('routes.section_description') }}</h2>
+                            @if (filled($texts['description']))
+                                <p>{!! nl2br(e($texts['description'])) !!}</p>
+                            @endif
+                            @if (filled($texts['highlights']))
+                                <div class="ar-note ar-note-tip">
+                                    <span class="ar-note-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
+                                    <span class="ar-note-body"><span class="ar-note-lbl">{{ __('routes.note_highlights') }}</span><span class="ar-note-txt">{{ $texts['highlights'] }}</span></span>
+                                </div>
+                            @endif
+                        </section>
+                    @endif
+
+                    @if (filled($texts['tips']) || filled($texts['attention']))
+                        <section id="tips" class="ar-v3-section">
+                            <h2>{{ __('routes.section_tips_attention') }}</h2>
+                            @if (filled($texts['tips']))
+                                <div class="ar-note ar-note-advice">
+                                    <span class="ar-note-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3zM9.5 21h5"/></svg></span>
+                                    <span class="ar-note-body"><span class="ar-note-lbl">{{ __('routes.note_tips') }}</span><span class="ar-note-txt">{{ $texts['tips'] }}</span></span>
+                                </div>
+                            @endif
+                            @if (filled($texts['attention']))
+                                <div class="ar-note ar-note-warning">
+                                    <span class="ar-note-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></svg></span>
+                                    <span class="ar-note-body"><span class="ar-note-lbl">{{ __('routes.note_attention') }}</span><span class="ar-note-txt">{{ $texts['attention'] }}</span></span>
+                                </div>
+                            @endif
+                        </section>
+                    @endif
 
                     @if ($socialEmbeds)
                         <section id="social" class="ar-v3-section ar-v3-social-section">
