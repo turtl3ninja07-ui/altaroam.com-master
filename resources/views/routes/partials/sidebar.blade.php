@@ -54,7 +54,10 @@
     <div class="ar-v3-side-card ar-v3-authority-side-card ar-v3-status-premium ar-status-theme-{{ $source }}">
         <span class="ar-v3-authority-kicker">{{ __('routes.status_kicker') }}</span>
         <h3>{{ $source === 'community' ? __('routes.source.community') : __("routes.status.{$status}") }}</h3>
-        <div class="ar-status-emblem ar-status-emblem-{{ $source }}" role="img" aria-label="{{ __("routes.source.{$source}") }}"><span>{{ $statusEmblem }}</span></div>
+        <div class="ar-status-emblem-row">
+            <div class="ar-status-emblem ar-status-emblem-{{ $source }}" aria-hidden="true"><span>{{ $statusEmblem }}</span></div>
+            <strong class="ar-status-emblem-label ar-status-emblem-label-{{ $source }}">{{ __("routes.source.{$source}") }}</strong>
+        </div>
         @if ($source !== 'community')
             <div class="ar-side-status-table">
                 <div><span>{{ __('routes.status_trail') }}</span><strong>{{ __("routes.condition.{$condition}") }}</strong></div>

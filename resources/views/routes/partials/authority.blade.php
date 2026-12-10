@@ -1,6 +1,48 @@
-{{-- #authority: Community Route card, or the Trail Passport for official / certified routes (core 083) --}}
+{{-- #authority: compact "data reliability" summary (AltaRoam-Laravel style), always visible, with the full
+     Community card / Trail Passport (official, certified) behind a toggle (core 083) --}}
 @use('App\Support\RoutePresenter')
-<section id="authority" class="ar-v3-section ar-v3-authority-section ar-v3-authority-experience ar-authority-theme-{{ $source }}">
+@php
+    $trustLastCheck = $trail->last_inspection_at ?? $trail->last_verified_at;
+    $trustReports = \App\Models\TrailReport::where('route_id', $trail->id)->where('moderation_status', 'published')->count();
+    $trustWarning = $source !== 'community' ? $trail->tr('trail_warning') : null;
+@endphp
+<section id="authority" class="ar-v3-section ar-v3-authority-section ar-authority-compact ar-authority-theme-{{ $source }}" x-data="{ open: false }">
+    <h2>{{ __('routes.trust_title') }}</h2>
+    <div class="ar-trust">
+        <div><i @class(['is-ok' => $source !== 'community', 'is-warn' => $source === 'community'])></i><span><b>{{ __("routes.trust_source.{$source}") }}</b><small>{{ $source === 'certified' && $certLabel ? $certLabel : __("routes.trust_source_text.{$source}") }}</small></span></div>
+        @if ($source !== 'community')
+            <div><i @class(['is-ok' => $status === 'open', 'is-warn' => $status !== 'open'])></i><span><b>{{ __('routes.trust_status') }}</b><small>{{ __("routes.status.{$status}") }}</small></span></div>
+        @endif
+        <div><i @class(['is-ok' => $trustLastCheck, 'is-warn' => ! $trustLastCheck])></i><span><b>{{ __('routes.trust_last_check') }}</b><small>{{ $date($trustLastCheck) ?? __('routes.trust_not_recorded') }}</small></span></div>
+        <div><i @class(['is-ok' => $managerName, 'is-warn' => ! $managerName])></i><span><b>{{ __('routes.trust_maintainer') }}</b><small>
+            @if ($managerName && $manager)
+                <a href="{{ lroute('ecosystem.show', $manager) }}">{{ $managerName }}</a>
+            @else
+                {{ __('routes.not_declared') }}
+            @endif
+        </small></span></div>
+        <div><i @class(['is-ok' => $trustReports > 0, 'is-warn' => $trustReports === 0])></i><span><b>{{ __('routes.trust_reports') }}</b><small>
+            @if ($trustReports > 0)
+                <a href="#reports">{{ trans_choice('routes.trust_reports_count', $trustReports, ['count' => $trustReports]) }}</a>
+            @else
+                {{ __('routes.trust_reports_none') }}
+            @endif
+        </small></span></div>
+    </div>
+
+    @if (filled($trustWarning))
+        <div class="ar-passport-warning"><span>!</span><div><strong>{{ __('routes.warning_title') }}</strong><p>{!! nl2br(e($trustWarning)) !!}</p></div></div>
+    @endif
+
+    <p class="ar-trust-note">{{ __('routes.community_note') }}</p>
+
+    <button type="button" class="ar-trust-toggle" @click="open = ! open" :aria-expanded="open.toString()" aria-expanded="false" aria-controls="authority-details">
+        <span x-show="! open">{{ $source === 'community' ? __('routes.trust_more_community') : __('routes.trust_more_passport') }}</span>
+        <span x-show="open" x-cloak>{{ __('routes.trust_less') }}</span>
+        <b :class="{ 'is-open': open }" aria-hidden="true">▾</b>
+    </button>
+
+    <div id="authority-details" class="ar-authority-details ar-v3-authority-experience" x-show="open" x-collapse x-cloak>
     @if ($source === 'community')
         <div class="ar-community-authority-card">
             <div class="ar-community-icon">◎</div>
@@ -20,7 +62,6 @@
     @else
         @php
             $notDeclared = __('routes.not_declared');
-            $warning = $trail->tr('trail_warning');
             $hasQuality = $quality || filled($trail->official_source_url);
             $hasPartners = $partners->isNotEmpty();
             $timeline = $trail->timeline->reverse()->values();
@@ -35,20 +76,7 @@
                 </div>
             </header>
 
-            <div class="ar-passport-summary-strip">
-                <div class="ar-passport-summary-status ar-live-status-{{ $status }}">
-                    <span><i></i>{{ __('routes.passport_status') }}</span>
-                    <strong>{{ __("routes.status.{$status}") }}</strong>
-                </div>
-                <div><span>{{ __('routes.passport_last_inspection') }}</span><strong>{{ $date($trail->last_inspection_at) ?? $notDeclared }}</strong></div>
-                <div><span>{{ __('routes.passport_management') }}</span><strong>{{ $managerName ?: $notDeclared }}</strong></div>
-                <div><span>{{ __('routes.passport_last_verified') }}</span><strong>{{ $date($trail->last_verified_at) ?? $notDeclared }}</strong></div>
-            </div>
-
-            @if (filled($warning))
-                <div class="ar-passport-warning"><span>!</span><div><strong>{{ __('routes.warning_title') }}</strong><p>{!! nl2br(e($warning)) !!}</p></div></div>
-            @endif
-
+            {{-- Status, last check, management and the warning are in the always-visible summary above --}}
             <div class="ar-passport-status-grid ar-passport-status-grid-simple">
                 <article class="ar-passport-metric">
                     <span class="ar-passport-metric-icon">↗</span>
@@ -179,4 +207,5 @@
             <div class="ar-passport-disclaimer"><span>ⓘ</span><p>{{ $source === 'certified' ? __('routes.disclaimer_certified') : __('routes.disclaimer_official') }}</p></div>
         </div>
     @endif
+    </div>
 </section>

@@ -119,6 +119,25 @@ return [
     'community_submission' => 'Community Submission',
     'community_note' => 'Πριν από κάθε εξόρμηση, έλεγξε τον καιρό, την κατάσταση του μονοπατιού και τις τοπικές οδηγίες.',
 
+    // Compact "data reliability" summary (AltaRoam-Laravel style), above the full community card / Trail Passport
+    'trust_title' => 'Αξιοπιστία δεδομένων',
+    'trust_source' => ['community' => 'Διαδρομή της κοινότητας', 'official' => 'Επίσημη διαδρομή φορέα', 'certified' => 'Πιστοποιημένη διαδρομή'],
+    'trust_source_text' => [
+        'community' => 'Από μέλος της κοινότητας, χωρίς επίσημη πιστοποίηση.',
+        'official' => 'Επίσημα συνδεδεμένη με φορέα ή δίκτυο.',
+        'certified' => 'Με τεκμηριωμένη επίσημη πιστοποίηση.',
+    ],
+    'trust_status' => 'Κατάσταση μονοπατιού',
+    'trust_last_check' => 'Τελευταίος έλεγχος',
+    'trust_not_recorded' => 'Δεν έχει καταγραφεί',
+    'trust_maintainer' => 'Φορέας / συντηρητής',
+    'trust_reports' => 'Αναφορές πεζοπόρων',
+    'trust_reports_none' => 'Καμία ακόμα',
+    'trust_reports_count' => '{1} :count αναφορά|[2,*] :count αναφορές',
+    'trust_more_passport' => 'Δες το πλήρες Trail Passport',
+    'trust_more_community' => 'Δες περισσότερα',
+    'trust_less' => 'Λιγότερα',
+
     // Trail Passport
     'passport_kicker' => 'ALTAROAM TRAIL PASSPORT',
     'passport_title' => 'Επίσημη ταυτότητα διαδρομής',

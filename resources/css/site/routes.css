@@ -1893,6 +1893,12 @@ html:has(body.single-routes){
 .ar-status-emblem-community{border-color:rgba(148,163,184,.30);background:linear-gradient(180deg,rgba(82,102,117,.40),rgba(41,59,72,.40))}
 .ar-status-emblem-official{border-color:rgba(56,189,248,.40);background:linear-gradient(180deg,rgba(22,143,198,.28),rgba(7,87,125,.28));box-shadow:0 10px 30px rgba(56,189,248,.16)}
 .ar-status-emblem-certified{border-color:rgba(255,179,71,.50);background:linear-gradient(180deg,rgba(255,179,71,.24),rgba(214,139,37,.14));box-shadow:0 10px 30px rgba(255,179,71,.18)}
+/* Emblem + source label side by side (Community Route / Official Partner Route / Certified Route) */
+.ar-status-emblem-row{display:flex;align-items:center;gap:14px;margin:0 0 16px 2px}
+.ar-status-emblem-row .ar-status-emblem{margin:0;flex:0 0 72px}
+.ar-status-emblem-label{font-size:17px;font-weight:800;line-height:1.25;color:#CBD5E1}
+.ar-status-emblem-label-official{color:#8CC8FF}
+.ar-status-emblem-label-certified{color:#FFB347}
 
 /* Compact "Written by" row (AltaRoam-Laravel style): 52px avatar + label + name, socials on the right */
 .ar-v3-author-card.ar-v3-author-compact{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:16px 18px!important;border-radius:20px!important;text-align:left;background:#0B1D2A;border-color:#122B3D;box-shadow:none}
@@ -1929,6 +1935,25 @@ html:has(body.single-routes){
 .ar-note-advice .ar-note-ic,.ar-note-advice .ar-note-lbl{color:#6FE0A4}
 .ar-note-warning{background:rgba(242,193,78,.10);border:1px solid rgba(242,193,78,.38)}
 .ar-note-warning .ar-note-ic,.ar-note-warning .ar-note-lbl{color:#F2C14E}
+
+/* Compact "data reliability" summary (AltaRoam-Laravel .trust style) + toggle for the full card / Trail Passport */
+.ar-trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.ar-trust>div{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:14px;background:#122B3D}
+.ar-trust i{flex:none;width:12px;height:12px;margin-top:5px;border-radius:6px;background:#F2C14E}
+.ar-trust i.is-ok{background:#6FE0A4}
+.ar-trust span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ar-trust b{color:#F7F4EF;font-size:15px}
+.ar-trust small{color:#A9B6C0;font-size:14px;line-height:1.45}
+.ar-trust small a{color:#FF8A33;text-decoration:none}
+.ar-trust small a:hover{text-decoration:underline}
+.ar-authority-compact .ar-passport-warning{margin:16px 0 0}
+.ar-v3-section .ar-trust-note{margin:16px 0 0;max-width:none;color:#A9B6C0;font-size:14px;line-height:1.6}
+.ar-trust-toggle{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 16px;border:1px solid rgba(255,107,0,.45);border-radius:999px;background:rgba(255,107,0,.08);color:#FF8A33;font-size:14px;font-weight:800;cursor:pointer;transition:.2s ease}
+.ar-trust-toggle:hover{background:rgba(255,107,0,.16)}
+.ar-trust-toggle b{display:inline-block;transition:transform .2s ease}
+.ar-trust-toggle b.is-open{transform:rotate(180deg)}
+.ar-authority-details.ar-v3-authority-experience{margin-top:18px;padding:0!important;background:none;border:0}
+.ar-authority-details.ar-v3-authority-experience::before{display:none}
 .ar-md-public-section{padding:0!important;overflow:hidden}
 .ar-md-public-section::before{height:3px;background:linear-gradient(90deg,#ff6b00,#f7aa57 45%,rgba(255,107,0,0))}
 .ar-md-public-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:28px;padding:48px 50px 36px;background:radial-gradient(circle at 100% 0,rgba(255,107,0,.14),transparent 42%)}

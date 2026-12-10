@@ -119,6 +119,25 @@ return [
     'community_submission' => 'Community Submission',
     'community_note' => 'Before every outing, check the weather, the trail conditions and the local guidance.',
 
+    // Compact "data reliability" summary (AltaRoam-Laravel style), above the full community card / Trail Passport
+    'trust_title' => 'Data reliability',
+    'trust_source' => ['community' => 'Community route', 'official' => 'Official partner route', 'certified' => 'Certified route'],
+    'trust_source_text' => [
+        'community' => 'Added by a community member, not officially certified.',
+        'official' => 'Officially linked to an organisation or network.',
+        'certified' => 'With documented official certification.',
+    ],
+    'trust_status' => 'Trail status',
+    'trust_last_check' => 'Last check',
+    'trust_not_recorded' => 'Not recorded',
+    'trust_maintainer' => 'Organisation / maintainer',
+    'trust_reports' => 'Hiker reports',
+    'trust_reports_none' => 'None yet',
+    'trust_reports_count' => '{1} :count report|[2,*] :count reports',
+    'trust_more_passport' => 'See the full Trail Passport',
+    'trust_more_community' => 'See more',
+    'trust_less' => 'Show less',
+
     // Trail Passport
     'passport_kicker' => 'ALTAROAM TRAIL PASSPORT',
     'passport_title' => 'Official route identity',
