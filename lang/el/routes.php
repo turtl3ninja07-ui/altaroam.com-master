@@ -179,7 +179,7 @@ return [
     'org_routes' => 'Συνδεδεμένες διαδρομές',
     'org_view' => 'Προβολή οργανισμού →',
     'author_profile' => 'Προφίλ συντάκτη',
-    'written_by' => 'WRITTEN BY',
+    'written_by' => 'ΓΡΑΦΤΗΚΕ ΑΠΟ',
     'share_title' => 'Μοιράσου τη διαδρομή',
     'copied' => 'Το link αντιγράφηκε.',
     'copy_link' => 'Αντιγραφή συνδέσμου',

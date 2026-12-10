@@ -3,6 +3,11 @@
 @php
     $author = $trail->author;
     $socials = $author ? $author->socialLinks->whereIn('network', ['instagram', 'facebook', 'tiktok'])->keyBy('network') : collect();
+    // Compact author row: own uploaded avatar, otherwise up to two initials of the display name
+    $authorAvatar = $author ? RoutePresenter::imageUrl($author->avatar, 'thumbnail') : null;
+    $authorInitials = $author
+        ? (collect(preg_split('/[\s._-]+/u', trim((string) $author->display_name)) ?: [])->filter()->take(2)->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))->implode('') ?: 'A')
+        : '';
     // Route Status emblem by source, same emoji as the admin (RouteResource): 🏅 certified, 🤝 official partner, 👤 community
     $statusEmblem = match ($source) { 'certified' => '🏅', 'official' => '🤝', default => '👤' };
     $updated = $source !== 'community' && $trail->last_inspection_at
@@ -25,8 +30,35 @@
     ];
 @endphp
 <aside class="ar-v3-sidebar">
-    {{-- "Share my hike" plan form (resources/views/safety/hike/form) --}}
-    @includeIf('safety.hike.form')
+    @if ($author)
+        {{-- Compact author row (AltaRoam-Laravel style), first in the sidebar: own avatar if uploaded, otherwise initials --}}
+        <div class="ar-v3-author-card ar-v3-author-compact">
+            <a href="{{ lroute('passport', ['user' => $author->slug]) }}" class="ar-v3-author-profile-link">
+                <span class="ar-v3-author-avatar" aria-hidden="true">
+                    @if ($authorAvatar)
+                        <img src="{{ $authorAvatar }}" width="52" height="52" alt="" loading="lazy" decoding="async">
+                    @else
+                        {{ $authorInitials }}
+                    @endif
+                </span>
+                <span class="ar-v3-author-content">
+                    <span>{{ __('routes.written_by') }}</span>
+                    <strong>{{ $author->display_name }}</strong>
+                </span>
+            </a>
+            @if ($socials->isNotEmpty())
+                <div class="ar-v3-author-socials">
+                    @foreach (['instagram' => 'Instagram', 'facebook' => 'Facebook', 'tiktok' => 'TikTok'] as $network => $label)
+                        @if ($link = RoutePresenter::externalUrl($socials->get($network)?->url))
+                            <a href="{{ $link }}" target="_blank" rel="noopener" aria-label="{{ $label }}">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{{ $icons[$network] }}"/></svg>
+                            </a>
+                        @endif
+                    @endforeach
+                </div>
+            @endif
+        </div>
+    @endif
     <div class="ar-v3-side-card ar-v3-authority-side-card ar-v3-status-premium ar-status-theme-{{ $source }}">
         <span class="ar-v3-authority-kicker">{{ __('routes.status_kicker') }}</span>
         <h3>{{ $source === 'community' ? __('routes.source.community') : __("routes.status.{$status}") }}</h3>
@@ -72,31 +104,8 @@
         </div>
     @endif
 
-    @if ($author)
-        <div class="ar-v3-author-card">
-            <a href="{{ lroute('passport', ['user' => $author->slug]) }}" class="ar-v3-author-profile-link">
-                <div class="ar-v3-author-avatar">
-                    <img src="{{ RoutePresenter::avatarUrl($author) }}" class="avatar avatar-96 photo" width="96" height="96" alt="" loading="lazy" decoding="async"
-                         style="border-radius:50%;object-fit:cover;width:96px;height:96px;">
-                </div>
-                <div class="ar-v3-author-content">
-                    <span>{{ __('routes.written_by') }}</span>
-                    <h3>{{ $author->display_name }}</h3>
-                </div>
-            </a>
-            @if ($socials->isNotEmpty())
-                <div class="ar-v3-author-socials">
-                    @foreach (['instagram' => 'Instagram', 'facebook' => 'Facebook', 'tiktok' => 'TikTok'] as $network => $label)
-                        @if ($link = RoutePresenter::externalUrl($socials->get($network)?->url))
-                            <a href="{{ $link }}" target="_blank" rel="noopener" aria-label="{{ $label }}">
-                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{{ $icons[$network] }}"/></svg>
-                            </a>
-                        @endif
-                    @endforeach
-                </div>
-            @endif
-        </div>
-    @endif
+    {{-- "Share my hike" plan form (resources/views/safety/hike/form) --}}
+    @includeIf('safety.hike.form')
 
     <div class="ar-v3-side-card ar-v3-share-card" :class="{ copied: copied }">
         <h3>{{ __('routes.share_title') }}</h3>
