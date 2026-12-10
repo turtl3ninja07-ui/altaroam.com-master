@@ -3,8 +3,8 @@
 @php
     $author = $trail->author;
     $socials = $author ? $author->socialLinks->whereIn('network', ['instagram', 'facebook', 'tiktok'])->keyBy('network') : collect();
-    $shieldClass = $source === 'community' ? 'community' : $status;
-    $shieldGlyph = $source === 'community' ? '◎' : match ($status) { 'open' => '✓', 'closed' => '!', 'unknown' => '?', default => '⌁' };
+    // Route Status emblem by source, same emoji as the admin (RouteResource): 🏅 certified, 🤝 official partner, 👤 community
+    $statusEmblem = match ($source) { 'certified' => '🏅', 'official' => '🤝', default => '👤' };
     $updated = $source !== 'community' && $trail->last_inspection_at
         ? $date($trail->last_inspection_at)
         : ($trail->last_verified_at ? $date($trail->last_verified_at) : $date($trail->updated_at));
@@ -30,7 +30,7 @@
     <div class="ar-v3-side-card ar-v3-authority-side-card ar-v3-status-premium ar-status-theme-{{ $source }}">
         <span class="ar-v3-authority-kicker">{{ __('routes.status_kicker') }}</span>
         <h3>{{ $source === 'community' ? __('routes.source.community') : __("routes.status.{$status}") }}</h3>
-        <div class="ar-status-shield ar-status-shield-{{ $shieldClass }}"><span>{{ $shieldGlyph }}</span></div>
+        <div class="ar-status-emblem ar-status-emblem-{{ $source }}" role="img" aria-label="{{ __("routes.source.{$source}") }}"><span>{{ $statusEmblem }}</span></div>
         @if ($source !== 'community')
             <div class="ar-side-status-table">
                 <div><span>{{ __('routes.status_trail') }}</span><strong>{{ __("routes.condition.{$condition}") }}</strong></div>

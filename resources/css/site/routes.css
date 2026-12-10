@@ -1886,6 +1886,13 @@ html:has(body.single-routes){
 ========================================================= */
 .ar-multiday-badge{border-color:rgba(255,107,0,.55)!important;background:rgba(255,107,0,.12)!important;color:#ffb27c!important}
 .ar-v3-stat-multiday{border-color:rgba(255,107,0,.28)}
+
+/* Route Status emblem (sidebar): emoji by source instead of the shield */
+.ar-status-emblem{width:72px;height:72px;margin:0 0 16px 2px;display:flex;align-items:center;justify-content:center;border-radius:22px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.05);box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.ar-status-emblem span{font-size:40px;line-height:1}
+.ar-status-emblem-community{border-color:rgba(148,163,184,.30);background:linear-gradient(180deg,rgba(82,102,117,.40),rgba(41,59,72,.40))}
+.ar-status-emblem-official{border-color:rgba(56,189,248,.40);background:linear-gradient(180deg,rgba(22,143,198,.28),rgba(7,87,125,.28));box-shadow:0 10px 30px rgba(56,189,248,.16)}
+.ar-status-emblem-certified{border-color:rgba(255,179,71,.50);background:linear-gradient(180deg,rgba(255,179,71,.24),rgba(214,139,37,.14));box-shadow:0 10px 30px rgba(255,179,71,.18)}
 .ar-md-public-section{padding:0!important;overflow:hidden}
 .ar-md-public-section::before{height:3px;background:linear-gradient(90deg,#ff6b00,#f7aa57 45%,rgba(255,107,0,0))}
 .ar-md-public-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:28px;padding:48px 50px 36px;background:radial-gradient(circle at 100% 0,rgba(255,107,0,.14),transparent 42%)}
