@@ -169,7 +169,8 @@
 .ar-partner-card.is-sponsored { border-color: rgba(255,179,71,.55); background: linear-gradient(145deg, rgba(255,179,71,.10), rgba(255,255,255,.03)); }
 .ar-partner-head { display: flex; gap: 12px; align-items: center; }
 .ar-partner-head h3 { margin: 2px 0; font-size: 17px; line-height: 1.25; }
-.ar-partner-logo { flex: 0 0 56px; width: 56px; height: 56px; border-radius: 12px; object-fit: cover; background: #fff; }
+/* Scoped to the partner card: the homepage logo strip (platform-compat.css) also uses .ar-partner-logo */
+.ar-partner-head .ar-partner-logo { flex: 0 0 56px; width: 56px; height: 56px; border-radius: 12px; object-fit: cover; background: #fff; }
 .ar-partner-initial { display: flex; align-items: center; justify-content: center; color: #fff; background: rgba(255,107,0,.35); font-size: 24px; font-weight: 900; }
 .ar-partner-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .ar-partner-category, .ar-partner-sponsored { padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
