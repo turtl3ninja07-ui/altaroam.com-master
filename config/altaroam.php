@@ -3,20 +3,46 @@
 return [
     // Primary menu (legacy WP "Main Menu"); `more` items sit under ΠΕΡΙΣΣΟΤΕΡΑ below 1700px
     'menu' => [
+        // Desktop header (on phones these live in the bottom tab bar, except actions & events)
         'main' => [
             ['route' => 'home', 'label' => 'menu.home'],
             ['route' => 'routes.index', 'label' => 'menu.routes', 'active' => ['routes.*']],
-        ],
-        'more' => [
             ['route' => 'refuges.index', 'label' => 'menu.refuges', 'active' => ['refuges.*']],
-            ['route' => 'regions.index', 'label' => 'menu.regions', 'active' => ['regions.*']],
-            ['route' => 'trips.plan', 'label' => 'menu.trips', 'active' => ['trips.*']],
-            ['route' => 'events.index', 'label' => 'menu.events', 'active' => ['events.*']],
-            ['route' => 'actions.index', 'label' => 'menu.actions', 'active' => ['actions.*']],
-            ['route' => 'guides.index', 'label' => 'menu.guides', 'active' => ['guides.*']],
-            ['route' => 'ecosystem.index', 'label' => 'menu.ecosystem', 'active' => ['ecosystem.*']],
-            ['route' => 'partners.index', 'label' => 'menu.partners', 'active' => ['partners.*']],
-            ['route' => 'contact', 'label' => 'menu.contact'],
+            ['route' => 'trips.plan', 'label' => 'menu.trips_short', 'active' => ['trips.*']],
+            ['route' => 'actions.index', 'label' => 'menu.actions_events', 'active' => ['actions.*', 'events.*']],
+        ],
+        // Phone ☰ panel only: the pages that are not in the bottom tab bar
+        'mobile' => [
+            'menu.community' => [
+                ['route' => 'actions.index', 'label' => 'menu.actions_events', 'active' => ['actions.*', 'events.*']],
+                ['route' => 'guides.index', 'label' => 'menu.guides', 'active' => ['guides.*']],
+                ['route' => 'regions.index', 'label' => 'menu.regions', 'active' => ['regions.*']],
+            ],
+            'menu.about' => [
+                ['route' => 'ecosystem.index', 'label' => 'menu.ecosystem', 'active' => ['ecosystem.*']],
+                ['route' => 'partners.index', 'label' => 'menu.partners', 'active' => ['partners.*']],
+                ['route' => 'contact', 'label' => 'menu.contact'],
+            ],
+        ],
+        // Footer columns
+        'footer' => [
+            'menu.footer_explore' => [
+                ['route' => 'routes.index', 'label' => 'menu.routes'],
+                ['route' => 'refuges.index', 'label' => 'menu.refuges'],
+                ['route' => 'regions.index', 'label' => 'menu.regions'],
+                ['route' => 'events.index', 'label' => 'menu.events'],
+            ],
+            'menu.about' => [
+                ['route' => 'about', 'label' => 'menu.about_us'],
+                ['route' => 'ecosystem.index', 'label' => 'menu.ecosystem'],
+                ['route' => 'partners.index', 'label' => 'menu.partners'],
+            ],
+            'menu.footer_help' => [
+                ['route' => 'guides.index', 'label' => 'menu.guides'],
+                ['route' => 'contact', 'label' => 'menu.contact'],
+                ['route' => 'terms', 'label' => 'menu.terms'],
+                ['route' => 'privacy', 'label' => 'menu.privacy'],
+            ],
         ],
     ],
 

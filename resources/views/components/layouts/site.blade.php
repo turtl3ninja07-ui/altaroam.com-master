@@ -79,6 +79,7 @@
     </main>
 
     <x-site.footer />
+    <x-site.tabbar />
     @guest
         <x-site.auth-popups />
     @endguest

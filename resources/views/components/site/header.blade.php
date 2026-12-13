@@ -1,5 +1,6 @@
-{{-- Header markup mirrors the legacy WP header template part so the ported CSS applies unchanged.
-     Legacy menu item IDs (3622 = ΠΕΡΙΣΣΟΤΕΡΑ, 3640 = account) are kept as classes for that reason. --}}
+{{-- Header markup mirrors the legacy WP header template part so the ported CSS applies.
+     Slim menu (2026-12): five main items on desktop; on phones a bottom tab bar (x-site.tabbar)
+     and a short ☰ panel with the rest. Styles: resources/css/site/nav-slim.css. --}}
 @php
     $isActive = fn (array $item) => request()->routeIs(...collect([$item['route'], ...($item['active'] ?? [])])->flatMap(fn ($n) => [$n, "en.{$n}"])->all());
     $accountUrl = auth()->check() ? route('dashboard') : '#';
@@ -25,38 +26,30 @@
             </button>
             <div class="ar-primary-menu-panel" id="ar-primary-menu">
                 <ul class="ar-primary-menu-list">
+                    {{-- Desktop: the five main pages. On phones they are in the bottom tab bar (x-site.tabbar). --}}
                     @foreach (config('altaroam.menu.main') as $item)
-                        <li @class(['menu-item', 'current-menu-item' => $isActive($item)])>
-                            <a href="{{ lroute($item['route']) }}">{{ mb_strtoupper(__($item['label'])) }}</a>
+                        <li @class(['menu-item', 'ar-nav-main', 'current-menu-item' => $isActive($item)])>
+                            <a href="{{ lroute($item['route']) }}" @if ($isActive($item)) aria-current="page" @endif>{{ mb_strtoupper(__($item['label'])) }}</a>
                         </li>
                     @endforeach
-                    <li class="menu-item menu-item-has-children menu-item-3622">
-                        <a href="#" @click.prevent>{{ mb_strtoupper(__('menu.more')) }}</a>
-                        <ul class="sub-menu">
-                            @foreach (config('altaroam.menu.more') as $item)
-                                <li @class(['menu-item', 'current-menu-item' => $isActive($item)])>
-                                    <a href="{{ lroute($item['route']) }}">{{ in_array($item['label'], ['menu.guides', 'menu.ecosystem']) ? __($item['label']) : mb_strtoupper(__($item['label'])) }}</a>
-                                </li>
-                            @endforeach
-                        </ul>
-                    </li>
-                    <li class="menu-item menu-item-3640 alt-menu-account-trigger">
-                        <a href="{{ $accountUrl }}" @guest @click.prevent="open = false; $store.auth.open('login')" @endguest>{{ mb_strtoupper($accountLabel) }}</a>
-                    </li>
-                    <li class="menu-item menu-item-gtranslate menu-item-has-children notranslate">
-                        <a href="{{ locale_url($locale) }}" class="gt-current-wrapper notranslate" aria-label="{{ __('menu.language') }}" @click.prevent>
-                            <img src="{{ asset("images/flags/{$locale}.svg") }}" width="32" height="32" alt="{{ $locale }}">
-                        </a>
-                        <ul class="dropdown-menu sub-menu">
-                            @foreach (['en' => 'English', 'el' => 'Ελληνικά'] as $code => $name)
-                                <li class="menu-item menu-item-gtranslate-child">
-                                    <a href="{{ locale_url($code) }}" hreflang="{{ $code }}" lang="{{ $code }}" title="{{ $name }}"
-                                       @class(['notranslate', 'gt-current-lang' => $code === $locale])>
-                                        <img src="{{ asset("images/flags/{$code}.svg") }}" width="32" height="32" alt="{{ $name }}">
-                                    </a>
-                                </li>
-                            @endforeach
-                        </ul>
+                    {{-- Phone ☰ panel only: the pages that are not in the tab bar, in two groups --}}
+                    @foreach (config('altaroam.menu.mobile') as $group => $items)
+                        <li class="ar-nav-group">
+                            <span class="ar-nav-group-label">{{ __($group) }}</span>
+                            <ul class="ar-nav-group-list">
+                                @foreach ($items as $item)
+                                    <li @class(['ar-nav-group-item', 'is-current' => $isActive($item)])>
+                                        <a href="{{ lroute($item['route']) }}" @if ($isActive($item)) aria-current="page" @endif>{{ __($item['label']) }}</a>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </li>
+                    @endforeach
+                    <li class="ar-nav-lang notranslate" aria-label="{{ __('menu.language') }}">
+                        @foreach (['el' => 'Ελληνικά', 'en' => 'English'] as $code => $name)
+                            <a href="{{ locale_url($code) }}" hreflang="{{ $code }}" lang="{{ $code }}" title="{{ $name }}"
+                               @class(['notranslate', 'is-current' => $code === $locale]) @if ($code === $locale) aria-current="true" @endif>{{ strtoupper($code) }}</a>
+                        @endforeach
                     </li>
                 </ul>
             </div>

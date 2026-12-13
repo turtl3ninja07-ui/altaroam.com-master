@@ -12,6 +12,7 @@
 
     <section class="ar-da-hero">
         <div class="ar-da-container ar-da-hero-inner">
+            <x-site.ae-tabs active="actions" />
             <span>{{ __('actions.hero_kicker') }}</span>
             <h1>{{ __('actions.hero_title') }}</h1>
             <p>{{ __('actions.hero_text') }}</p>

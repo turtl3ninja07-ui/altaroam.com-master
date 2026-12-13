@@ -9,6 +9,7 @@
     <div class="entry-content alignfull wp-block-post-content is-layout-flow">
         <section class="ar-events">
             <header class="ar-events-hero">
+                <x-site.ae-tabs active="events" />
                 <span class="alt-kicker">{{ __('events.kicker') }}</span>
                 <h1>{{ $title }}</h1>
                 <p>{{ __('events.intro') }}</p>
