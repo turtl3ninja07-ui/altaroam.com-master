@@ -6,6 +6,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DevelopersController;
 use App\Http\Controllers\Discovery\CollectionController;
 use App\Http\Controllers\Discovery\NearbyController;
+use App\Http\Controllers\Discovery\PlannerV2Controller;
 use App\Http\Controllers\Discovery\RegionController;
 use App\Http\Controllers\Discovery\TripController;
 use App\Http\Controllers\EcosystemController;
@@ -83,6 +84,8 @@ foreach ($paths as $locale => $p) {
             Route::get('nearby', [NearbyController::class, 'index'])->name('nearby');
             Route::get('nearby/data.json', [NearbyController::class, 'data'])->middleware('throttle:60,1')->name('nearby.data');
             Route::get('trips/plan', [TripController::class, 'plan'])->name('trips.plan');
+            // Trip planner v2, next to v1 for comparison (JSON and the framed app below, same URL for both locales)
+            Route::get('trips/plan-v2', [PlannerV2Controller::class, 'page'])->name('trips.plan_v2');
             Route::get('trips/search.json', [TripController::class, 'search'])->middleware('throttle:120,1')->name('trips.search');
             Route::get('trips/draft/map.json', [TripController::class, 'draftMap'])->middleware('throttle:60,1')->name('trips.draft.map');
             Route::get('trips/draft/trip.gpx', [TripController::class, 'draftGpx'])->middleware('throttle:30,1')->name('trips.draft.gpx');
@@ -121,6 +124,20 @@ Route::post('gate', [SiteGateController::class, 'unlock'])->middleware('throttle
 Route::post('contact', [ContactController::class, 'store'])->middleware('throttle:5,10')->name('contact.store');
 Route::post('ecosystem/{organization:slug}/join', [EcosystemController::class, 'join'])->middleware('throttle:10,10')->name('ecosystem.join');
 Route::post('newsletter', NewsletterController::class)->middleware('throttle:10,10')->name('newsletter.store');
+
+// Trip planner v2: the framed app, its catalogue and shared plans (anyone may share; a link opens read-only)
+Route::prefix('trips/plan-v2')->name('trips.plan_v2.')->group(function () {
+    Route::get('app', [PlannerV2Controller::class, 'app'])->name('app');
+    Route::get('api/trails', [PlannerV2Controller::class, 'trails'])->middleware('throttle:60,1')->name('trails');
+    Route::get('api/regions', [PlannerV2Controller::class, 'regions'])->name('regions');
+    Route::get('api/networks/{slug}/trails', [PlannerV2Controller::class, 'network'])->where('slug', '[a-z0-9-]+')->middleware('throttle:60,1')->name('network');
+    Route::get('api/osm/index', [PlannerV2Controller::class, 'osmIndex'])->middleware('throttle:60,1')->name('osm.index');
+    Route::get('api/osm/lines', [PlannerV2Controller::class, 'osmLines'])->middleware('throttle:240,1')->name('osm.lines');
+    Route::get('api/osm/trails/{osmId}', [PlannerV2Controller::class, 'osmTrail'])->whereNumber('osmId')->middleware('throttle:120,1')->name('osm.trail');
+    Route::get('api/long/{slug}/trails', [PlannerV2Controller::class, 'longTrail'])->where('slug', '[a-z0-9-]+')->middleware('throttle:60,1')->name('long');
+    Route::post('api/shared-plans', [PlannerV2Controller::class, 'storeShared'])->middleware('throttle:20,1')->name('shared.store');
+    Route::get('api/shared-plans/{code}', [PlannerV2Controller::class, 'showShared'])->where('code', '[a-z0-9]{8}')->middleware('throttle:60,1')->name('shared.show');
+});
 
 // Saved trips (members only; JSON from the planner)
 Route::middleware(['auth', 'throttle:30,1'])->group(function () {

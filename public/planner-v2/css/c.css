@@ -1,0 +1,191 @@
+/* Εκδοχή C: στοιχεία του σχεδιαστή μας με την εμφάνιση του v4 (φορτώνεται μετά το base.css του v4) */
+:root{--ink:var(--text);--mut:var(--muted);--acc:var(--accent);--panel2:var(--card);--ok:var(--official);--ver:var(--verified);--com:var(--community);--warn:#ffc24b;--bad:#ff5a5f}
+html{scroll-padding-top:20px}
+*{min-width:0}
+label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--muted)}
+label.inline{flex-direction:row;align-items:center;gap:8px;color:var(--text)}
+label.inline input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+input[type=number]{width:100%;color:var(--text);background:var(--input);border-radius:8px;border:1px solid var(--border);height:39px;padding:0 11px;font-size:.88rem}
+label.inline input[type=number]{width:5.5em}
+h3{font-size:.95rem;margin:0 0 8px}
+.small{font-size:.8rem}.muted{color:var(--muted)}.warn{color:var(--warn)}
+.row{display:flex;gap:7px;align-items:center}.wrap{flex-wrap:wrap}.between{justify-content:space-between}.end{justify-content:flex-end}
+.note{font-size:.8rem;color:var(--muted);margin:10px 2px}
+.pill{display:inline-block;min-width:18px;padding:0 6px;border-radius:99px;background:var(--accent);color:#172029;font-size:.72rem;font-weight:800}
+.pill:empty{display:none}
+.banner{margin:12px 0 0;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--card);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.88rem}
+.banner.net{color:var(--warn)}
+
+/* κουμπιά που δημιουργεί ο σχεδιαστής */
+.btn{display:inline-flex;gap:6px;align-items:center;justify-content:center;padding:8px 12px;min-height:38px;border:1px solid var(--border);border-radius:8px;background:#112734;color:var(--text);font-size:.85rem;font-weight:670;cursor:pointer}
+.btn:hover{background:#234452;border-color:#547888}
+.btn.acc{background:var(--accent);border-color:transparent;color:#172029}.btn.acc:hover{background:#ff9a6c}
+.btn.ghost{background:transparent}.btn.sm{min-height:32px;padding:5px 9px;font-size:.78rem}
+.btn[disabled]{opacity:.45;cursor:default}
+.ibtn{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;color:var(--muted);border:1px solid var(--border);border-radius:7px;background:var(--input);cursor:pointer;font-size:.85rem}
+.ibtn:hover:not(:disabled){color:var(--accent);border-color:#547888}
+.button.on{border-color:var(--accent);color:var(--accent)}
+
+/* κατάλογος */
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px}
+.preset{display:grid;gap:2px;text-align:left;padding:8px 9px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);cursor:pointer}
+.preset:hover{border-color:#688fa1}.preset b{font-size:.85rem}.preset small{color:var(--muted);font-size:.72rem}
+.filters .chips,.filters label.inline{grid-column:1/-1}
+.chips{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:5px}.chips legend{font-size:.8rem;color:var(--muted);margin-bottom:4px}
+.chip{flex-direction:row;align-items:center;gap:5px;border:1px solid var(--status,var(--line));border-radius:99px;padding:3px 8px;color:var(--text);font-size:.74rem;cursor:pointer}
+.chip input{accent-color:var(--accent);width:14px;height:14px}
+.trail-list,#savedList{list-style:none;margin:0;padding:2px 3px 4px}
+.it{padding:10px;background:var(--card);border:1px solid var(--line);border-radius:9px;display:grid;gap:6px;cursor:pointer}
+.it:hover,.it.sel{border-color:#688fa1}.it.sel{box-shadow:inset 3px 0 0 var(--accent)}
+.it h4{margin:0;font-size:.9rem;line-height:1.3;font-weight:720;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:4px 9px;font-size:.77rem;color:var(--muted);align-items:center}
+.b-official{--status:var(--official)}.b-verified{--status:var(--verified)}.b-community{--status:var(--community)}
+.b-nogeom{--status:var(--warn)}.b-road{--status:#ffe14d}
+.badge{border:0}
+.results-head .row{gap:10px}
+#catList .empty{display:block}
+
+/* χάρτης */
+.map-toolbar{right:220px}
+.map-toolbar>*{pointer-events:auto}
+#baseSw{position:absolute;top:10px;right:52px;z-index:600;display:flex;background:#102734;border:1px solid #3e6170;border-radius:8px;overflow:hidden}
+#baseSw button{background:none;border:0;padding:6px 9px;min-height:34px;cursor:pointer;font-weight:650;font-size:.78rem;color:var(--muted)}
+#baseSw button[aria-checked=true]{background:var(--accent);color:#172029}
+.map-legend{pointer-events:auto}
+.map-legend .tog{cursor:pointer}
+.lg{display:inline-block;width:18px;height:0;border-top:3px solid;margin-right:4px;vertical-align:middle}
+.lg.road{border-color:#FFE14D;border-top-style:dashed}.lg.unk{border-color:#fff;border-top-style:dotted}.lg.gap{border-color:var(--bad);border-top-style:dashed}
+.tiles-dark{filter:grayscale(1) invert(1) sepia(.35) hue-rotate(153deg) saturate(1.45) brightness(.77) contrast(1.13);opacity:.9}
+#modeBar{position:absolute;left:12px;right:12px;bottom:56px;z-index:650;background:#102734;border:1px solid var(--accent);border-radius:11px;padding:9px 11px;box-shadow:0 10px 30px #0009;max-width:520px}
+#modeBar p{margin:0 0 7px;font-size:.84rem;color:var(--text)}
+#modeBar ol{margin:0 0 7px;padding-left:18px;font-size:.78rem;color:var(--muted);max-height:90px;overflow:auto}
+#modeBar select{width:auto;height:32px}
+#detail{position:absolute;left:12px;top:58px;z-index:640;width:min(340px,calc(100% - 24px));background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:12px;box-shadow:0 10px 30px #0009;max-height:calc(100% - 130px);overflow:auto}
+#detail h3{font-size:1rem;margin-right:32px}
+#detail .x{position:absolute;right:8px;top:8px}
+dl.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:.8rem;margin:8px 0}dl.kv dt{color:var(--muted)}dl.kv dd{margin:0;overflow-wrap:anywhere}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#142a38;color:var(--text)}
+.leaflet-container{font-family:inherit}
+.wp{background:var(--accent);color:#172029;border:2px solid #fff;border-radius:50%;width:24px!important;height:24px!important;display:grid;place-items:center;font-weight:800;font-size:11px;margin:-12px 0 0 -12px!important}
+.stopic{background:#122a37;border:3px solid var(--warn);border-radius:50%;width:22px!important;height:22px!important;margin:-11px 0 0 -11px!important;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff}
+.stopic.ov{border-color:var(--verified)}
+.gapic{background:var(--bad);color:#fff;border-radius:99px;padding:2px 7px;font-size:11px;font-weight:800;white-space:nowrap;width:auto!important;height:auto!important;border:2px solid #fff;transform:translate(-50%,-50%)}
+
+/* πλάνο */
+.plan-tools{display:flex;gap:6px;margin-top:8px}
+.plan-tools .button{flex:1}
+.more-wrap{position:relative;flex:1;display:flex}
+.more-wrap .button{width:100%}
+.menu{position:absolute;right:0;top:100%;z-index:30;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:5px;display:flex;flex-direction:column;min-width:230px;box-shadow:0 12px 30px #0008}
+.menu button{background:none;border:0;text-align:left;padding:9px 10px;border-radius:7px;cursor:pointer;color:var(--text);font-size:.84rem}.menu button:hover{background:#234452}
+.plan-note{margin:8px 0 0;font-size:.76rem;color:var(--warn);line-height:1.4}
+.plan-panel .plan-scroll{margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.kpi{border:1px solid var(--line);background:#0d1f2c;padding:7px 4px;text-align:center;border-radius:7px}
+.kpi b{display:block;font-size:.95rem;font-variant-numeric:tabular-nums;margin-bottom:2px}.kpi span{font-size:.7rem;color:var(--muted)}
+.kpi.big b{color:var(--accent)}
+#profWrap{position:relative}#profile{width:100%;display:block;cursor:crosshair}
+.ptip{position:absolute;pointer-events:none;background:#000c;border:1px solid var(--border);border-radius:7px;padding:3px 7px;font-size:.72rem;white-space:nowrap;transform:translate(-50%,-110%)}
+.bars{margin-top:8px}.bars h5{margin:6px 0 3px;font-size:.74rem;color:var(--muted);font-weight:600}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--input)}.bar i{display:block;height:100%}
+.bkey{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:.7rem;color:var(--muted);margin-top:3px}.bkey s{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;text-decoration:none}
+.day{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.dayh{display:flex;align-items:center;gap:6px;padding:7px 8px;background:#0d1f2c;border-bottom:1px solid var(--line)}
+.dayh .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.dayh input{flex:1;height:30px;padding:2px 6px;font-weight:700;background:transparent;border-color:transparent;font-size:.85rem}
+.dayh input:focus{border-color:var(--border);background:var(--input)}
+.daysum{padding:5px 8px;font-size:.72rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:3px 9px;border-bottom:1px solid var(--line)}
+.day .leg{display:block;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px}
+.day .leg:last-child{border-bottom:0}
+.day .leg.sel{background:#1f3e52}
+.day .leg .nm{font-weight:700;font-size:.84rem;display:flex;gap:5px;align-items:baseline;cursor:pointer;overflow-wrap:anywhere}
+.day .leg .nm small{color:var(--muted);font-weight:400;font-size:.72rem}
+.day .leg .meta{font-size:.72rem;margin-top:3px}
+.day .leg .small{font-size:.7rem}
+.ctl{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;align-items:center}
+.ctl select{height:30px;width:auto;font-size:.76rem;padding-left:6px}
+.stop{padding:8px;border-bottom:1px solid var(--line);display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:.84rem}
+.stop .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--input);border:2px solid var(--warn);font-size:.7rem;flex:none}
+.stop.ov .ic{border-color:var(--verified)}
+.stop .ctl{flex-basis:100%;margin-top:2px}
+.gaprow{padding:7px 8px;background:#3b1a1c;color:#ffd5d6;font-size:.74rem;display:flex;gap:6px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.day .empty{border:0;padding:12px 8px;font-size:.78rem;display:block;text-align:left}
+.plan-actions .add-actions{grid-auto-columns:1fr}
+
+/* αποθηκευμένα / σύγκριση */
+#savedList .it{cursor:default}
+#savedList .ctl .btn{min-height:32px}
+.offline{margin-top:14px}
+.cmp-pick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
+.cmp-pick label{flex-direction:row;align-items:center;gap:6px;border:1px solid var(--border);border-radius:8px;padding:6px 10px;color:var(--text);font-size:.84rem;background:var(--card)}
+.cmp-pick input{accent-color:var(--accent)}
+table.cmp{font-size:.86rem}
+table.cmp td{text-align:right}table.cmp th:first-child,table.cmp td:first-child{text-align:left}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.cmpbar{height:5px;border-radius:3px;margin-top:3px;margin-left:auto}
+.scroll{overflow-x:auto}
+.compare-map:empty{display:block}
+
+/* διάλογοι, ειδοποιήσεις */
+dialog textarea{width:100%;min-height:90px;background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:.8rem}
+dialog .row.end{margin-top:12px;flex-wrap:wrap}
+dialog label{margin-top:8px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:3000;background:#193642;color:var(--text);border:1px solid #597c8e;padding:10px 14px;border-radius:9px;font-size:.86rem;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+#toast.on{opacity:1}
+#tripToolsRoot .trip-actions{display:flex;flex-wrap:wrap;gap:8px}
+#tripToolsRoot .button.secondary{background:#112734;color:var(--text)}
+#tripToolsRoot .trip-link{display:grid;gap:8px;margin-top:12px}
+#tripToolsRoot .trip-link label{flex-direction:row;align-items:center;gap:8px;color:var(--text)}
+#tripToolsRoot .trip-link label[data-link-result]{flex-direction:column;align-items:stretch}
+#tripToolsRoot .trip-note{font-size:.8rem;color:var(--muted);margin:0}
+#tripToolsRoot .planner-switch{display:inline-block;margin-top:10px}
+
+/* προβολή μόνο */
+body.view .edit,body.view #mapTools{display:none!important}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:1080px){.map-toolbar{right:200px}#baseSw button{padding:6px 7px}}
+@media (max-width:800px){
+  .presets{grid-template-columns:1fr 1fr}
+  .map-toolbar{right:12px;top:54px}
+  #baseSw{right:10px;top:10px}
+  #detail{top:100px}
+  #modeBar{bottom:40px}
+  .map-legend{bottom:22px}
+  .workbench[data-mobile-view=plan] .plan-scroll{max-height:none}
+  .workbench[data-mobile-view=plan] .plan-panel{min-height:0}
+}
+
+/* κύκλοι διαδρομών (ομαδοποίηση) */
+.tc{display:grid;place-items:center;border-radius:50%;font-weight:800;font-size:.8rem;cursor:pointer;box-sizing:border-box;transition:transform .12s}
+.tc:hover{transform:scale(1.12)}
+.tc span{line-height:1}
+.tc-official{background:#b4e979;color:#13250a;border:3px solid #2f5a26;box-shadow:0 0 0 3px #b4e97966,0 2px 8px #0008}
+.tc-verified{background:#43d5c0;color:#062a25;border:3px solid #1b5c53;box-shadow:0 0 0 3px #43d5c066,0 2px 8px #0008}
+.tc-community{background:#0f2433;color:#f0f5f7;border:3px solid #c9dce6;box-shadow:0 2px 8px #0008}
+.tc-plan{background:#ff8248;color:#1a0d05;border:3px solid #fff;box-shadow:0 0 0 3px #ff824866,0 2px 8px #0008}
+.map-legend .selected b{background:#ff8248}
+/* στυλ χάρτη ως λίστα (όπως στο v4) */
+#baseSw.map-style-control{position:absolute;top:10px;right:52px;z-index:600;display:grid;gap:3px;padding:5px 7px;background:#102734;border:1px solid #3e6170;border-radius:8px;overflow:visible;flex-direction:column}
+#baseSw.map-style-control span{font-size:.74rem;font-weight:670;color:var(--text)}
+#baseSw.map-style-control select{height:30px;min-width:8.2rem;padding-left:7px;font-size:.8rem}
+.map-toolbar{right:200px}
+@media (max-width:800px){#baseSw.map-style-control{right:10px;top:10px}.map-toolbar{top:12px;right:160px}}
+/* λίστα στυλ κάτω από τα κουμπιά ζουμ· «Μονοπάτια εδώ» με όλο το πλάτος */
+#baseSw.map-style-control{top:86px;right:10px}
+.map-toolbar{right:56px}
+@media (max-width:800px){#baseSw.map-style-control{top:10px;right:10px}.map-toolbar{top:12px;right:150px}}
+/* κατάλογος αχνός όσο υπάρχει πλάνο */
+.tc-dim{opacity:.45;box-shadow:none}
+.tc-dim:hover{opacity:1}
+/* κοινοποίηση */
+#viewBanner{justify-content:space-between}
+#viewBanner .button{min-height:38px}
+.plan-tools .button{padding-inline:8px}
+.plan-tools{flex-wrap:wrap}
+.plan-tools>.button,.plan-tools .more-wrap{flex:1 1 30%;min-width:0}
+.plan-tools .button{font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plan-tools>.button{flex:1 1 calc(50% - 4px)}
+.plan-tools .more-wrap{flex:1 1 100%}
+.plan-tools .button{text-overflow:clip}

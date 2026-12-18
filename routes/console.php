@@ -23,6 +23,14 @@ Schedule::command('model:prune', ['--model' => [HikePlan::class]])
     ->withoutOverlapping()
     ->onOneServer();
 
+// Trip planner v2: OpenStreetMap hiking routes of Greece (planner_osm_trails), refreshed weekly
+Schedule::command('altaroam:planner-osm-import')
+    ->weeklyOn(2, '04:00')
+    ->timezone('Europe/Athens')
+    ->withoutOverlapping(180)
+    ->onOneServer()
+    ->runInBackground();
+
 // Day-before reminder for event sign-ups (queued mails; each registration is reminded once)
 Schedule::command('altaroam:event-reminders')
     ->dailyAt('10:00')
