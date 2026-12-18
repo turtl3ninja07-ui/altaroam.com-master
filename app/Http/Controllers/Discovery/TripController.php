@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Discovery;
 
 use App\Http\Controllers\Controller;
+use App\Models\PlannerUserPlan;
 use App\Models\Refuge;
 use App\Models\Route;
 use App\Models\Trip;
@@ -15,7 +16,7 @@ use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Trip planner: /trips/plan (Alpine; guests keep the draft in localStorage),
+ * The v1 trip planner (Alpine), now only for trips saved with it (/trips/plan?trip=),
  * saved trips for members with a public share page, combined map and GPX.
  */
 class TripController extends Controller
@@ -76,8 +77,10 @@ class TripController extends Controller
     public function index(Request $request): View
     {
         $trips = Trip::where('user_id', $request->user()->id)->withCount('items')->latest('updated_at')->get();
+        $plans = PlannerUserPlan::where('user_id', $request->user()->id)
+            ->latest('client_updated')->get(['id', 'client_id', 'name', 'days', 'distance_km', 'client_updated']);
 
-        return view('trips.index', ['trips' => $trips]);
+        return view('trips.index', ['trips' => $trips, 'plans' => $plans]);
     }
 
     public function store(Request $request): JsonResponse

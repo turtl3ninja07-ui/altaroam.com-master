@@ -1,4 +1,4 @@
-{{-- Trip planner v2 app (public/planner-v2), framed by trips/plan-v2.blade.php. Markup from the AltaRoam Trip Planner prototype. --}}
+{{-- Trip planner app (public/planner-v2), framed by trips/plan-v2.blade.php (the /trips/plan page). Markup from the AltaRoam Trip Planner prototype. --}}
 @verbatim
 <!doctype html>
 <html lang="el">
@@ -29,7 +29,7 @@
     </div>
     <nav class="planner-nav" aria-label="Εργαλεία σχεδιασμού">
       <div class="planner-nav-inner">
-        <a aria-current="page" href="/trips/plan-v2">Σχεδιασμός</a>
+        <a aria-current="page" href="/trips/plan">Σχεδιασμός</a>
         <a href="route-planner/trip.html">Trail Mode</a>
       </div>
     </nav>
@@ -154,7 +154,7 @@
     <section id="view-saved" class="view" hidden>
       <div class="panel section-panel" id="tab-saved">
         <div class="section-head">
-          <div><h2>Τα πλάνα μου</h2><p>Αποθηκεύονται τοπικά σε αυτόν τον browser, χωρίς λογαριασμό. Τσέκαρε δύο ή περισσότερα για σύγκριση.</p></div>
+          <div><h2>Τα πλάνα μου</h2><p id="savedNote">Αποθηκεύονται τοπικά σε αυτόν τον browser, χωρίς λογαριασμό. Τσέκαρε δύο ή περισσότερα για σύγκριση.</p></div>
           <button id="cmpBtn" class="button primary" type="button" disabled>Σύγκριση επιλεγμένων</button>
         </div>
         <ul id="savedList" class="saved-grid"></ul>
@@ -196,7 +196,11 @@
   window.ATP_API = @js(url('/trips/plan-v2/api'));
   window.ATP_CSRF = @js(csrf_token());
   window.ATP_LOCALE = @js($locale);
-  window.ATP_SHARE_BASE = @js(lroute('trips.plan_v2', [], $locale));
+  window.ATP_SHARE_BASE = @js(lroute('trips.plan', [], $locale));
+  // Signed-in member: plans are kept in the account («Τα ταξίδια μου») as well as in the browser
+  window.ATP_USER = @js(auth()->check() ? ['id' => auth()->id(), 'name' => auth()->user()->display_name] : null);
+  window.ATP_LOGIN = @js(lroute('home', ['login' => 1], $locale));
+  window.ATP_MY_TRIPS = @js(lroute('trips.index', [], $locale));
 </script>
 @verbatim
   <script src="vendor/leaflet.min.js"></script>

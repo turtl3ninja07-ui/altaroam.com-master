@@ -5,24 +5,43 @@ namespace App\Http\Controllers\Discovery;
 use App\Http\Controllers\Controller;
 use App\Models\PlannerLongTrail;
 use App\Models\PlannerSharedPlan;
+use App\Models\PlannerUserPlan;
 use App\Support\Discovery\PlannerCatalog;
 use App\Support\Discovery\PlannerOsmCatalog;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 
 /**
- * Trip planner v2 (/trips/plan-v2), next to the v1 planner for comparison:
- * the site page frames the planner app, which reads the site's routes and
- * stores shared plans in planner_shared_plans.
+ * Trip planner (/trips/plan): the site page frames the planner app, which reads
+ * the site's routes and the OSM trails, keeps members' plans in
+ * planner_user_plans and shared plans in planner_shared_plans. The v1 planner
+ * (TripController) only edits trips saved before it was replaced.
  */
 class PlannerV2Controller extends Controller
 {
-    /** The site page (header, menu, footer) with the planner inside. */
-    public function page(): View
+    /**
+     * The site page (header, menu, footer) with the planner inside. ?add=r12 (from a
+     * route page) adds that route to the plan; ?trip= opens a v1 trip in the v1 editor.
+     */
+    public function page(Request $request): View
     {
-        return view('trips.plan-v2');
+        if ($request->filled('trip')) {
+            return app(TripController::class)->plan($request);
+        }
+        $add = (string) $request->query('add', '');
+
+        return view('trips.plan-v2', ['add' => preg_match('/^r\d{1,10}$/', $add) ? $add : null]);
+    }
+
+    /** The planner's address while it ran next to v1 (/trips/plan-v2): links shared then keep working. */
+    public function moved(Request $request): RedirectResponse
+    {
+        $query = $request->getQueryString();
+
+        return redirect()->to(lroute('trips.plan').($query ? '?'.$query : ''), 301);
     }
 
     /** The planner app document, framed by page(); ?locale= is the framing page's language (for its links). */
@@ -100,6 +119,57 @@ class PlannerV2Controller extends Controller
             'trail' => ['slug' => $trail->slug, 'name' => $trail->name, 'operator' => $trail->operator, 'website' => $trail->website],
             'data' => PlannerOsmCatalog::stages($trail),
         ])->header('Cache-Control', 'public, max-age=600');
+    }
+
+    /** The member's plans, whole, for the planner to merge with the ones in the browser. */
+    public function myPlans(Request $request): JsonResponse
+    {
+        $plans = PlannerUserPlan::where('user_id', $request->user()->id)->latest('client_updated')->get();
+
+        return response()->json([
+            'data' => $plans->map(fn (PlannerUserPlan $p) => [
+                'id' => $p->client_id,
+                'name' => $p->name,
+                'days' => $p->days,
+                'distance_km' => $p->distance_km,
+                'updated' => $p->client_updated,
+                'payload' => $p->payload,
+            ])->values(),
+        ])->header('Cache-Control', 'no-store');
+    }
+
+    /** Creates or replaces one plan of the member, under the planner's own id. */
+    public function saveMyPlan(Request $request, string $clientId): JsonResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'days' => ['required', 'integer', 'min:1', 'max:60'],
+            'distance_km' => ['nullable', 'numeric', 'min:0', 'max:5000'],
+            'updated' => ['required', 'integer', 'min:0'],
+            'payload' => ['required', 'string', 'max:2000000', 'regex:/^[A-Za-z0-9_-]+$/'],
+        ]);
+        $userId = $request->user()->id;
+        $plan = PlannerUserPlan::firstOrNew(['user_id' => $userId, 'client_id' => $clientId]);
+        if (! $plan->exists && PlannerUserPlan::where('user_id', $userId)->count() >= PlannerUserPlan::MAX_PER_USER) {
+            return response()->json(['message' => __('trips.plans_full', ['max' => PlannerUserPlan::MAX_PER_USER])], 422);
+        }
+        $plan->fill([
+            'name' => PlannerSharedPlan::cleanName($validated['name']),
+            'days' => $validated['days'],
+            'distance_km' => $validated['distance_km'] ?? null,
+            'client_updated' => $validated['updated'],
+            'payload' => $validated['payload'],
+        ])->save();
+
+        return response()->json(['data' => ['id' => $plan->client_id, 'updated' => $plan->client_updated]], $plan->wasRecentlyCreated ? 201 : 200);
+    }
+
+    /** Deletes one plan of the member (from the planner, or from «Τα ταξίδια μου»). */
+    public function destroyMyPlan(Request $request, string $clientId): JsonResponse|RedirectResponse
+    {
+        PlannerUserPlan::where('user_id', $request->user()->id)->where('client_id', $clientId)->delete();
+
+        return $request->expectsJson() ? response()->json(['ok' => true]) : redirect(lroute('trips.index'));
     }
 
     /** Shares a plan: anyone with the link can view it and add a copy to their plans. */

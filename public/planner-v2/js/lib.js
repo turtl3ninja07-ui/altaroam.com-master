@@ -546,6 +546,16 @@ export async function decodeShare(str) {
   };
 }
 void b64u;
+// Πλάνο λογαριασμού: όλο το πλάνο χωρίς απώλειες (σε αντίθεση με την κοινοποίηση), συμπιεσμένο
+export async function packPlan(plan) {
+  const comp = await streamBytes(new Blob([new TextEncoder().encode(JSON.stringify(plan))]).stream().pipeThrough(new CompressionStream('deflate-raw')));
+  let s = ''; for (let i = 0; i < comp.length; i += 8192) s += String.fromCharCode(...comp.subarray(i, i + 8192));
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+export async function unpackPlan(str) {
+  const raw = await streamBytes(new Blob([unb64u(str)]).stream().pipeThrough(new DecompressionStream('deflate-raw')));
+  return JSON.parse(new TextDecoder().decode(raw));
+}
 
 // ---------- αρχεία ----------
 export function download(name, text, type = 'application/gpx+xml') {

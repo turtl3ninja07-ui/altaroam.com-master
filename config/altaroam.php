@@ -8,15 +8,12 @@ return [
             ['route' => 'home', 'label' => 'menu.home'],
             ['route' => 'routes.index', 'label' => 'menu.routes', 'active' => ['routes.*']],
             ['route' => 'refuges.index', 'label' => 'menu.refuges', 'active' => ['refuges.*']],
-            ['route' => 'trips.plan', 'label' => 'menu.trips_short', 'active' => ['trips.plan', 'trips.index', 'trips.show']],
-            // Trip planner v2: kept next to v1 while the two are compared
-            ['route' => 'trips.plan_v2', 'label' => 'menu.trips_v2', 'active' => ['trips.plan_v2']],
+            ['route' => 'trips.plan', 'label' => 'menu.trips_short', 'active' => ['trips.*']],
             ['route' => 'actions.index', 'label' => 'menu.actions_events', 'active' => ['actions.*', 'events.*']],
         ],
         // Phone ☰ panel only: the pages that are not in the bottom tab bar
         'mobile' => [
             'menu.community' => [
-                ['route' => 'trips.plan_v2', 'label' => 'menu.trips_v2', 'active' => ['trips.plan_v2']],
                 ['route' => 'actions.index', 'label' => 'menu.actions_events', 'active' => ['actions.*', 'events.*']],
                 ['route' => 'guides.index', 'label' => 'menu.guides', 'active' => ['guides.*']],
                 ['route' => 'regions.index', 'label' => 'menu.regions', 'active' => ['regions.*']],

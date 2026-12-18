@@ -25,7 +25,6 @@ return [
     'events' => 'Events',
     'partners' => 'Partners',
     'trips_short' => 'Plan a trip',
-    'trips_v2' => 'Plan a trip v2',
     'actions_events' => 'Actions & Events',
     'community' => 'Community',
     'about_us' => 'About',

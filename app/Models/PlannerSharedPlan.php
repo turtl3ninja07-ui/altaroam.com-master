@@ -36,10 +36,10 @@ class PlannerSharedPlan extends Model
         return trim(preg_replace('/[\p{Cc}\s]+/u', ' ', $name));
     }
 
-    /** The v2 planner page in $locale, opening this plan. */
+    /** The planner page in $locale, opening this plan. */
     public function shareUrl(string $locale = 'el'): string
     {
-        return lroute('trips.plan_v2', [], $locale).'#s='.$this->code;
+        return lroute('trips.plan', [], $locale).'#s='.$this->code;
     }
 
     public function user(): BelongsTo

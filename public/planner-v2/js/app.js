@@ -2,7 +2,7 @@ import {
   GAP_M, uid, esc, clone, hav, fmtKm, fmtM, fmtH, fmtPct, fmtDate, UNKNOWN, wayClass, surfClass, parseT, WAYCLASS_LABEL, SURF_LABEL,
   makeLeg, densify, legEnds, reverseLeg, internalGaps, joinPieces, legStats, sumStats, overpass, osmEntry, stitchWays, relationWays,
   piecesLength, fetchRelationsGeom, fetchChildRelations, reverseRegion, routeBRouter, fillElevation, parseGPX, buildGPX,
-  encodeShare, decodeShare, download, safeName, wmtList, wmtSearch, wmtDetails, wmtEntry, wmtApply, joinLines, regionOf
+  encodeShare, decodeShare, packPlan, unpackPlan, download, safeName, wmtList, wmtSearch, wmtDetails, wmtEntry, wmtApply, joinLines, regionOf
 } from './lib.js';
 import { loadIcons } from './icons.mjs';
 
@@ -1163,14 +1163,82 @@ const getPlans = () => LS.get(K.plans, []);
 function savePlan(asCopy = false) {
   const plans = getPlans();
   const p = clone(S.plan); delete p._dirty;
-  if (!p.id || asCopy) { p.id = uid('plan'); p.created = Date.now(); if (asCopy) p.name = p.name + ' (αντίγραφο)'; }
+  if (!p.id || asCopy) { p.id = uid('plan'); delete p.acct; p.created = Date.now(); if (asCopy) p.name = p.name + ' (αντίγραφο)'; }
   p.updated = Date.now();
   const i = plans.findIndex(x => x.id === p.id);
   if (i >= 0) plans[i] = p; else plans.unshift(p);
   if (!LS.set(K.plans, plans)) { ask('<h3>Δεν χωράει</h3><p>Ο τοπικός χώρος του browser γέμισε. Διάγραψε κάποιο πλάνο ή εξήγαγέ το σε GPX.</p>'); return false; }
   S.plan = clone(p); S.dirty = false; S.plan._dirty = false; saveDraft(); render();
-  toast(asCopy ? 'Αποθηκεύτηκε ως αντίγραφο' : 'Αποθηκεύτηκε τοπικά');
+  if (USER) {
+    toast('Αποθήκευση στον λογαριασμό…', 0);
+    pushPlan(p).then(() => toast(asCopy ? 'Το αντίγραφο αποθηκεύτηκε στον λογαριασμό σου' : 'Αποθηκεύτηκε στον λογαριασμό σου'))
+      .catch(e => toast(accFail(e), 6000));
+  } else toast(asCopy ? 'Αποθηκεύτηκε ως αντίγραφο' : 'Αποθηκεύτηκε τοπικά');
   return true;
+}
+
+// ================= λογαριασμός («Τα ταξίδια μου») =================
+// Συνδεδεμένο μέλος: κάθε πλάνο κρατιέται και στον λογαριασμό, με το ίδιο id. acct = το μέλος που το έχει.
+const USER = window.ATP_USER || null;
+async function accFetch(path, opts = {}) {
+  const r = await fetch(API + path, { credentials: 'same-origin', ...opts,
+    headers: { Accept: 'application/json', 'X-CSRF-TOKEN': window.ATP_CSRF || '', 'X-Requested-With': 'XMLHttpRequest', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) } });
+  if (!r.ok) { let m = ''; try { m = (await r.json()).message || ''; } catch { } const e = new Error(m || 'API ' + r.status); e.status = r.status; throw e; }
+  return r.json();
+}
+const accFail = e => e.status === 422 && e.message ? e.message : 'Αποθηκεύτηκε σε αυτόν τον browser· ο λογαριασμός θα ενημερωθεί στο επόμενο άνοιγμα (' + e.message + ').';
+const bare = p => { const c = { ...p }; delete c.acct; delete c._dirty; return c; };
+function markAcc(id, on = true) {
+  const plans = getPlans(), p = plans.find(x => x.id === id); if (!p) return;
+  if (on) p.acct = USER.id; else delete p.acct;
+  LS.set(K.plans, plans);
+}
+async function pushPlan(p) {
+  const st = planStats(p);
+  await accFetch('/my-plans/' + encodeURIComponent(p.id), { method: 'PUT', body: JSON.stringify({
+    name: p.name || 'Πλάνο AltaRoam', days: Math.max(1, st.days || 1), distance_km: st.dist ? Math.round(st.dist / 100) / 10 : null,
+    updated: p.updated || Date.now(), payload: await packPlan(bare(p)) }) });
+  markAcc(p.id);
+}
+// Ενώνει τα πλάνα του browser με του λογαριασμού: κερδίζει το πιο πρόσφατο· ό,τι λείπει από τον λογαριασμό ανεβαίνει.
+// Πλάνα λογαριασμού δεν μένουν σε browser χωρίς σύνδεση ή με άλλο μέλος (είναι ασφαλή στον λογαριασμό τους).
+async function syncAccount() {
+  const plans = getPlans();
+  if (S.plan.acct && S.plan.acct !== USER?.id) { S.plan = newPlan(); S.dirty = false; saveDraft(); }
+  if (!USER) {
+    const keep = plans.filter(p => !p.acct);
+    if (keep.length !== plans.length) LS.set(K.plans, keep);
+    $('#savedNote').innerHTML = `Αποθηκεύονται μόνο σε αυτόν τον browser. <a href="${esc(window.ATP_LOGIN || '/')}" target="_top">Συνδέσου</a> για να τα έχεις στον λογαριασμό σου και σε κάθε συσκευή. Τσέκαρε δύο ή περισσότερα για σύγκριση.`;
+    return;
+  }
+  $('#savedNote').innerHTML = `Αποθηκεύονται στον λογαριασμό σου (<a href="${esc(window.ATP_MY_TRIPS || '/')}" target="_top">Τα ταξίδια μου</a>) και σε αυτόν τον browser. Τσέκαρε δύο ή περισσότερα για σύγκριση.`;
+  let remote;
+  try { remote = (await accFetch('/my-plans')).data; } catch (e) { console.warn('Πλάνα λογαριασμού:', e); toast('Τα πλάνα του λογαριασμού δεν φορτώθηκαν· βλέπεις όσα έχει αυτός ο browser.', 5000); return; }
+  const byId = new Map(remote.map(r => [r.id, r]));
+  const fromAcc = async r => { const q = await unpackPlan(r.payload); q.id = r.id; q.updated = r.updated; q.acct = USER.id; return q; };
+  const out = [], ups = [];
+  for (const p of plans) {
+    const r = byId.get(p.id);
+    if (r) {
+      byId.delete(p.id);
+      if ((p.updated || 0) > r.updated) { ups.push(p); out.push(p); }
+      else if ((p.updated || 0) < r.updated) { try { out.push(await fromAcc(r)); } catch { out.push(p); } }
+      else out.push({ ...p, acct: USER.id });
+    } else if (!p.acct) { ups.push(p); out.push(p); }
+    // p.acct χωρίς αντίστοιχο: διαγράφηκε από τον λογαριασμό σε άλλη συσκευή
+  }
+  for (const r of byId.values()) { try { out.push(await fromAcc(r)); } catch (e) { console.warn('Πλάνο ' + r.id + ':', e); } }
+  out.sort((a, b) => (b.updated || 0) - (a.updated || 0));
+  LS.set(K.plans, out);
+  let failed = 0;
+  for (const p of ups) { try { await pushPlan(p); } catch (e) { failed++; console.warn('Ανέβασμα πλάνου:', e); } }
+  if (ups.length && !failed) toast(`${ups.length === 1 ? 'Ένα πλάνο αυτού του browser μπήκε' : ups.length + ' πλάνα αυτού του browser μπήκαν'} στον λογαριασμό σου.`, 4000);
+  if (failed) toast(`${failed} πλάνα δεν ανέβηκαν στον λογαριασμό· θα ξαναδοκιμάσει στο επόμενο άνοιγμα.`, 5000);
+}
+function openPlan(p) {
+  exitCompare(); S.plan = clone(p); S.dirty = false; S.undo = []; S.sel = null; saveDraft(); setTab('plan'); render();
+  if (isMobile()) S.needFit = true; else setTimeout(() => { map.invalidateSize(); fitPlan(); }, 80);
+  toast('Άνοιξε: ' + p.name);
 }
 async function guardUnsaved() {
   if (!S.dirty || !allLegs().length || S.view) return true;
@@ -1256,12 +1324,19 @@ $('#savedList').addEventListener('change', updCmpBtn);
 $('#savedList').addEventListener('click', async e => {
   const b = e.target.closest('[data-s]'); if (!b) return;
   const plans = getPlans(), p = plans.find(x => x.id === b.dataset.id); if (!p) return;
-  if (b.dataset.s === 'open') { if (!(await guardUnsaved())) return; exitCompare(); S.plan = clone(p); S.dirty = false; S.undo = []; S.sel = null; saveDraft(); setTab('plan'); render(); if (isMobile()) S.needFit = true; else setTimeout(() => { map.invalidateSize(); fitPlan(); }, 80); toast('Άνοιξε: ' + p.name); }
-  if (b.dataset.s === 'dup') { const c = clone(p); c.id = uid('plan'); c.name += ' (αντίγραφο)'; c.created = c.updated = Date.now(); plans.unshift(c); LS.set(K.plans, plans); renderSaved(); toast('Δημιουργήθηκε αντίγραφο'); }
+  if (b.dataset.s === 'open') { if (!(await guardUnsaved())) return; openPlan(p); }
+  if (b.dataset.s === 'dup') {
+    const c = clone(p); delete c.acct; c.id = uid('plan'); c.name += ' (αντίγραφο)'; c.created = c.updated = Date.now(); plans.unshift(c); LS.set(K.plans, plans); renderSaved(); toast('Δημιουργήθηκε αντίγραφο');
+    if (USER) pushPlan(c).catch(e => toast(accFail(e), 6000));
+  }
   if (b.dataset.s === 'gpx') exportGPX(p);
   if (b.dataset.s === 'del') {
-    const r = await ask(`<h3>Διαγραφή πλάνου</h3><p>Να διαγραφεί οριστικά το «${esc(p.name)}» από αυτόν τον browser; Δεν αναιρείται.</p>`, [['cancel', 'Άκυρο'], ['del', 'Διαγραφή', 'acc']]);
-    if (r === 'del') { LS.set(K.plans, plans.filter(x => x.id !== p.id)); if (S.plan.id === p.id) { S.plan.id = null; S.dirty = true; saveDraft(); } if (S.compare) S.compare = S.compare.filter(i => i !== p.id); render(); if (S.compare) renderCompare(); }
+    const r = await ask(`<h3>Διαγραφή πλάνου</h3><p>Να διαγραφεί οριστικά το «${esc(p.name)}» ${USER ? 'από τον λογαριασμό σου και από αυτόν τον browser' : 'από αυτόν τον browser'}; Δεν αναιρείται.</p>`, [['cancel', 'Άκυρο'], ['del', 'Διαγραφή', 'acc']]);
+    if (r === 'del' && USER) {
+      try { await accFetch('/my-plans/' + encodeURIComponent(p.id), { method: 'DELETE' }); }
+      catch (e) { return toast('Η διαγραφή από τον λογαριασμό απέτυχε (' + e.message + '). Δοκίμασε ξανά.', 6000); }
+    }
+    if (r === 'del') { LS.set(K.plans, plans.filter(x => x.id !== p.id)); if (S.plan.id === p.id) { S.plan.id = null; delete S.plan.acct; S.dirty = true; saveDraft(); } if (S.compare) S.compare = S.compare.filter(i => i !== p.id); render(); if (S.compare) renderCompare(); }
   }
 });
 
@@ -1421,6 +1496,7 @@ async function boot() {
   loadIcons();
   loadCatalog();
   await loadBundled();
+  await syncAccount();
   const h = location.hash;
   if (h.startsWith('#v=') || h.startsWith('#s=')) {
     try {
@@ -1448,7 +1524,7 @@ async function boot() {
           if (shared) { added[shared.code] = id; LS.set(KP + 'sharedAdded', added); }
         }
         try { sessionStorage.setItem(KP + 'justAdded', id); } catch { }
-        history.replaceState(null, '', location.pathname); location.reload();
+        history.replaceState(null, '', location.pathname + location.search); location.reload();
       });
     } catch (e) { toast('Ο σύνδεσμος προβολής δεν διαβάζεται: ' + e.message, 6000); }
   }
@@ -1457,6 +1533,19 @@ async function boot() {
   let justAdded = null; try { justAdded = sessionStorage.getItem(KP + 'justAdded'); sessionStorage.removeItem(KP + 'justAdded'); } catch { }
   if (justAdded && !S.view) { showView('saved'); const p = getPlans().find(x => x.id === justAdded); toast(p ? `Το «${p.name}» είναι στα πλάνα σου. Πάτα «Άνοιγμα» για να το επεξεργαστείς.` : 'Προστέθηκε στα πλάνα σου.', 6000); }
   if (!S.view) await importTransfer();
+  // #p=id: ένα πλάνο από τα «Τα ταξίδια μου» · #add=r12: η διαδρομή μιας σελίδας του site μπαίνει στο πλάνο
+  if (!S.view && (h.startsWith('#p=') || h.startsWith('#add='))) {
+    history.replaceState(null, '', location.pathname + location.search);
+    if (h.startsWith('#p=')) {
+      const id = decodeURIComponent(h.slice(3)), p = getPlans().find(x => x.id === id);
+      if (!p) toast('Το πλάνο δεν βρέθηκε σε αυτόν τον browser ή στον λογαριασμό σου.', 5000);
+      else if (await guardUnsaved()) openPlan(p);
+    } else {
+      const id = h.slice(5), en = [...S.cat.values()].find(e => e.apiId === id);
+      if (en) { await addEntry(en); setTab('plan'); }
+      else toast('Η διαδρομή δεν βρέθηκε στον σχεδιαστή (ίσως δεν είναι δημοσιευμένη).', 5000);
+    }
+  }
   if (allLegs().length) fitPlan();
   if (allLegs().length && !S.view && !isMobile()) setTab('plan');
   const missing = allLegs().filter(x => x.it.leg.pieces.some(pc => pc.p.some(q => q[2] == null))).map(x => x.it.leg.id);
