@@ -1,9 +1,21 @@
 /* Planner v2 inside the altaroam.com page: the site header already carries the brand and menu. */
 .topbar .brand,
 .planner-nav,
-.page-head > div { display: none !important; }
+.page-head { display: none !important; }
 .topbar .top-inner { justify-content: space-between; }
-.page-head { justify-content: flex-end; }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+
+/* The whole width of the site page (no 1620px cap), and the workbench fills the frame's height below the tabs */
+@media (min-width: 1081px) {
+  .top-inner, main { width: calc(100% - 32px); }
+}
+@media (min-width: 801px) {
+  #view-planner { padding-top: 12px; }
+  .workbench { height: max(560px, calc(100dvh - 136px)); max-height: none; }
+}
+@media (min-width: 1800px) {
+  .workbench { grid-template-columns: 340px minmax(300px, 1fr) 370px; }
+}
 
 /* altaroam.com colours: site routes orange, long-distance trails green, other OSM routes grey, the plan blue */
 .tc-site{background:#FF6B00;color:#1a0d05;border:3px solid #7a3300;box-shadow:0 0 0 3px #ff6b0066,0 2px 8px #0008}

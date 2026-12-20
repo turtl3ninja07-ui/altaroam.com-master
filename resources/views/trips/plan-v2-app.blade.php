@@ -28,7 +28,10 @@
         <button type="button" class="tab" data-view="saved"><i data-icon="bookmark"></i><span>Τα πλάνα μου</span></button>
         <button type="button" class="tab" data-view="compare"><i data-icon="compare"></i><span>Σύγκριση</span></button>
       </nav>
-      <button class="button subtle new-plan edit" id="newPlanBtn" type="button" aria-label="Νέο πλάνο"><i data-icon="plus"></i><span>Νέο πλάνο</span></button>
+      <div class="top-actions">
+        <button type="button" id="importGpxBtn" class="button subtle new-plan edit" aria-label="Εισαγωγή GPX"><i data-icon="upload"></i><span>Εισαγωγή GPX</span></button>
+        <button class="button subtle new-plan edit" id="newPlanBtn" type="button" aria-label="Νέο πλάνο"><i data-icon="plus"></i><span>Νέο πλάνο</span></button>
+      </div>
     </div>
     <nav class="planner-nav" aria-label="Εργαλεία σχεδιασμού">
       <div class="planner-nav-inner">
@@ -42,10 +45,6 @@
     <div id="viewBanner" class="banner" hidden><span id="viewInfo">Προβολή μόνο</span> <button id="viewCopy" class="button primary" type="button"><i data-icon="plus"></i> Προσθήκη στα πλάνα μου</button></div>
     <div id="netState" class="banner net" hidden></div>
 
-    <div class="page-head">
-      <div><h1>Σχεδιασμός εκδρομής</h1><p>Βρες μονοπάτια στην Ελλάδα, συνδύασέ τα με δικά σου σκέλη και οργάνωσέ τα σε ημέρες.</p></div>
-      <button type="button" id="importGpxBtn" class="button subtle edit"><i data-icon="upload"></i> Εισαγωγή GPX</button>
-    </div>
 
     <!-- ΣΧΕΔΙΑΣΜΟΣ -->
     <section id="view-planner" class="view">
