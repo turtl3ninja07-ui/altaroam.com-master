@@ -32,15 +32,85 @@
 .plan-panel .panel-head h2 { white-space: nowrap }
 .plan-panel #saveState { white-space: normal; text-align: right; flex: 1 1 140px; line-height: 1.25 }
 
-/* Οδηγός χρήσης: tab «Βοήθεια» και τα μικρά «?» που ανοίγουν τον οδηγό στη σωστή ενότητα (νέα καρτέλα) */
-a.tab { text-decoration: none; cursor: pointer }
+/* Οδηγός χρήσης: προβολή «Βοήθεια» μέσα στον σχεδιαστή και τα μικρά «?» που ανοίγουν τη σωστή ενότητα */
 .help-q { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 6px; border: 1px solid var(--border); border-radius: 50%; color: var(--muted); font: 700 11px/1 system-ui, sans-serif; text-decoration: none; vertical-align: 2px; flex: none; letter-spacing: 0; text-transform: none }
-.help-q:hover, .help-q:focus-visible { background: var(--accent); border-color: var(--accent); color: #0b1823 }
-#modeBar .help-q, .gaprow .help-q { vertical-align: 0 }
+a.help-q:hover, a.help-q:focus-visible { background: var(--accent); border-color: var(--accent); color: #0b1823 }
+#modeBar .help-q, .gaprow .help-q, .section-head p .help-q { vertical-align: 0; margin: 0 2px }
 @media (max-width: 800px) {
   .help-tab span { display: none }
   .help-tab { padding-inline: 9px }
 }
 @media (max-width: 460px) {
   .help-tab i { display: inline-flex !important }
+}
+.help-panel { overflow: visible }
+.help-head { position: sticky; top: 0; z-index: 3; background: var(--panel); margin: -17px -17px 8px; padding: 14px 17px 12px; border-bottom: 1px solid var(--line); border-radius: 12px 12px 0 0 }
+.help-head h2 i svg { color: var(--accent) }
+.help-head .flip svg { transform: rotate(180deg) }
+
+/* το κείμενο του οδηγού (resources/planner-help/odigos.html) με τα χρώματα του site */
+.guide { --g-muted: var(--muted); max-width: 900px; margin: 0 auto; color: var(--text); font-size: .95rem; line-height: 1.6 }
+.guide h2, .guide h3 { color: var(--text); line-height: 1.25 }
+.guide h2 { display: block; font-size: 1.35rem; font-weight: 750; margin: 44px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent) }
+.guide h2 .n { color: var(--accent); margin-right: 9px }
+.guide h3 { font-size: 1.06rem; font-weight: 720; margin: 22px 0 6px }
+.guide .hl { animation: guideHl 2.4s ease-out }
+@keyframes guideHl { 0%, 35% { background: rgba(255, 130, 72, .22) } 100% { background: transparent } }
+.guide p { margin: 0 0 10px }
+.guide ul, .guide ol { margin: 0 0 12px; padding-left: 22px }
+.guide li { margin-bottom: 5px }
+.guide b { color: #fff; font-weight: 700 }
+.guide a { color: var(--accent) }
+.guide .muted, .guide figcaption { color: var(--g-muted) }
+.guide section { margin: 0 }
+.guide figure { margin: 14px 0 18px; text-align: center }
+.guide figure img { max-width: 100%; max-height: 560px; height: auto; border: 1px solid var(--border); border-radius: 10px; background: #0d1e2b }
+.guide figure.tall img, .guide .side figure img { max-height: 760px }
+.guide figcaption { font-size: .82rem; margin-top: 6px }
+.guide .side { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 22px; align-items: start }
+.guide .side figure { margin-top: 0 }
+.guide .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px }
+.guide table { width: 100%; min-width: 0; border-collapse: collapse; margin: 8px 0 16px; font-size: .9rem }
+.guide th, .guide td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line) }
+.guide th { background: #132937; color: var(--text); font-weight: 700 }
+.guide th[style], .guide td[style] { width: auto !important }
+.guide .k { display: inline-block; padding: 1px 8px; border: 1px solid var(--border); border-radius: 6px; background: #112734; color: var(--text); font-size: .82rem; font-weight: 650; white-space: nowrap }
+.guide .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 6px }
+.guide .dash { display: inline-block; width: 30px; height: 0; vertical-align: middle; margin-right: 7px; border-top: 3px dashed }
+.guide .tip, .guide .warn, .guide .note { border-radius: 9px; padding: 11px 14px; margin: 14px 0; font-size: .9rem; color: var(--text); background: #132937; border: 1px solid var(--line); border-left-width: 4px }
+.guide .tip { border-left-color: #2FB866 }
+.guide .warn { border-left-color: var(--accent) }
+.guide .note { border-left-color: #8A99A6 }
+.guide .tip > b:first-child, .guide .warn > b:first-child, .guide .note > b:first-child { display: block; margin-bottom: 3px }
+.guide .steps { counter-reset: s; list-style: none; padding: 0 }
+.guide .steps > li { counter-increment: s; position: relative; padding-left: 36px; margin-bottom: 10px; min-height: 24px }
+.guide .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #172029; font-weight: 800; font-size: .8rem; display: grid; place-items: center }
+.guide .faq dt { font-weight: 700; margin-top: 14px; color: #fff }
+.guide .faq dd { margin: 4px 0 0; color: var(--text) }
+/* εξώφυλλο: ο τίτλος είναι ήδη στην κεφαλίδα· μένουν η εισαγωγή, τα περιεχόμενα και τα πρώτα βήματα */
+.guide .cover { display: block }
+.guide .cover .brand, .guide .cover h1, .guide .cover > figure { display: none }
+.guide .cover .lead { font-size: 1.02rem; color: var(--muted); margin: 0 0 14px }
+.guide .cover h3 { margin-top: 6px }
+.guide .toc { columns: 2; column-gap: 28px; list-style: none; padding: 0; margin: 0 0 8px }
+.guide .toc li { margin: 0; break-inside: avoid }
+.guide .toc a { display: block; padding: 5px 8px; border-radius: 7px; color: var(--text); text-decoration: none }
+.guide .toc a:hover { background: #19313e }
+.guide .toc b { color: var(--accent); display: inline-block; width: 26px }
+.guide .quick { background: #132937; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 18px 0 0 }
+.guide .quick h3 { margin-top: 0 }
+@media (max-width: 800px) {
+  .help-head { margin: -12px -12px 8px; padding: 10px 12px }
+  .help-head .row { width: 100% }
+  .help-head p { display: none }
+  .guide { font-size: .93rem }
+  .guide .side { grid-template-columns: minmax(0, 1fr) }
+  .guide table { table-layout: fixed; overflow-wrap: anywhere }
+  .guide th:first-child, .guide td:first-child { width: 36% !important }
+  .guide .k { white-space: normal }
+  .guide .toc { columns: 1 }
+  .guide .phones { gap: 6px }
+  .guide h2 { font-size: 1.2rem; margin-top: 34px }
+  .guide table { font-size: .85rem }
+  .guide th, .guide td { padding: 6px 6px }
 }

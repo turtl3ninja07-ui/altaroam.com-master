@@ -485,7 +485,33 @@ async function addEntry(en, { reverse = false, stages = false } = {}) {
 // ================= κατάλογος =================
 // Οδηγός χρήσης: σελίδα του site, σε νέα καρτέλα, στην ενότητα που ταιριάζει
 const helpUrl = a => (window.ATP_HELP || '') + (a ? '#' + a : '');
-const helpQ = (a, label) => window.ATP_HELP ? ` <a class="help-q" href="${esc(helpUrl(a))}" target="_blank" rel="noopener" title="Βοήθεια" aria-label="Βοήθεια: ${esc(label)}">?</a>` : '';
+const helpQ = (a, label) => window.ATP_HELP ? ` <a class="help-q" data-help="${esc(a)}" href="${esc(helpUrl(a))}" title="Βοήθεια" aria-label="Βοήθεια: ${esc(label)}">?</a>` : '';
+// Η προβολή «Βοήθεια»: ο οδηγός φορτώνεται μία φορά από το site και δείχνεται μέσα στον σχεδιαστή
+let helpLoad = null;
+function loadHelp() {
+  helpLoad ||= fetch(helpUrl('') + '?fragment=1', { headers: { Accept: 'text/html' } })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(html => { $('#helpBody').innerHTML = html; })
+    .catch(() => { helpLoad = null; $('#helpBody').innerHTML = '<p class="warn">Ο οδηγός δεν φορτώθηκε. Έλεγξε τη σύνδεση και ξαναπάτα «Βοήθεια».</p>'; });
+  return helpLoad;
+}
+async function openHelp(anchor) {
+  if ($('#view-help').hidden) showView('help');
+  await loadHelp();
+  $$('#helpBody .hl').forEach(x => x.classList.remove('hl'));
+  const el = anchor ? document.getElementById(anchor) : null;
+  // κύλιση μόνο μέσα στον σχεδιαστή (όχι και της σελίδας του site γύρω του), κάτω από την κεφαλίδα του οδηγού
+  const top = el && $('#helpBody').contains(el) ? el : $('#view-help');
+  if (top !== $('#view-help')) top.classList.add('hl');
+  const head = top === $('#view-help') ? 0 : $('.help-head').offsetHeight + 10;
+  scrollTo({ top: Math.max(0, top.getBoundingClientRect().top + scrollY - head) });
+}
+// «?» του σχεδιαστή και σύνδεσμοι μέσα στον οδηγό: μένουν στη σελίδα (όχι νέα καρτέλα, όχι αλλαγή του # του πλάνου)
+document.addEventListener('click', e => {
+  const q = e.target.closest('a.help-q, #helpBody a[href^="#"]'); if (!q) return;
+  e.preventDefault();
+  openHelp(q.classList.contains('help-q') ? q.dataset.help || '' : q.getAttribute('href').slice(1));
+});
 const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return null; } };
 const API = window.ATP_API || '/api/v1';
 async function apiGet(path) {
@@ -1558,6 +1584,7 @@ function showView(v) {
   if (v === 'planner') setTimeout(() => { map.invalidateSize(); drawCatalogMap(); drawProfile(); }, 50);
   if (v === 'saved') renderSaved();
   if (v === 'compare') renderComparePick();
+  if (v === 'help') loadHelp();
 }
 function setMobile(m) {
   $('#workbench').dataset.mobileView = m;
@@ -1667,6 +1694,9 @@ async function importTransfer() {
 async function boot() {
   loadIcons();
   $$('[data-help]').forEach(a => { if (window.ATP_HELP) a.href = helpUrl(a.dataset.help); else a.hidden = true; });
+  if (!window.ATP_HELP) $('#tabs [data-view=help]').hidden = true;
+  if (window.ATP_HELP_PDF) $('#helpPdf').href = window.ATP_HELP_PDF; else $('#helpPdf').hidden = true;
+  $('#helpTop').addEventListener('click', () => openHelp('toc'));
   loadCatalog();
   await loadBundled();
   await syncAccount();

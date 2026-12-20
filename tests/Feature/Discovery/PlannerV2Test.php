@@ -64,7 +64,16 @@ it('serves the planner guide, with its pictures, the PDF and the links from the 
         ->assertDontSee('{{', false);
     expect(is_file(public_path('planner-v2/help/'.PlannerV2Controller::HELP_PDF)))->toBeTrue();
     $this->get('/trips/plan-v2/app')->assertSee(trim(json_encode(lroute('trips.plan_help', [], 'el')), '"'), false)
-        ->assertSee('data-help="split"', false);
+        ->assertSee('data-help="split"', false)
+        ->assertSee('data-view="help"', false)
+        ->assertSee("window.ATP_HELP_PDF = '\\/planner-v2\\/help\\/", false);
+
+    // the planner's «Βοήθεια» view loads only the content
+    $this->get('/trips/plan/help?fragment=1')->assertOk()
+        ->assertSee('id="split"', false)
+        ->assertSee('src="/planner-v2/help/shots/16-cut.png?v=', false)
+        ->assertDontSee('<html', false)
+        ->assertDontSee('class="webbar"', false);
 });
 
 it('keeps a member\'s plans in the account', function () {
