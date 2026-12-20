@@ -21,6 +21,7 @@ let tripRefresh = null;
 const PLAN_C = '#3B82F6';
 const KIND_C = { site: '#FF6B00', long: '#2FB866', osm: '#8A99A6' };
 const SRC_KIND = { site: 'AltaRoam', long: 'Μεγάλη διαδρομή', osm: 'OpenStreetMap' };
+const catCount = k => [...S.cat.values()].filter(e => kindOf(e) === k).length;
 const kindOf = en => en.bundled ? 'site' : en.longSlug || en.longNet ? 'long' : 'osm';
 const DAYC = [PLAN_C, '#FFC24B', '#C9A7FF', '#FF5A8A', '#5EE0D6', '#B8E05E', '#4FB3FF', '#E86BFF'];
 const CMPC = ['#FF6B00', '#4FB3FF', '#3FC380', '#E86BFF', '#FFE14D', '#FF5A5F'];
@@ -493,7 +494,7 @@ function apiEntry(x) {
     id, apiId: x.id, osmId: num || null, name: x.name, nameAlt: [x.alias, x.area].filter(Boolean).join(' · '),
     region: x.region || null, regionApprox: false, lengthKm: null, declaredKm: x.published_km || null, difficulty: null, type: null,
     status: ['official', 'verified', 'community'].includes(x.status) ? x.status : 'community',
-    source: 'AltaRoam API · ' + (x.source_label || (num ? 'χάραξη OpenStreetMap' : 'χωρίς πηγή χάραξης')),
+    source: 'AltaRoam · ' + (x.source_label || (num ? 'χάραξη OpenStreetMap' : 'χωρίς πηγή χάραξης')),
     sourceUrl: x.source_url || (num ? 'https://www.openstreetmap.org/relation/' + num : null),
     operator: managed ? (x.network?.name || null) : (x.manager_url ? hostOf(x.manager_url) : null), website: x.manager_url || null,
     network: x.network?.slug || null, declaredAscent: x.ascent_m ?? null, declaredDescent: x.descent_m ?? null, eleNote: x.elevation_source || null,
@@ -510,7 +511,7 @@ async function loadBundled() {
     S.apiMeta = trails.meta || null;
   } catch (e) {
     console.warn('AltaRoam API:', e);
-    toast('Το AltaRoam API δεν απάντησε· παραμένει η αναζήτηση OSM («Μονοπάτια εδώ»).', 6000);
+    toast('Ο κατάλογος του AltaRoam δεν φορτώθηκε· παραμένει η αναζήτηση OSM («Μονοπάτια εδώ»).', 6000);
   }
   await loadOsmIndex();
 }
@@ -1300,7 +1301,7 @@ async function sharePlan() {
   }
   const canShare = typeof navigator.share === 'function';
   const r = await ask(`<h3>Κοινοποίηση πλάνου</h3>
-    <p class="small">${shortLink ? 'Στείλε αυτόν τον σύνδεσμο. Όποιος τον ανοίξει βλέπει το «' + esc(S.plan.name) + '» και μπορεί να το προσθέσει στα δικά του πλάνα. Δεν χρειάζεται λογαριασμός.' : 'Το AltaRoam API δεν απάντησε· ο σύνδεσμος περιέχει όλο το πλάνο μέσα του (μεγάλος, αλλά λειτουργεί το ίδιο).'}</p>
+    <p class="small">${shortLink ? 'Στείλε αυτόν τον σύνδεσμο. Όποιος τον ανοίξει βλέπει το «' + esc(S.plan.name) + '» και μπορεί να το προσθέσει στα δικά του πλάνα. Δεν χρειάζεται λογαριασμός.' : 'Το AltaRoam δεν απάντησε· ο σύνδεσμος περιέχει όλο το πλάνο μέσα του (μεγάλος, αλλά λειτουργεί το ίδιο).'}</p>
     <input id="shareTxt" readonly value="${esc(url)}" style="width:100%">
     <p class="small muted">Το ίχνος απλοποιείται στα ~2 μ, οπότε η απόσταση μπορεί να διαφέρει ελάχιστα. Όποιος κάνει αλλαγές, τις κάνει στο δικό του αντίγραφο.</p>`,
     [['cancel', 'Κλείσιμο'], ...(canShare ? [['native', 'Αποστολή…']] : []), ['copy', 'Αντιγραφή συνδέσμου', 'acc']]);
@@ -1411,8 +1412,8 @@ $('#tripGpx').addEventListener('click', () => exportGPX(S.plan));
 $('#tripShare').addEventListener('click', () => { $('#tripDlg').close(); sharePlan(); });
 $('#shareBtn').addEventListener('click', () => sharePlan());
 $('#dataDetails').addEventListener('click', () => ask(`<h3>Πηγές και υπολογισμοί</h3>
-  <p class="small">Κατάλογος: AltaRoam API (Laravel) με ${S.apiMeta?.total ?? '—'} διαδρομές· ${esc(S.apiMeta?.source || '')}.</p>
-  <p class="small">«Μονοπάτια εδώ»: OpenStreetMap μέσω Waymarked Trails (εφεδρεία Overpass). Χάραξη: BRouter. Υψόμετρα: Open-Meteo (Copernicus DEM 90 μ). Περιφέρειες: πολύγωνα από το API.</p>
+  <p class="small">Κατάλογος: AltaRoam, με ${catCount('site')} διαδρομές του AltaRoam, ${catCount('long')} μεγάλες διαδρομές και ${catCount('osm')} μονοπάτια OpenStreetMap.</p>
+  <p class="small">«Μονοπάτια εδώ»: OpenStreetMap μέσω Waymarked Trails (εφεδρεία Overpass). Χάραξη: BRouter. Υψόμετρα: Open-Meteo (Copernicus DEM 90 μ). Περιφέρειες: από τα στοιχεία κάθε διαδρομής.</p>
   <p class="small">Χρόνος κατά DIN 33466 (4 χλμ/ώ, 300 μ/ώ ανάβαση, 500 μ/ώ κατάβαση), χωρίς στάσεις. Όπου λείπουν δεδομένα γράφει «Άγνωστο». Ο «διαχειριστής» του OSM δεν σημαίνει επίσημη πιστοποίηση.</p>`));
 
 // ================= σύνδεση δικτύου / offline =================

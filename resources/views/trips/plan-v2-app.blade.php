@@ -177,7 +177,7 @@
       </div>
     </section>
 
-    <footer><span>AltaRoam Trip Planner · κατάλογος από το AltaRoam API</span><button type="button" class="text-button" id="dataDetails">Πηγές και υπολογισμοί</button></footer>
+    <footer><span>AltaRoam Trip Planner · κατάλογος από το AltaRoam</span><button type="button" class="text-button" id="dataDetails">Πηγές και υπολογισμοί</button></footer>
   </main>
 
   <div id="toast" role="status" aria-live="polite"></div>
