@@ -26,3 +26,8 @@
 .map-legend .selected b{background:#3B82F6}
 .badge.k-site{--status:#FF8A3D}.badge.k-long{--status:#4fd486}.badge.k-osm{--status:#b3c0ca}
 .long-note{margin:.4rem 0;padding:.5rem .6rem;border-radius:6px;background:#2fb86618;border:1px solid #2fb86655;font-size:.82rem}
+
+/* «Το πλάνο μου» stays on one line; a long save state («Δεν έχει αποθηκευτεί ακόμη…») wraps below it */
+.plan-panel .panel-head { flex-wrap: wrap; row-gap: 2px }
+.plan-panel .panel-head h2 { white-space: nowrap }
+.plan-panel #saveState { white-space: normal; text-align: right; flex: 1 1 140px; line-height: 1.25 }
