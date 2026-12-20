@@ -136,6 +136,7 @@ Route::prefix('trips/plan-v2')->name('trips.plan_v2.')->group(function () {
     Route::get('api/networks/{slug}/trails', [PlannerV2Controller::class, 'network'])->where('slug', '[a-z0-9-]+')->middleware('throttle:60,1')->name('network');
     Route::get('api/osm/index', [PlannerV2Controller::class, 'osmIndex'])->middleware('throttle:60,1')->name('osm.index');
     Route::get('api/osm/lines', [PlannerV2Controller::class, 'osmLines'])->middleware('throttle:240,1')->name('osm.lines');
+    Route::get('api/osm/pois', [PlannerV2Controller::class, 'osmPois'])->middleware('throttle:240,1')->name('osm.pois');
     Route::get('api/osm/trails/{osmId}', [PlannerV2Controller::class, 'osmTrail'])->whereNumber('osmId')->middleware('throttle:120,1')->name('osm.trail');
     Route::get('api/long/{slug}/trails', [PlannerV2Controller::class, 'longTrail'])->where('slug', '[a-z0-9-]+')->middleware('throttle:60,1')->name('long');
     Route::post('api/shared-plans', [PlannerV2Controller::class, 'storeShared'])->middleware('throttle:20,1')->name('shared.store');

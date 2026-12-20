@@ -93,6 +93,7 @@
           <div id="legend" class="map-legend" aria-label="Υπόμνημα">
             <span class="k-site"><b></b> AltaRoam</span><span class="k-long"><b></b> Μεγάλες διαδρομές</span><span class="k-osm"><b></b> OpenStreetMap</span><span class="selected"><b></b> Στο πλάνο</span>
             <span class="tog"><i class="lg road"></i>Δρόμος</span><span class="tog"><i class="lg unk"></i>Άγνωστη επιφάνεια</span><span><i class="lg gap"></i>Κενό &gt;25 μ</span>
+            <span title="Σημεία του OpenStreetMap έως 150 μ. από το πλάνο (με ζουμ)"><i class="lg-poi poi-water"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11Z"/></svg></i>Νερό <i class="lg-poi poi-viewpoint"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></i>Θέα <i class="lg-poi poi-hut"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M10 19.5v-5h4v5"/></svg></i>Καταφύγιο</span>
           </div>
         </section>
 
