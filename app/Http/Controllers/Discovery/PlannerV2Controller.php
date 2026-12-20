@@ -11,6 +11,7 @@ use App\Support\Discovery\PlannerOsmCatalog;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 
@@ -43,6 +44,30 @@ class PlannerV2Controller extends Controller
 
         return redirect()->to(lroute('trips.plan').($query ? '?'.$query : ''), 301);
     }
+
+    /**
+     * The planner's user guide: one HTML source (resources/planner-help/odigos.html)
+     * that is also printed to the downloadable PDF. Its pictures and the PDF are in
+     * public/planner-v2/help and carry ?v= (hosts cache static files for a year).
+     */
+    public function help(): Response
+    {
+        $html = (string) file_get_contents(resource_path('planner-help/odigos.html'));
+        $stamp = function (string $file): string {
+            $path = public_path('planner-v2/help/'.$file);
+
+            return '/planner-v2/help/'.$file.'?v='.(is_file($path) ? filemtime($path) : 0);
+        };
+        $html = preg_replace_callback('/src="shots\/([A-Za-z0-9._-]+)"/', fn (array $m) => 'src="'.$stamp('shots/'.$m[1]).'"', $html);
+        $html = strtr($html, [
+            '{{PLANNER}}' => lroute('trips.plan'),
+            '{{PDF}}' => $stamp(self::HELP_PDF),
+        ]);
+
+        return response($html)->header('Content-Type', 'text/html; charset=UTF-8')->header('Cache-Control', 'public, max-age=600');
+    }
+
+    public const HELP_PDF = 'AltaRoam-Sxediase-Taxidi-Odigos.pdf';
 
     /** The planner app document, framed by page(); ?locale= is the framing page's language (for its links). */
     public function app(Request $request): View
