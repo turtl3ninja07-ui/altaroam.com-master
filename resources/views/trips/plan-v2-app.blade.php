@@ -10,11 +10,14 @@
   <meta name="description" content="Σχεδίασε και σύγκρινε πεζοπορικές εκδρομές σε όλη την Ελλάδα με το AltaRoam Trip Planner.">
   <title>Trip Planner · AltaRoam</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  @endverbatim
+  {{-- ?v= changes with the files: hosts cache these for a year (SiteGround: max-age=31536000) --}}
   <link rel="stylesheet" href="vendor/leaflet.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="route-planner/navigation.css">
-  <link rel="stylesheet" href="css/c.css">
-  <link rel="stylesheet" href="css/site-frame.css">
+  <link rel="stylesheet" href="css/base.css?v={{ $v }}">
+  <link rel="stylesheet" href="route-planner/navigation.css?v={{ $v }}">
+  <link rel="stylesheet" href="css/c.css?v={{ $v }}">
+  <link rel="stylesheet" href="css/site-frame.css?v={{ $v }}">
+  @verbatim
 </head>
 <body>
   <header class="topbar">
@@ -202,11 +205,14 @@
   window.ATP_LOGIN = @js(lroute('home', ['login' => 1], $locale));
   window.ATP_MY_TRIPS = @js(lroute('trips.index', [], $locale));
 </script>
-@verbatim
+{{-- The modules import ./lib.js and ./icons.js: the import map gives them the same ?v= --}}
+<script type="importmap">{!! json_encode(['imports' => [
+    '/planner-v2/js/lib.js' => '/planner-v2/js/lib.js?v='.$v,
+    '/planner-v2/js/icons.js' => '/planner-v2/js/icons.js?v='.$v,
+]], JSON_UNESCAPED_SLASHES) !!}</script>
   <script src="vendor/leaflet.min.js"></script>
-  <script defer src="route-planner/trip-data.js"></script>
-  <script defer src="route-planner/trip-tools.js"></script>
-  <script type="module" src="js/app.js"></script>
+  <script defer src="route-planner/trip-data.js?v={{ $v }}"></script>
+  <script defer src="route-planner/trip-tools.js?v={{ $v }}"></script>
+  <script type="module" src="js/app.js?v={{ $v }}"></script>
 </body>
 </html>
-@endverbatim

@@ -47,7 +47,21 @@ class PlannerV2Controller extends Controller
     /** The planner app document, framed by page(); ?locale= is the framing page's language (for its links). */
     public function app(Request $request): View
     {
-        return view('trips.plan-v2-app', ['locale' => self::locale($request->query('locale'))]);
+        return view('trips.plan-v2-app', ['locale' => self::locale($request->query('locale')), 'v' => self::assetVersion()]);
+    }
+
+    /** Changes whenever one of the app's own scripts or styles changes, so a browser holding a year-cached copy fetches it again. */
+    public static function assetVersion(): string
+    {
+        $files = ['js/app.js', 'js/lib.js', 'js/icons.js', 'css/base.css', 'css/c.css', 'css/site-frame.css',
+            'route-planner/navigation.css', 'route-planner/trip-data.js', 'route-planner/trip-tools.js'];
+        $stamp = array_map(function (string $file) {
+            $path = public_path('planner-v2/'.$file);
+
+            return is_file($path) ? filemtime($path).'-'.filesize($path) : '';
+        }, $files);
+
+        return substr(md5(implode('|', $stamp)), 0, 10);
     }
 
     /** el (default) or en. */
