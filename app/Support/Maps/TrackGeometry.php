@@ -43,6 +43,46 @@ class TrackGeometry
     }
 
     /**
+     * Named waypoints (<wpt> with a <name>), in file order.
+     *
+     * @return list<array{0: float, 1: float, 2: string}> [lat, lng, name]
+     */
+    public static function waypoints(string $xml, int $max = 200): array
+    {
+        if (str_contains($xml, "\0") || preg_match('/<!DOCTYPE|<!ENTITY/i', $xml)) {
+            return [];
+        }
+        $out = [];
+        $reader = new XMLReader;
+        if (! @$reader->XML($xml, null, LIBXML_NONET)) {
+            return [];
+        }
+        $lat = $lon = null;
+        $depth = -1;
+        while (@$reader->read() && count($out) < $max) {
+            if ($reader->nodeType === XMLReader::ELEMENT && $reader->localName === 'wpt') {
+                $lat = (float) $reader->getAttribute('lat');
+                $lon = (float) $reader->getAttribute('lon');
+                $depth = $reader->depth;
+                if (abs($lat) > 90 || abs($lon) > 180 || ($lat === 0.0 && $lon === 0.0)) {
+                    $lat = $lon = null;
+                }
+            } elseif ($reader->nodeType === XMLReader::ELEMENT && $reader->localName === 'name' && $lat !== null && $reader->depth === $depth + 1) {
+                $name = trim(preg_replace('/\s+/u', ' ', $reader->readString()));
+                if ($name !== '') {
+                    $out[] = [round($lat, 6), round($lon, 6), mb_substr($name, 0, 80)];
+                }
+                $lat = $lon = null;
+            } elseif ($reader->nodeType === XMLReader::END_ELEMENT && $reader->localName === 'wpt') {
+                $lat = $lon = null;
+            }
+        }
+        $reader->close();
+
+        return $out;
+    }
+
+    /**
      * Elevation profile: [distance_km, elevation_m, lng, lat] sampled evenly by
      * distance (at most $samples points). Empty when the GPX has no <ele>.
      *

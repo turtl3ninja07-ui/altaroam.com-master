@@ -108,6 +108,64 @@ it('lists published routes with status and GPX geometry only', function () {
         ->and($json['data'][1]['geometry'])->toBeNull();
 });
 
+/** GPX with one <trkseg> per [lat, lng, points] (each point 0.001° further north-east) and named waypoints [lat, lng, name]. */
+function stagedGpx(array $segments, array $waypoints = []): string
+{
+    $wpts = implode('', array_map(fn ($w) => sprintf('<wpt lat="%.6F" lon="%.6F"><name>%s</name></wpt>', $w[0], $w[1], $w[2]), $waypoints));
+    $segs = '';
+    foreach ($segments as [$lat, $lng, $n]) {
+        $segs .= '<trkseg>';
+        for ($i = 0; $i < $n; $i++) {
+            $segs .= sprintf('<trkpt lat="%.6F" lon="%.6F"><ele>%d</ele></trkpt>', $lat + $i * 0.001, $lng + $i * 0.001 + ($i % 2) * 0.0005, 500 + $i); // zigzag, so simplifying keeps the points
+        }
+        $segs .= '</trkseg>';
+    }
+
+    return '<?xml version="1.0"?><gpx creator="t" version="1.1" xmlns="http://www.topografix.com/GPX/1/1">'.$wpts.'<trk><name>t</name>'.$segs.'</trk></gpx>';
+}
+
+function stagedRoute(int $id, string $slug, string $gpx, array $attributes = []): App\Models\Route
+{
+    $route = discoveryRoute($id, $slug, 40.0, 22.0, $attributes);
+    Storage::disk('uploads')->put("altaroam-gpx/{$slug}.gpx", $gpx);
+    App\Models\RouteGpxFile::forceCreate(['route_id' => $route->id, 'disk' => 'uploads', 'path' => "altaroam-gpx/{$slug}.gpx"]);
+
+    return $route;
+}
+
+it('splits a multi-day route into its GPX segments, named by the waypoints at their ends', function () {
+    // three segments of 40 points, each starting where the previous one ends
+    $gpx = stagedGpx([[40.0, 22.0, 40], [40.039, 22.039, 40], [40.078, 22.078, 40]], [
+        [40.0001, 22.0001, 'Χωριό Α'], [40.039, 22.039, 'Χωριό Β'], [40.078, 22.078, 'Start Day 3'], [40.117, 22.117, 'Χωριό Δ'], [40.5, 22.5, 'Μακριά'],
+    ]);
+    stagedRoute(7410, 'staged', $gpx, ['format' => 'multi_day', 'total_days' => 3]);
+    stagedRoute(7411, 'one-day', $gpx);
+
+    $data = collect($this->getJson('/trips/plan-v2/api/trails')->assertOk()->json('data'))->keyBy('route_id');
+
+    $staged = $data[7410];
+    expect($staged['geometry']['coordinates'])->toHaveCount(3)
+        ->and(array_column($staged['stages'], 'name'))->toBe(['Χωριό Α – Χωριό Β', 'από Χωριό Β', 'έως Χωριό Δ'])
+        ->and($staged['stages'][0]['km'])->toBeGreaterThan(5)->toBeLessThan(6)
+        ->and($staged['waypoints'])->toHaveCount(5)
+        ->and($staged['waypoints'][1])->toBe([40.039, 22.039, 'Χωριό Β']);
+
+    // a day walk recorded in pieces stays one route
+    expect($data[7411]['stages'])->toBeNull()->and($data[7411]['geometry']['coordinates'])->toHaveCount(3);
+});
+
+it('cuts a single-track multi-day route at the site\'s stage distances', function () {
+    $route = stagedRoute(7412, 'site-stages', stagedGpx([[40.0, 22.0, 121]]), ['format' => 'multi_day']);
+    foreach ([['Α → Β', 8], ['Β → Γ', 4], ['Γ → Δ', 4]] as $i => [$title, $km]) {
+        App\Models\RouteStage::forceCreate(['route_id' => $route->id, 'position' => $i, 'day' => $i + 1, 'title' => $title, 'distance_km' => $km]);
+    }
+
+    $staged = collect($this->getJson('/trips/plan-v2/api/trails')->json('data'))->firstWhere('route_id', 7412);
+    expect(array_column($staged['stages'], 'name'))->toBe(['Α → Β', 'Β → Γ', 'Γ → Δ'])
+        ->and($staged['geometry']['coordinates'])->toHaveCount(3)
+        ->and($staged['stages'][0]['km'])->toBeGreaterThan(2 * $staged['stages'][1]['km'] - 1);
+});
+
 it('shares a plan with a short link and serves it to anyone', function () {
     $response = $this->postJson('/trips/plan-v2/api/shared-plans', [
         'name' => "Πεντάμερο  \n Ζαγόρι",
