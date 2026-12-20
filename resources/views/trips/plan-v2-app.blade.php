@@ -130,11 +130,12 @@
             <div class="card edit">
               <h3>Χωρισμός σε ημέρες</h3>
               <div class="row wrap">
-                <label class="inline">Στόχος/ημέρα <input id="splitVal" type="number" min="1" step="0.5" value="15" inputmode="decimal"></label>
-                <select id="splitUnit" aria-label="Μονάδα"><option value="km">χλμ</option><option value="h">ώρες</option></select>
+                <label class="inline">Στόχος <input id="splitVal" type="number" min="1" step="0.5" value="15" inputmode="decimal"></label>
+                <select id="splitUnit" aria-label="Μονάδα"><option value="km">χλμ την ημέρα</option><option value="h">ώρες την ημέρα</option><option value="days">ημέρες συνολικά</option></select>
               </div>
+              <label class="inline small" style="margin-top:6px"><input id="splitCut" type="checkbox" checked> Κόψιμο σκελών πολύ μεγαλύτερων από την ημέρα</label>
               <div class="row wrap" style="margin-top:6px"><button id="splitBtn" class="button subtle" type="button">Πρόταση χωρισμού</button><button id="addDayBtn" class="button subtle" type="button">+ Ημέρα</button></div>
-              <p class="small muted">Τα σκέλη δεν κόβονται· τα μοιράζει σε ημέρες κοντά στον στόχο.</p>
+              <p class="small muted">Μοιράζει τα σκέλη σε ημέρες κοντά στον στόχο. Με το κόψιμο, ένα σκέλος που δεν χωράει σε μία ημέρα χωρίζεται, όπου γίνεται πάνω σε χωριό ή σημείο του GPX. Ένα σκέλος το κόβεις και μόνος σου με το ⫽.</p>
             </div>
             <div id="days"></div>
           </div>

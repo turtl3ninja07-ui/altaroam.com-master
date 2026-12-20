@@ -263,7 +263,7 @@ function renderDays(st) {
         <div class="meta">${statLine(s)}</div>
         <div class="small muted">${src}${leg.operator ? ` · Δηλωμένος διαχειριστής: ${esc(leg.operator)}` : ''}${leg.eleSource ? ` · Υψόμ.: ${esc(leg.eleSource)}` : ''}</div>
         ${ig.length ? `<div class="small warn">${ig.length} ασυνέχειες στη χάραξη (${fmtKm(ig.reduce((a, g) => a + g.d, 0))}) — εκτός υπολογισμών. <button class="btn sm edit" data-a="joinall" data-id="${leg.id}">Ένωση με ευθείες</button></div>` : ''}
-        <div class="ctl edit">${mv}<button class="ibtn" data-a="rev" data-d="${di}" data-i="${ii}" title="Αντιστροφή φοράς" aria-label="Αντιστροφή φοράς">⇄</button>${cut}
+        <div class="ctl edit">${mv}<button class="ibtn" data-a="rev" data-d="${di}" data-i="${ii}" title="Αντιστροφή φοράς" aria-label="Αντιστροφή φοράς">⇄</button>${cut}<button class="ibtn" data-a="splitleg" data-id="${leg.id}" title="Κόψιμο σκέλους στα δύο, σε σημείο στον χάρτη" aria-label="Κόψιμο σκέλους στα δύο">⫽</button>
           <select data-a="day" data-d="${di}" data-i="${ii}" aria-label="Μεταφορά σε ημέρα">${dayOpts(di)}</select>
           <button class="ibtn" data-a="ren" data-d="${di}" data-i="${ii}" title="Μετονομασία">✎</button>
           <button class="ibtn" data-a="del" data-d="${di}" data-i="${ii}" title="Αφαίρεση σκέλους" aria-label="Αφαίρεση σκέλους">✕</button></div>
@@ -290,6 +290,7 @@ $('#days').addEventListener('click', e => {
   if (a === 'dday') { pushUndo(); const d = days.splice(di, 1)[0]; if (di > 0) days[di - 1].items.push(...d.items); else days[0].items.unshift(...d.items); return changed(); }
   if (a === 'kind') { pushUndo(); const s = days[di].items[ii]; s.kind = s.kind === 'overnight' ? 'stop' : 'overnight'; return changed(); }
   if (a === 'ren') return renameItem(days[di].items[ii]);
+  if (a === 'splitleg') return startCutMode(b.dataset.id);
   if (a === 'joinall') { pushUndo(); const x = findLeg(b.dataset.id); while (x.it.leg.pieces.length > 1) joinPieces(x.it.leg, 0); return changed(); }
   if (a === 'gap') { const g = planGaps().find(g => g.kind === 'between' && g.from === b.dataset.from); if (g) connectGap(g, b.dataset.c); }
 });
@@ -463,6 +464,10 @@ async function legsFromEntry0(en, { stages = false } = {}) {
     return [makeLeg('trail', en.name, pieces, base)];
   }
   if (!en.pieces?.length) return [];
+  if (en.siteStages) return en.siteStages.map((st, i) => {
+    const tmp = { pieces: clone(st.pieces) }; finishEntryGeom(tmp);
+    return makeLeg('trail', stageLegName(st, i), tmp.pieces.map(pc => ({ p: pc.p.map(q => [q[0], q[1], null]), t: pc.t })), base);
+  });
   return [makeLeg('trail', en.name, clone(en.pieces).map(pc => ({ p: pc.p.map(q => [q[0], q[1], q[2] ?? null]), t: pc.p.slice(1).map((_, i) => pc.t?.[i] || ';') })), base)];
 }
 async function addEntry(en, { reverse = false, stages = false } = {}) {
@@ -501,8 +506,15 @@ function apiEntry(x) {
     ref: x.ref || null, bundled: true, managed, pieces: joinLines(lines), geomState: 'ok', bbox: null
   };
   if (en.pieces.length) finishEntryGeom(en); else { en.pieces = null; en.geomState = 'none'; }
+  // Πολυήμερη διαδρομή του site: ένα στάδιο ανά γραμμή του GPX (ή ανά στάδιο του site), με τη σειρά
+  if (en.pieces && Array.isArray(x.stages) && x.stages.length > 1 && x.stages.length === lines.length) {
+    en.siteStages = x.stages.map((st, i) => ({ name: st.name || null, km: st.km ?? null, pieces: joinLines([lines[i]]) })).filter(st => st.pieces.length);
+    if (en.siteStages.length < 2) en.siteStages = null; else en.type = 'multi';
+  }
+  en.wpts = (x.waypoints || []).map(w => ({ lat: w[0], lon: w[1], name: w[2] }));
   return en;
 }
+const stageLegName = (st, i) => `Σκέλος ${i + 1}${st.name ? ' · ' + st.name : ''}`;
 async function loadBundled() {
   try {
     const [trails, regions] = await Promise.all([apiGet('/trails?include=geometry'), apiGet('/regions').catch(() => ({ data: [] }))]);
@@ -771,7 +783,8 @@ async function showDetail(id, zoom) {
     if (en.longNet) return paintLong(box, en);
     const long = en.longSlug && S.longs?.[en.longSlug];
     const geom = en.geomState === 'none' ? `<p class="warn"><b>Δεν υπάρχει διαθέσιμη χάραξη</b> γι' αυτή τη διαδρομή. Μπορείς να τη σχεδιάσεις μόνος σου με «Χάραξη» ή «Δικό μου σκέλος».</p>` : '';
-    const isMulti = en.type === 'multi' || en.geomState === 'children';
+    const isMulti = en.type === 'multi' || en.geomState === 'children' || !!en.siteStages;
+    const stagesHtml = en.siteStages ? `<p class="small" style="margin:.4rem 0 .2rem"><b>${en.siteStages.length} σκέλη</b> από το GPX της διαδρομής:</p><ol class="small" style="margin:0 0 .6rem 1.1rem;padding:0">${en.siteStages.map((st, i) => `<li>${esc(st.name || 'Σκέλος ' + (i + 1))}${st.km != null ? ' · ' + fmtKm(st.km * 1000) : ''}</li>`).join('')}</ol>` : '';
     box.innerHTML = `<button class="ibtn x" aria-label="Κλείσιμο">✕</button><h3>${esc(en.name)}</h3>
       <div class="meta">${kindBadge(en)}<span class="badge b-${en.status}">${STATUS[en.status]}</span>${geomLabel(en)}</div>
       ${long ? `<div class="long-note">Σκέλος της μεγάλης διαδρομής <b>${esc(long.name)}</b>. <button class="btn ghost" data-d="long" type="button">Όλη η διαδρομή</button></div>` : ''}
@@ -788,8 +801,10 @@ async function showDetail(id, zoom) {
         <dt>Πηγή</dt><dd>${en.sourceUrl ? `<a href="${esc(en.sourceUrl)}" target="_blank" rel="noopener">${esc(en.source)}</a>` : esc(en.source)}${en.website ? ` · <a href="${esc(en.website)}" target="_blank" rel="noopener">ιστότοπος</a>` : ''}</dd>
         ${en.nameAlt ? `<dt>Λοιπά</dt><dd>${esc(en.nameAlt)}</dd>` : ''}
       </dl>
+      ${stagesHtml}
       <div class="row wrap edit">
-        ${en.geomState !== 'none' ? `<button class="btn acc" data-d="add">Προσθήκη στο πλάνο</button><button class="btn" data-d="rev">Προσθήκη αντίστροφα</button>${isMulti ? `<button class="btn" data-d="stages">Ένα σκέλος ανά ημέρα</button>` : ''}` : ''}
+        ${en.siteStages ? `<button class="btn acc" data-d="stagesnew">Νέο πλάνο με όλη τη διαδρομή</button>` : ''}
+        ${en.geomState !== 'none' ? `<button class="btn ${en.siteStages ? '' : 'acc'}" data-d="add">Προσθήκη στο πλάνο</button><button class="btn" data-d="rev">Προσθήκη αντίστροφα</button>${isMulti ? `<button class="btn" data-d="stages">Ένα σκέλος ανά ημέρα</button>` : ''}` : ''}
         ${en.bbox ? `<button class="btn ghost" data-d="zoom">Εστίαση</button>` : ''}
       </div>`;
   };
@@ -824,6 +839,14 @@ function paintLong(box, en) {
       ${en.bbox ? `<button class="btn ghost" data-d="zoom">Εστίαση</button>` : ''}
     </div>`;
 }
+async function newPlanFromEntry(en) {
+  if (!(await guardUnsaved())) return;
+  try {
+    const legs = await legsFromEntry(en, { stages: true });
+    if (!legs.length) return toast('Δεν βρέθηκαν σκέλη με χάραξη.');
+    startPresetPlan(en.name, legs, `Σκέλη από το GPX της διαδρομής στο AltaRoam (${legs.length}). Έλεγξε τη σειρά, τα ονόματα και τις διανυκτερεύσεις πριν από την εκδρομή.`);
+  } catch (e) { toast('Σφάλμα: ' + e.message, 6000); }
+}
 async function addLong(en, asNew) {
   try {
     toast('Φόρτωση σκελών…', 0);
@@ -845,6 +868,7 @@ $('#detail').addEventListener('click', e => {
   if (b.dataset.d === 'add') addEntry(en);
   if (b.dataset.d === 'rev') addEntry(en, { reverse: true });
   if (b.dataset.d === 'stages') addEntry(en, { stages: true });
+  if (b.dataset.d === 'stagesnew') newPlanFromEntry(en);
   if (b.dataset.d === 'zoom' && en.bbox) map.fitBounds([[en.bbox[0], en.bbox[1]], [en.bbox[2], en.bbox[3]]], fitPad());
 });
 
@@ -1040,6 +1064,16 @@ function paintMode() {
   const m = S.mode, bar = $('#modeBar'); if (!m) return;
   bar.hidden = false; modeLayer.clearLayers();
   if (m.type === 'stop') { bar.innerHTML = `<p><b>Στάση / διανυκτέρευση:</b> πάτησε στον χάρτη το σημείο.</p><div class="row"><button class="btn sm ghost" data-m="cancel">Άκυρο</button></div>`; return; }
+  if (m.type === 'cutleg') {
+    const x = findLeg(m.legId); if (!x) return endMode();
+    const places = legPlaces(x.it.leg);
+    for (const pl of places) {
+      L.circleMarker([pl.lat, pl.lon], { pane: 'mode', radius: 7, color: '#fff', weight: 2, fillColor: '#FF6B00', fillOpacity: 1, bubblingMouseEvents: false })
+        .bindTooltip(esc(pl.name)).on('click', () => cutLegHere(m.legId, pl.at, pl.name)).addTo(modeLayer);
+    }
+    bar.innerHTML = `<p><b>Κόψιμο σκέλους «${esc(x.it.leg.name)}»:</b> πάτα στον χάρτη πάνω στο σκέλος το σημείο όπου θα κοπεί στα δύο${places.length ? ', ή μία από τις πορτοκαλί κουκκίδες (χωριά και σημεία του GPX)' : ''}.</p><div class="row"><button class="btn sm ghost" data-m="cancel">Άκυρο</button></div>`;
+    return;
+  }
   const label = i => i === 0 ? 'Αφετηρία' : i === m.pts.length - 1 ? 'Τερματισμός' : `Ενδιάμεσο ${i}`;
   m.pts.forEach((p, i) => {
     const mk = L.marker(p, { draggable: true, pane: 'mode', icon: L.divIcon({ className: 'wp', html: i === 0 ? 'Α' : i === m.pts.length - 1 && i ? 'Τ' : String(i), iconSize: [26, 26] }) }).addTo(modeLayer);
@@ -1093,6 +1127,14 @@ $('#modeBar').addEventListener('click', async e => {
 $('#modeBar').addEventListener('change', e => { if (e.target.dataset.m === 'prof' && S.mode) { S.mode.profile = e.target.value; S.mode.result = null; paintMode(); } });
 map.on('click', async e => {
   const m = S.mode; if (!m) return;
+  if (m.type === 'cutleg') {
+    const x = findLeg(m.legId); if (!x) return endMode();
+    const c = map.latLngToContainerPoint(e.latlng);
+    let best = null;
+    for (const t of legTrack(x.it.leg)) { const px = c.distanceTo(map.latLngToContainerPoint([t.q[0], t.q[1]])); if (!best || px < best.px) best = { px, t }; }
+    if (!best || best.px > 30) return toast('Πάτα πάνω στη γραμμή του σκέλους.');
+    return cutLegHere(m.legId, best.t, null);
+  }
   if (m.type === 'stop') {
     const days = S.plan.days.map((d, i) => `<option value="${i}" ${i === S.plan.days.length - 1 ? 'selected' : ''}>Ημέρα ${i + 1}${d.name ? ' – ' + esc(d.name) : ''}</option>`).join('');
     const r = await ask(`<h3>Νέα στάση</h3><label>Όνομα<input id="stName" value="Στάση" maxlength="80"></label><label style="margin-top:8px">Τύπος<select id="stKind"><option value="stop">Στάση</option><option value="overnight">Διανυκτέρευση</option></select></label><label style="margin-top:8px">Ημέρα<select id="stDay">${days}</select></label>`, [['cancel', 'Άκυρο'], ['ok', 'Προσθήκη', 'acc']]);
@@ -1136,27 +1178,153 @@ async function connectGap(g, how) {
 }
 
 // ================= χωρισμός σε ημέρες =================
-const sp = LS.get(K.split, null); if (sp) { $('#splitVal').value = sp.v; $('#splitUnit').value = sp.u; }
-$('#splitBtn').addEventListener('click', () => {
-  const v = parseFloat($('#splitVal').value), u = $('#splitUnit').value;
-  if (!(v > 0)) return toast('Δώσε θετικό στόχο ανά ημέρα');
-  LS.set(K.split, { v, u });
-  const items = S.plan.days.flatMap(d => d.items);
-  if (!items.some(i => i.type === 'leg')) return toast('Δεν υπάρχουν σκέλη για χωρισμό');
-  pushUndo();
-  const val = it => { const s = legStats(it.leg); return u === 'km' ? (s.dist || 0) / 1000 : (s.time || 0); };
-  const days = []; let cur = [], acc = 0;
-  for (const it of items) {
-    if (it.type !== 'leg') { cur.push(it); continue; }
-    const x = val(it);
-    if (cur.some(i => i.type === 'leg') && Math.abs(acc + x - v) > Math.abs(acc - v) && acc + x > v) { days.push(cur); cur = []; acc = 0; }
-    cur.push(it); acc += x;
+// Κόψιμο σκέλους: τα σημεία της χάραξης με την απόσταση από την αρχή (μόνο μέσα στα κομμάτια· τα κενά δεν μετρούν)
+function legTrack(leg) {
+  const out = []; let d = 0;
+  leg.pieces.forEach((pc, pi) => pc.p.forEach((q, j) => { if (j) d += hav(pc.p[j - 1], q); out.push({ pi, j, d, q }); }));
+  return out;
+}
+// Σημεία με όνομα κοντά στο σκέλος: τα σημεία του GPX της διαδρομής του καταλόγου και οι στάσεις του πλάνου
+function legPlaces(leg, track = legTrack(leg)) {
+  const src = [...(S.cat.get(leg.ref)?.wpts || []), ...allItems().filter(x => x.it.type === 'stop').map(x => ({ lat: x.it.lat, lon: x.it.lon, name: x.it.name }))];
+  const out = [];
+  for (const w of src) {
+    let best = null;
+    for (const t of track) { const m = hav([w.lat, w.lon], t.q); if (!best || m < best.m) best = { m, t }; }
+    if (best && best.m <= 400) out.push({ name: w.name, lat: w.lat, lon: w.lon, at: best.t });
   }
-  if (cur.length) days.push(cur);
-  S.plan.days = days.map(items => ({ id: uid('day'), name: '', items }));
+  // στις άκρες του σκέλους δεν κόβεται τίποτα
+  const total = track.at(-1)?.d || 0;
+  return out.filter(p => p.at.d > 150 && p.at.d < total - 150);
+}
+// Το σκέλος σε δύο στο σημείο t (από legTrack)· null αν κάποιο μέρος θα έβγαινε άδειο
+function splitLegAt(leg, t, names) {
+  const pcs = leg.pieces, { pi, j } = t, a = [], b = [];
+  pcs.forEach((pc, k) => {
+    if (k < pi) a.push(clone(pc)); else if (k > pi) b.push(clone(pc));
+    else {
+      if (j > 0) a.push({ p: clone(pc.p.slice(0, j + 1)), t: pc.t.slice(0, j) });
+      if (j < pc.p.length - 1) b.push({ p: clone(pc.p.slice(j)), t: pc.t.slice(j) });
+    }
+  });
+  if (!a.some(pc => pc.p.length > 1) || !b.some(pc => pc.p.length > 1)) return null;
+  const { id, pieces, name, declared, ...rest } = leg;
+  return [makeLeg(leg.kind, names[0], a.filter(pc => pc.p.length > 1), rest), makeLeg(leg.kind, names[1], b.filter(pc => pc.p.length > 1), rest)];
+}
+// Σε k περίπου ίσα μέρη, με τα σημεία κοπής πάνω σε χωριό ή σημείο του GPX όταν υπάρχει κοντά στο ιδανικό
+function cutLegInto(leg, k) {
+  const track = legTrack(leg), total = track.at(-1)?.d || 0;
+  if (k < 2 || total < 200) return [leg];
+  const places = legPlaces(leg, track), win = Math.min(total / k * 0.2, 3000);
+  const cuts = [];
+  for (let i = 1; i < k; i++) {
+    const want = total * i / k;
+    const pl = places.filter(p => Math.abs(p.at.d - want) <= win && !cuts.some(c => c.t === p.at)).sort((x, y) => Math.abs(x.at.d - want) - Math.abs(y.at.d - want))[0];
+    const t = pl ? pl.at : track.reduce((best, t) => Math.abs(t.d - want) < Math.abs(best.d - want) ? t : best, track[0]);
+    cuts.push({ t, name: pl?.name || null });
+  }
+  cuts.sort((x, y) => x.t.d - y.t.d);
+  const label = i => `${leg.name} · ${i + 1}/${k}${i < k - 1 && cuts[i]?.name ? ' έως ' + cuts[i].name : ''}`;
+  // από το τέλος προς την αρχή, ώστε οι θέσεις των σημείων να μένουν σωστές
+  let head = leg; const parts = [];
+  for (let i = cuts.length - 1; i >= 0; i--) {
+    const r = splitLegAt(head, cuts[i].t, [label(i), label(i + 1)]);
+    if (!r) continue;
+    head = r[0]; parts.unshift(r[1]);
+  }
+  head.name = label(0);
+  return [head, ...parts].map((l, i, all) => { l.name = all.length === k ? label(i) : `${leg.name} · ${i + 1}/${all.length}`; return l; });
+}
+// k ομάδες στη σειρά, με αθροίσματα όσο πιο κοντά γίνεται στο ίδιο (ελάχιστα τετράγωνα)
+function partition(vals, k) {
+  const n = vals.length; k = Math.min(k, n);
+  const pre = [0]; vals.forEach(v => pre.push(pre.at(-1) + v));
+  const avg = pre[n] / k, cost = (i, j) => (pre[j] - pre[i] - avg) ** 2;
+  const D = Array.from({ length: k + 1 }, () => Array(n + 1).fill(Infinity)), P = Array.from({ length: k + 1 }, () => Array(n + 1).fill(0));
+  D[0][0] = 0;
+  for (let g = 1; g <= k; g++) for (let j = g; j <= n; j++) for (let i = g - 1; i < j; i++) {
+    const c = D[g - 1][i] + cost(i, j); if (c < D[g][j]) { D[g][j] = c; P[g][j] = i; }
+  }
+  const ends = []; for (let g = k, j = n; g > 0; g--) { ends.unshift(j); j = P[g][j]; }
+  return ends; // το τέλος κάθε ομάδας (αποκλειστικό)
+}
+const sp = LS.get(K.split, null); if (sp) { $('#splitVal').value = sp.v; $('#splitUnit').value = sp.u; if (sp.c === false) $('#splitCut').checked = false; }
+$('#splitUnit').addEventListener('change', () => { const u = $('#splitUnit').value; $('#splitVal').step = u === 'days' ? '1' : '0.5'; });
+$('#splitUnit').dispatchEvent(new Event('change'));
+$('#splitBtn').addEventListener('click', () => {
+  const u = $('#splitUnit').value, cut = $('#splitCut').checked;
+  let v = parseFloat($('#splitVal').value);
+  if (u === 'days') v = Math.round(v);
+  if (!(v > 0)) return toast(u === 'days' ? 'Δώσε πόσες ημέρες' : 'Δώσε θετικό στόχο ανά ημέρα');
+  if (u === 'days' && v > 60) return toast('Έως 60 ημέρες');
+  LS.set(K.split, { v, u, c: cut });
+  let items = S.plan.days.flatMap(d => d.items);
+  const legItems = items.filter(i => i.type === 'leg');
+  if (!legItems.length) return toast('Δεν υπάρχουν σκέλη για χωρισμό');
+  // σε «ημέρες» μετράει ο χρόνος όταν τον έχουν όλα τα σκέλη, αλλιώς τα χλμ
+  const byTime = u === 'h' || (u === 'days' && legItems.every(it => legStats(it.leg).time > 0));
+  const val = leg => { const s = legStats(leg); return byTime ? (s.time || 0) : (s.dist || 0) / 1000; };
+  const total = legItems.reduce((a, it) => a + val(it.leg), 0);
+  const target = u === 'days' ? total / v : v;
+  if (!(target > 0)) return toast('Τα σκέλη δεν έχουν μήκος ή χρόνο για χωρισμό');
+  pushUndo();
+  let cutN = 0;
+  if (cut) {
+    items = items.flatMap(it => {
+      if (it.type !== 'leg') return [it];
+      const k = Math.round(val(it.leg) / target);
+      if (k < 2 || val(it.leg) < target * 1.4) return [it];
+      const parts = cutLegInto(it.leg, k);
+      if (parts.length > 1) cutN++;
+      return parts.map(l => ({ type: 'leg', leg: l }));
+    });
+  }
+  const legs = items.filter(i => i.type === 'leg');
+  let groups;
+  if (u === 'days') {
+    const ends = partition(legs.map(it => val(it.leg)), v);
+    groups = ends.map(() => []); let g = 0, li = 0;
+    for (const it of items) { if (it.type === 'leg') { if (li >= ends[g]) g++; li++; } groups[g].push(it); }
+  } else {
+    groups = []; let cur = [], acc = 0;
+    for (const it of items) {
+      if (it.type !== 'leg') { cur.push(it); continue; }
+      const x = val(it.leg);
+      if (cur.some(i => i.type === 'leg') && Math.abs(acc + x - v) > Math.abs(acc - v) && acc + x > v) { groups.push(cur); cur = []; acc = 0; }
+      cur.push(it); acc += x;
+    }
+    if (cur.length) groups.push(cur);
+  }
+  const old = S.plan.days;
+  S.plan.days = groups.map((items, i) => ({ id: uid('day'), name: old.length === groups.length ? old[i].name : '', items }));
   changed();
-  toast(`Πρόταση: ${days.length} ημέρες με στόχο ${v} ${u === 'km' ? 'χλμ' : 'ώρες'}/ημέρα. Προσαρμόζεις ελεύθερα· Αναίρεση για επιστροφή.`, 5000);
+  ensureEle(legs.map(it => it.leg.id));
+  const unit = byTime ? 'ώρες' : 'χλμ', per = (Math.round(target * 10) / 10).toLocaleString('el-GR');
+  const short = u === 'days' && groups.length < v ? ` Βγήκαν ${groups.length} αντί για ${v}: τα σκέλη δεν φτάνουν${cut ? '' : ' (άνοιξε το κόψιμο σκελών)'}.` : '';
+  toast(`Πρόταση: ${groups.length} ημέρες, περίπου ${per} ${unit}/ημέρα${cutN ? `· κόπηκαν ${cutN} σκέλη` : ''}.${short} Προσαρμόζεις ελεύθερα· Αναίρεση για επιστροφή.`, 6000);
 });
+// Χειροκίνητο κόψιμο: πάτημα στον χάρτη πάνω στο σκέλος ή σε σημείο του GPX
+function startCutMode(legId) {
+  if (S.view) return;
+  endMode();
+  const x = findLeg(legId); if (!x) return;
+  S.mode = { type: 'cutleg', legId, pts: [] };
+  $('#detail').hidden = true; S.selCat = null;
+  map.getContainer().style.cursor = 'crosshair'; document.body.classList.add('moding');
+  if (innerWidth <= 820) setSheet('peek');
+  selectLeg(legId, true);
+  paintMode();
+}
+function cutLegHere(legId, t, placeName) {
+  const x = findLeg(legId); if (!x) return;
+  const leg = x.it.leg;
+  const r = splitLegAt(leg, t, [`${leg.name} · 1/2${placeName ? ' έως ' + placeName : ''}`, `${leg.name} · 2/2${placeName ? ' από ' + placeName : ''}`]);
+  if (!r) return toast('Πάτα πιο μέσα στο σκέλος· στην άκρη του δεν κόβεται.');
+  pushUndo();
+  x.d.items.splice(x.ii, 1, { type: 'leg', leg: r[0] }, { type: 'leg', leg: r[1] });
+  endMode(); S.sel = r[1].id; changed();
+  toast(`Το σκέλος κόπηκε στα δύο${placeName ? ' στο ' + placeName : ''}. Με ✂ στο δεύτερο ξεκινάς νέα ημέρα από εκεί.`, 5000);
+}
 $('#addDayBtn').addEventListener('click', () => { pushUndo(); S.plan.days.push({ id: uid('day'), name: '', items: [] }); changed(); });
 
 // ================= αποθήκευση / πλάνα =================

@@ -73,7 +73,7 @@ class PlannerV2Controller extends Controller
     /** All published routes with their GPX lines. */
     public function trails(): JsonResponse
     {
-        $data = Cache::remember('planner-v2-trails:v1:'.app()->getLocale(), now()->addMinutes(10), fn () => PlannerCatalog::trails());
+        $data = Cache::remember('planner-v2-trails:v2:'.app()->getLocale(), now()->addMinutes(10), fn () => PlannerCatalog::trails());
 
         return response()->json(['data' => $data, 'meta' => ['count' => count($data), 'source' => 'altaroam']])
             ->header('Cache-Control', 'public, max-age=300');
