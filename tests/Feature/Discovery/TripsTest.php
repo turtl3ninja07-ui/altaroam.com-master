@@ -31,15 +31,11 @@ function tripPayload(array $override = []): array
     ], $override);
 }
 
-it('renders the planner for guests and members in both languages', function () {
-    $this->get('/trips/plan')->assertOk()->assertSee('arTripPlanner(', false)->assertSee('Σχεδίασε το ταξίδι σου');
-    $this->get('/en/trips/plan')->assertOk()->assertSee('Plan your trip')->assertSee('search.json', false);
-    $this->actingAs($this->user)->get('/trips/plan')->assertOk()->assertSee('Τα ταξίδια μου');
-});
+it('opens a v1 trip in the v1 editor for its owner', function () {
+    $trip = Trip::create(['user_id' => $this->user->id, 'title' => 'Παλιό ταξίδι']);
 
-it('prefills the planner with ?add=', function () {
-    $this->get('/trips/plan?add=r7301')->assertOk()->assertViewHas('add', fn ($add) => $add['id'] === 7301 && $add['type'] === 'route');
-    $this->get('/trips/plan?add=r7303')->assertOk()->assertViewHas('add', null);
+    $this->actingAs($this->user)->get('/trips/plan?trip='.$trip->share_token)->assertOk()
+        ->assertSee('arTripPlanner(', false)->assertSee('Παλιό ταξίδι')->assertSee('search.json', false);
 });
 
 it('searches routes and refuges with GPX stats', function () {

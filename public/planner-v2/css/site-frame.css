@@ -1,0 +1,16 @@
+/* Planner v2 inside the altaroam.com page: the site header already carries the brand and menu. */
+.topbar .brand,
+.planner-nav,
+.page-head > div { display: none !important; }
+.topbar .top-inner { justify-content: space-between; }
+.page-head { justify-content: flex-end; }
+
+/* altaroam.com colours: site routes orange, long-distance trails green, other OSM routes grey, the plan blue */
+.tc-site{background:#FF6B00;color:#1a0d05;border:3px solid #7a3300;box-shadow:0 0 0 3px #ff6b0066,0 2px 8px #0008}
+.tc-long{background:#2FB866;color:#06210f;border:3px solid #145c31;box-shadow:0 0 0 3px #2fb86666,0 2px 8px #0008}
+.tc-osm{background:#8A99A6;color:#0d1a22;border:3px solid #3f4d57;box-shadow:0 0 0 3px #8a99a655,0 2px 8px #0008}
+.tc-plan{background:#3B82F6;color:#fff;border:3px solid #fff;box-shadow:0 0 0 3px #3b82f666,0 2px 8px #0008}
+.map-legend .k-site b{background:#FF6B00}.map-legend .k-long b{background:#2FB866}.map-legend .k-osm b{background:#8A99A6}
+.map-legend .selected b{background:#3B82F6}
+.badge.k-site{--status:#FF8A3D}.badge.k-long{--status:#4fd486}.badge.k-osm{--status:#b3c0ca}
+.long-note{margin:.4rem 0;padding:.5rem .6rem;border-radius:6px;background:#2fb86618;border:1px solid #2fb86655;font-size:.82rem}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Πλάνο εκδρομής · AltaRoam</title>
+  <link rel="icon" href="../icon.svg">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="trip.css">
+  <script defer src="vendor/leaflet.js"></script>
+  <script defer src="custom-routing.js"></script>
+  <script defer src="trip-data.js"></script>
+  <script defer src="trip-view.js"></script>
+</head>
+<body>
+  <header class="top"><div class="top-inner"><div class="wordmark">Alta<span>Roam</span></div><span class="top-title">Πλάνο εκδρομής</span></div></header>
+  <nav class="planner-nav" aria-label="Εργαλεία σχεδιασμού">
+    <div class="planner-nav-inner">
+      <a href="/trips/plan">Σχεδιασμός</a>
+      <a href="trip.html" aria-current="page">Trail Mode</a>
+    </div>
+  </nav>
+  <main>
+    <section class="intro">
+      <div><h1 id="trip-title">Πλάνο εκδρομής</h1><p id="trip-subtitle"></p></div>
+      <a class="planner-switch" href="/trips/plan">Σχεδιαστής διαδρομής</a>
+    </section>
+    <p id="trip-error" role="status" hidden></p>
+    <div id="trip-content" class="workspace" hidden>
+      <section id="trip-map" class="map-card trip-map" aria-label="Χάρτης εκδρομής"><div id="map"></div></section>
+      <section class="card trip-reader" aria-labelledby="day-heading">
+        <h2 id="day-heading">Ημέρες</h2>
+        <ol id="trip-days"></ol>
+        <div class="trip-actions">
+          <button type="button" class="button secondary" id="trip-fit">Όλο το ίχνος</button>
+          <button type="button" class="button secondary" id="trip-gpx">Λήψη GPX</button>
+          <button type="button" class="button secondary" id="trip-send" hidden>Κοινή χρήση GPX</button>
+          <button type="button" class="button primary" id="trip-prepare">Αποθήκευση offline</button>
+          <button type="button" class="button primary" id="trip-gps" hidden>Έναρξη GPS</button>
+          <button type="button" class="button secondary" id="trip-locate" hidden>Η θέση μου</button>
+        </div>
+        <p id="gps-status" role="status" class="trip-note"></p>
+        <p id="field-note" class="trip-note" hidden>Το ίχνος και οι στάσεις είναι διαθέσιμα χωρίς σύνδεση. Το GPS λειτουργεί όσο η προβολή παραμένει ανοιχτή. Το υπόβαθρο χάρτη χρειάζεται σύνδεση.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

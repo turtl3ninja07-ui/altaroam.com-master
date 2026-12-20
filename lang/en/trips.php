@@ -60,4 +60,10 @@ return [
     'items_count' => '{0} No stops|{1} :count stop|[2,*] :count stops',
     'confirm_delete' => 'Delete this trip?',
     'delete' => 'Delete',
+    'plans' => 'Plans',
+    'old_trips' => 'Trips from the previous planner',
+    'plan_days' => '{1} :count day|[2,*] :count days',
+    'plan_km' => ':km km',
+    'confirm_delete_plan' => 'Delete this plan from your account?',
+    'plans_full' => 'You already have :max plans in your account. Delete one to save a new plan.',
 ];

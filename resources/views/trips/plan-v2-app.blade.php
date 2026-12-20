@@ -1,0 +1,212 @@
+{{-- Trip planner app (public/planner-v2), framed by trips/plan-v2.blade.php (the /trips/plan page). Markup from the AltaRoam Trip Planner prototype. --}}
+@verbatim
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <base href="/planner-v2/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1823">
+  <meta name="description" content="Σχεδίασε και σύγκρινε πεζοπορικές εκδρομές σε όλη την Ελλάδα με το AltaRoam Trip Planner.">
+  <title>Trip Planner · AltaRoam</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="route-planner/navigation.css">
+  <link rel="stylesheet" href="css/c.css">
+  <link rel="stylesheet" href="css/site-frame.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="./" aria-label="AltaRoam Trip Planner"><img src="icon.svg" alt="" width="34" height="34"><strong>Alta<span>Roam</span></strong></a>
+      <nav class="tabs" id="tabs" aria-label="Κύρια πλοήγηση">
+        <button type="button" class="tab active" data-view="planner"><i data-icon="map"></i><span>Σχεδιασμός</span></button>
+        <button type="button" class="tab" data-view="saved"><i data-icon="bookmark"></i><span>Τα πλάνα μου</span></button>
+        <button type="button" class="tab" data-view="compare"><i data-icon="compare"></i><span>Σύγκριση</span></button>
+      </nav>
+      <button class="button subtle new-plan edit" id="newPlanBtn" type="button" aria-label="Νέο πλάνο"><i data-icon="plus"></i><span>Νέο πλάνο</span></button>
+    </div>
+    <nav class="planner-nav" aria-label="Εργαλεία σχεδιασμού">
+      <div class="planner-nav-inner">
+        <a aria-current="page" href="/trips/plan">Σχεδιασμός</a>
+        <a href="route-planner/trip.html">Trail Mode</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div id="viewBanner" class="banner" hidden><span id="viewInfo">Προβολή μόνο</span> <button id="viewCopy" class="button primary" type="button"><i data-icon="plus"></i> Προσθήκη στα πλάνα μου</button></div>
+    <div id="netState" class="banner net" hidden></div>
+
+    <div class="page-head">
+      <div><h1>Σχεδιασμός εκδρομής</h1><p>Βρες μονοπάτια στην Ελλάδα, συνδύασέ τα με δικά σου σκέλη και οργάνωσέ τα σε ημέρες.</p></div>
+      <button type="button" id="importGpxBtn" class="button subtle edit"><i data-icon="upload"></i> Εισαγωγή GPX</button>
+    </div>
+
+    <!-- ΣΧΕΔΙΑΣΜΟΣ -->
+    <section id="view-planner" class="view">
+      <nav class="mobile-tabs" aria-label="Προβολές σχεδιασμού">
+        <button type="button" data-mobile="trails"><i data-icon="list"></i> Μονοπάτια</button>
+        <button type="button" data-mobile="map" class="active"><i data-icon="map"></i> Χάρτης</button>
+        <button type="button" data-mobile="plan"><i data-icon="layers"></i> Πλάνο <span id="tabPlanN" class="pill"></span></button>
+      </nav>
+      <div class="workbench" id="workbench" data-mobile-view="map">
+
+        <section class="panel library-panel" id="tab-catalog" aria-labelledby="trails-heading">
+          <div class="panel-head">
+            <h2 id="trails-heading"><i data-icon="route"></i> Μονοπάτια</h2>
+            <button class="icon-button" id="toggleFilters" type="button" aria-label="Φίλτρα" aria-expanded="false"><i data-icon="filter"></i></button>
+          </div>
+          <div class="search-wrap"><i data-icon="search"></i><input id="q" type="search" placeholder="Αναζήτηση μονοπατιού" aria-label="Αναζήτηση μονοπατιού" autocomplete="off"></div>
+          <div id="filters" class="filters" hidden>
+            <label>Περιοχή<select id="fRegion"><option value="">Όλες</option></select></label>
+            <label>Δυσκολία<select id="fDiff"><option value="">Όλες</option></select></label>
+            <label>Τύπος<select id="fType"><option value="">Όλοι</option><option value="loop">Κυκλική</option><option value="linear">Γραμμική</option><option value="multi">Πολυήμερη / με σκέλη</option><option value="unknown">Άγνωστος</option></select></label>
+            <label>Μήκος από (χλμ)<input id="fMin" type="number" min="0" step="1" inputmode="decimal" placeholder="0"></label>
+            <label>έως (χλμ)<input id="fMax" type="number" min="0" step="1" inputmode="decimal" placeholder="∞"></label>
+            <fieldset class="chips"><legend>Επιβεβαίωση</legend>
+              <label class="chip official"><input type="checkbox" value="official" checked> Επίσημη / διαχειριζόμενη</label>
+              <label class="chip verified"><input type="checkbox" value="verified" checked> Επαληθευμένη</label>
+              <label class="chip community"><input type="checkbox" value="community" checked> Κοινοτική</label>
+            </fieldset>
+            <label class="inline"><input id="fGeom" type="checkbox"> Μόνο με διαθέσιμη χάραξη</label>
+            <label class="inline"><input id="fView" type="checkbox"> Μόνο όσα φαίνονται στον χάρτη</label>
+          </div>
+          <div class="results-head"><small id="catCount"></small>
+            <span class="row"><button id="catImportBtn" class="text-button" type="button">Εισαγωγή καταλόγου</button><button id="catClear" class="text-button" type="button">Καθαρισμός OSM</button></span></div>
+          <input id="catFile" type="file" accept=".json,.geojson,application/json" hidden>
+          <ul id="catList" class="trail-list"></ul>
+        </section>
+
+        <section class="panel map-panel" aria-label="Χάρτης μονοπατιών της Ελλάδας">
+          <div id="map"></div>
+          <div class="map-toolbar" id="mapTools">
+            <button type="button" class="map-button area-button" id="hereBtn" title="Αναζήτηση μονοπατιών OSM στην περιοχή του χάρτη"><i data-icon="search"></i> <span>Μονοπάτια εδώ</span></button>
+          </div>
+          <label id="baseSw" class="map-style-control"></label>
+          <div id="modeBar" hidden></div>
+          <div id="detail" hidden></div>
+          <div id="legend" class="map-legend" aria-label="Υπόμνημα">
+            <span class="k-site"><b></b> AltaRoam</span><span class="k-long"><b></b> Μεγάλες διαδρομές</span><span class="k-osm"><b></b> OpenStreetMap</span><span class="selected"><b></b> Στο πλάνο</span>
+            <span class="tog"><i class="lg road"></i>Δρόμος</span><span class="tog"><i class="lg unk"></i>Άγνωστη επιφάνεια</span><span><i class="lg gap"></i>Κενό &gt;25 μ</span>
+          </div>
+        </section>
+
+        <section class="panel plan-panel" id="tab-plan" aria-labelledby="plan-heading">
+          <div class="panel-head">
+            <h2 id="plan-heading"><i data-icon="layers"></i> Το πλάνο μου</h2>
+            <span id="saveState" class="draft"></span>
+          </div>
+          <label class="sr-only" for="planName">Όνομα εκδρομής</label>
+          <input id="planName" class="plan-input" maxlength="80" placeholder="Όνομα εκδρομής">
+          <div class="plan-tools edit">
+            <button id="undoBtn" class="button subtle" type="button">Αναίρεση</button>
+            <button id="shareBtn" class="button subtle" type="button" title="Κοινοποίηση με σύνδεσμο">Κοινοποίηση</button>
+            <div class="more-wrap">
+              <button id="moreBtn" class="button subtle" type="button" aria-haspopup="true">Περισσότερα</button>
+              <div id="moreMenu" class="menu" hidden>
+                <button data-act="new" type="button">Νέο κενό πλάνο</button>
+                <button data-act="dup" type="button">Αντίγραφο αυτού του πλάνου</button>
+                <button data-act="gpxOut" type="button">Εξαγωγή GPX</button>
+                <button data-act="gpxIn" type="button">Εισαγωγή GPX</button>
+                <button data-act="share" type="button">Κοινοποίηση με σύνδεσμο</button>
+                <button data-act="clear" type="button">Άδειασμα σκελών</button>
+              </div>
+            </div>
+          </div>
+          <input id="gpxFile" type="file" accept=".gpx,application/gpx+xml" hidden multiple>
+          <p id="planNote" class="plan-note" hidden></p>
+
+          <div class="plan-scroll" id="plan-content">
+            <div id="totals" class="card"></div>
+            <div class="card">
+              <div class="row between"><h3>Υψομετρικό προφίλ</h3><span id="profInfo" class="small muted"></span></div>
+              <div id="profWrap"><canvas id="profile" height="150"></canvas></div>
+              <div id="surfBars"></div>
+            </div>
+            <div class="card edit">
+              <h3>Χωρισμός σε ημέρες</h3>
+              <div class="row wrap">
+                <label class="inline">Στόχος/ημέρα <input id="splitVal" type="number" min="1" step="0.5" value="15" inputmode="decimal"></label>
+                <select id="splitUnit" aria-label="Μονάδα"><option value="km">χλμ</option><option value="h">ώρες</option></select>
+              </div>
+              <div class="row wrap" style="margin-top:6px"><button id="splitBtn" class="button subtle" type="button">Πρόταση χωρισμού</button><button id="addDayBtn" class="button subtle" type="button">+ Ημέρα</button></div>
+              <p class="small muted">Τα σκέλη δεν κόβονται· τα μοιράζει σε ημέρες κοντά στον στόχο.</p>
+            </div>
+            <div id="days"></div>
+          </div>
+
+          <div class="plan-actions edit">
+            <div class="add-actions">
+              <button type="button" class="button subtle" data-mode="stop"><i data-icon="pin"></i> Σημείο</button>
+              <button type="button" class="button subtle" data-mode="manual"><i data-icon="pencil"></i> Τμήμα</button>
+              <button type="button" class="button subtle" data-mode="route"><i data-icon="route"></i> Χάραξη</button>
+            </div>
+            <button type="button" class="button subtle" id="tripOpen"><i data-icon="route"></i> GPX, κοινοποίηση και Trail Mode</button>
+            <button type="button" class="button primary save-button" id="saveBtn"><i data-icon="bookmark"></i> Αποθήκευση πλάνου</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ΤΑ ΠΛΑΝΑ ΜΟΥ -->
+    <section id="view-saved" class="view" hidden>
+      <div class="panel section-panel" id="tab-saved">
+        <div class="section-head">
+          <div><h2>Τα πλάνα μου</h2><p id="savedNote">Αποθηκεύονται τοπικά σε αυτόν τον browser, χωρίς λογαριασμό. Τσέκαρε δύο ή περισσότερα για σύγκριση.</p></div>
+          <button id="cmpBtn" class="button primary" type="button" disabled>Σύγκριση επιλεγμένων</button>
+        </div>
+        <ul id="savedList" class="saved-grid"></ul>
+        <div class="card offline">
+          <h3>Προβολή χωρίς σύνδεση</h3>
+          <p class="small">Το τελευταίο ίχνος που άνοιξες κρατιέται τοπικά. Αφορά <b>μόνο το ίχνος</b>· το υπόβαθρο του χάρτη χρειάζεται σύνδεση. Για χρήση με GPS στο βουνό, άνοιξε το πλάνο στο Trail Mode.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ΣΥΓΚΡΙΣΗ -->
+    <section id="view-compare" class="view" hidden>
+      <div class="panel section-panel">
+        <div class="section-head"><div><h2>Σύγκριση εκδρομών</h2><p>Διάλεξε δύο ή περισσότερα αποθηκευμένα πλάνα.</p></div></div>
+        <div id="cmpPick" class="cmp-pick"></div>
+        <div id="compare"></div>
+        <div id="cmpMap" class="compare-map" aria-label="Χάρτης σύγκρισης εκδρομών"></div>
+      </div>
+    </section>
+
+    <footer><span>AltaRoam Trip Planner · κατάλογος από το AltaRoam API</span><button type="button" class="text-button" id="dataDetails">Πηγές και υπολογισμοί</button></footer>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="dlg"><form method="dialog" id="dlgForm"><div id="dlgBody"></div><div class="row end" id="dlgBtns"></div></form></dialog>
+  <dialog id="tripDlg" aria-labelledby="tripDlgTitle">
+    <h2 id="tripDlgTitle">Εργαλεία εκδρομής</h2>
+    <div id="tripCard" hidden><p class="small muted">Το πλάνο πηγαίνει ανά ημέρα στο Trail Mode, για χρήση με GPS και χωρίς σύνδεση.</p><div id="tripToolsRoot"></div></div>
+    <div class="row end">
+      <button type="button" class="button subtle" id="tripGpx">Λήψη GPX</button>
+      <button type="button" class="button subtle" id="tripShare">Κοινοποίηση με σύνδεσμο</button>
+      <form method="dialog"><button class="button primary">Κλείσιμο</button></form>
+    </div>
+  </dialog>
+
+  @endverbatim
+<script>
+  window.ATP_VARIANT = "C";
+  window.ATP_API = @js(url('/trips/plan-v2/api'));
+  window.ATP_CSRF = @js(csrf_token());
+  window.ATP_LOCALE = @js($locale);
+  window.ATP_SHARE_BASE = @js(lroute('trips.plan', [], $locale));
+  // Signed-in member: plans are kept in the account («Τα ταξίδια μου») as well as in the browser
+  window.ATP_USER = @js(auth()->check() ? ['id' => auth()->id(), 'name' => auth()->user()->display_name] : null);
+  window.ATP_LOGIN = @js(lroute('home', ['login' => 1], $locale));
+  window.ATP_MY_TRIPS = @js(lroute('trips.index', [], $locale));
+</script>
+@verbatim
+  <script src="vendor/leaflet.min.js"></script>
+  <script defer src="route-planner/trip-data.js"></script>
+  <script defer src="route-planner/trip-tools.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
+@endverbatim
