@@ -4,7 +4,7 @@ import {
   piecesLength, fetchRelationsGeom, fetchChildRelations, reverseRegion, routeBRouter, fillElevation, parseGPX, buildGPX,
   encodeShare, decodeShare, packPlan, unpackPlan, download, safeName, wmtList, wmtSearch, wmtDetails, wmtEntry, wmtApply, joinLines, regionOf
 } from './lib.js';
-import { loadIcons } from './icons.mjs';
+import { loadIcons } from './icons.js';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];

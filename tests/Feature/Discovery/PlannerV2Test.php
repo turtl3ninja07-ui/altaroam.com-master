@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Discovery\PlannerV2Controller;
 use App\Models\PlannerSharedPlan;
 use App\Models\PlannerUserPlan;
 use App\Models\User;
@@ -44,6 +45,8 @@ it('serves the planner app with its api base, csrf token, the page language and 
         ->assertSee(trim(json_encode(url('/trips/plan-v2/api')), '"'), false)
         ->assertSee('window.ATP_CSRF', false)
         ->assertSee('window.ATP_USER = null', false)
+        ->assertSee('js/app.js?v='.PlannerV2Controller::assetVersion(), false)
+        ->assertSee('"/planner-v2/js/lib.js":"/planner-v2/js/lib.js?v=', false)
         ->assertSee(trim(json_encode(lroute('trips.plan', [], 'el')), '"'), false);
     $this->get('/trips/plan-v2/app?locale=en')->assertSee(trim(json_encode(lroute('trips.plan', [], 'en')), '"'), false);
 
