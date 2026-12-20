@@ -27,6 +27,7 @@
         <button type="button" class="tab active" data-view="planner"><i data-icon="map"></i><span>Σχεδιασμός</span></button>
         <button type="button" class="tab" data-view="saved"><i data-icon="bookmark"></i><span>Τα πλάνα μου</span></button>
         <button type="button" class="tab" data-view="compare"><i data-icon="compare"></i><span>Σύγκριση</span></button>
+        <button type="button" class="tab help-tab" data-view="help" title="Οδηγός χρήσης"><i data-icon="help"></i><span>Βοήθεια</span></button>
       </nav>
       <div class="top-actions">
         <button type="button" id="importGpxBtn" class="button subtle new-plan edit" aria-label="Εισαγωγή GPX"><i data-icon="upload"></i><span>Εισαγωγή GPX</span></button>
@@ -57,7 +58,7 @@
 
         <section class="panel library-panel" id="tab-catalog" aria-labelledby="trails-heading">
           <div class="panel-head">
-            <h2 id="trails-heading"><i data-icon="route"></i> Μονοπάτια</h2>
+            <h2 id="trails-heading"><i data-icon="route"></i> Μονοπάτια <a class="help-q" data-help="s4" title="Βοήθεια" aria-label="Βοήθεια: πώς βρίσκεις μονοπάτι">?</a></h2>
             <button class="icon-button" id="toggleFilters" type="button" aria-label="Φίλτρα" aria-expanded="false"><i data-icon="filter"></i></button>
           </div>
           <div class="search-wrap"><i data-icon="search"></i><input id="q" type="search" placeholder="Αναζήτηση μονοπατιού" aria-label="Αναζήτηση μονοπατιού" autocomplete="off"></div>
@@ -97,7 +98,7 @@
 
         <section class="panel plan-panel" id="tab-plan" aria-labelledby="plan-heading">
           <div class="panel-head">
-            <h2 id="plan-heading"><i data-icon="layers"></i> Το πλάνο μου</h2>
+            <h2 id="plan-heading"><i data-icon="layers"></i> Το πλάνο μου <a class="help-q" data-help="s7" title="Βοήθεια" aria-label="Βοήθεια: το πλάνο σου">?</a></h2>
             <span id="saveState" class="draft"></span>
           </div>
           <label class="sr-only" for="planName">Όνομα εκδρομής</label>
@@ -128,7 +129,7 @@
               <div id="surfBars"></div>
             </div>
             <div class="card edit">
-              <h3>Χωρισμός σε ημέρες</h3>
+              <h3>Χωρισμός σε ημέρες <a class="help-q" data-help="split" title="Βοήθεια" aria-label="Βοήθεια: χωρισμός σε ημέρες">?</a></h3>
               <div class="row wrap">
                 <label class="inline">Στόχος <input id="splitVal" type="number" min="1" step="0.5" value="15" inputmode="decimal"></label>
                 <select id="splitUnit" aria-label="Μονάδα"><option value="km">χλμ την ημέρα</option><option value="h">ώρες την ημέρα</option><option value="days">ημέρες συνολικά</option></select>
@@ -157,7 +158,7 @@
     <section id="view-saved" class="view" hidden>
       <div class="panel section-panel" id="tab-saved">
         <div class="section-head">
-          <div><h2>Τα πλάνα μου</h2><p id="savedNote">Αποθηκεύονται τοπικά σε αυτόν τον browser, χωρίς λογαριασμό. Τσέκαρε δύο ή περισσότερα για σύγκριση.</p></div>
+          <div><h2>Τα πλάνα μου <a class="help-q" data-help="s12" title="Βοήθεια" aria-label="Βοήθεια: αποθήκευση και πλάνα">?</a></h2><p id="savedNote">Αποθηκεύονται τοπικά σε αυτόν τον browser, χωρίς λογαριασμό. Τσέκαρε δύο ή περισσότερα για σύγκριση.</p></div>
           <button id="cmpBtn" class="button primary" type="button" disabled>Σύγκριση επιλεγμένων</button>
         </div>
         <ul id="savedList" class="saved-grid"></ul>
@@ -171,10 +172,21 @@
     <!-- ΣΥΓΚΡΙΣΗ -->
     <section id="view-compare" class="view" hidden>
       <div class="panel section-panel">
-        <div class="section-head"><div><h2>Σύγκριση εκδρομών</h2><p>Διάλεξε δύο ή περισσότερα αποθηκευμένα πλάνα.</p></div></div>
+        <div class="section-head"><div><h2>Σύγκριση εκδρομών <a class="help-q" data-help="s13" title="Βοήθεια" aria-label="Βοήθεια: σύγκριση πλάνων">?</a></h2><p>Διάλεξε δύο ή περισσότερα αποθηκευμένα πλάνα.</p></div></div>
         <div id="cmpPick" class="cmp-pick"></div>
         <div id="compare"></div>
         <div id="cmpMap" class="compare-map" aria-label="Χάρτης σύγκρισης εκδρομών"></div>
+      </div>
+    </section>
+
+    <!-- ΒΟΗΘΕΙΑ: ο οδηγός χρήσης (ίδιο κείμενο με το PDF), φορτώνεται την πρώτη φορά -->
+    <section id="view-help" class="view" hidden>
+      <div class="panel section-panel help-panel">
+        <div class="section-head help-head">
+          <div><h2><i data-icon="help"></i> Οδηγός χρήσης</h2><p>Πώς δουλεύει ο σχεδιαστής, βήμα-βήμα. Τα <span class="help-q" aria-hidden="true">?</span> δίπλα στους τίτλους του σχεδιαστή σε φέρνουν εδώ, στη σωστή ενότητα.</p></div>
+          <div class="row wrap"><button type="button" class="button subtle" id="helpTop">Περιεχόμενα</button><a class="button primary" id="helpPdf" download><i data-icon="upload" class="flip"></i> Λήψη PDF</a></div>
+        </div>
+        <div id="helpBody" class="guide"><p class="muted">Φόρτωση οδηγού…</p></div>
       </div>
     </section>
 
@@ -184,7 +196,7 @@
   <div id="toast" role="status" aria-live="polite"></div>
   <dialog id="dlg"><form method="dialog" id="dlgForm"><div id="dlgBody"></div><div class="row end" id="dlgBtns"></div></form></dialog>
   <dialog id="tripDlg" aria-labelledby="tripDlgTitle">
-    <h2 id="tripDlgTitle">Εργαλεία εκδρομής</h2>
+    <h2 id="tripDlgTitle">Εργαλεία εκδρομής <a class="help-q" data-help="s15" title="Βοήθεια" aria-label="Βοήθεια: Trail Mode">?</a></h2>
     <div id="tripCard" hidden><p class="small muted">Το πλάνο πηγαίνει ανά ημέρα στο Trail Mode, για χρήση με GPS και χωρίς σύνδεση.</p><div id="tripToolsRoot"></div></div>
     <div class="row end">
       <button type="button" class="button subtle" id="tripGpx">Λήψη GPX</button>
@@ -204,6 +216,8 @@
   window.ATP_USER = @js(auth()->check() ? ['id' => auth()->id(), 'name' => auth()->user()->display_name] : null);
   window.ATP_LOGIN = @js(lroute('home', ['login' => 1], $locale));
   window.ATP_MY_TRIPS = @js(lroute('trips.index', [], $locale));
+  window.ATP_HELP = @js(lroute('trips.plan_help', [], $locale));
+  window.ATP_HELP_PDF = @js($helpPdf);
 </script>
 {{-- The modules import ./lib.js and ./icons.js: the import map gives them the same ?v= --}}
 <script type="importmap">{!! json_encode(['imports' => [

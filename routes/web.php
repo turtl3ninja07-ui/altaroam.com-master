@@ -85,6 +85,8 @@ foreach ($paths as $locale => $p) {
             Route::get('nearby/data.json', [NearbyController::class, 'data'])->middleware('throttle:60,1')->name('nearby.data');
             // Trip planner (framed app and its JSON below, same URL for both locales); ?trip= opens a v1 trip in the v1 editor
             Route::get('trips/plan', [PlannerV2Controller::class, 'page'])->name('trips.plan');
+            // Its user guide (Greek), opened from the planner's «Βοήθεια» tab and «?» links
+            Route::get('trips/plan/help', [PlannerV2Controller::class, 'help'])->name('trips.plan_help');
             // Its address while it ran next to v1: shared links keep working
             Route::get('trips/plan-v2', [PlannerV2Controller::class, 'moved'])->name('trips.plan_v2');
             Route::get('trips/search.json', [TripController::class, 'search'])->middleware('throttle:120,1')->name('trips.search');

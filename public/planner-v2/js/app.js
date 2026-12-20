@@ -267,7 +267,7 @@ function renderDays(st) {
           <select data-a="day" data-d="${di}" data-i="${ii}" aria-label="Μεταφορά σε ημέρα">${dayOpts(di)}</select>
           <button class="ibtn" data-a="ren" data-d="${di}" data-i="${ii}" title="Μετονομασία">✎</button>
           <button class="ibtn" data-a="del" data-d="${di}" data-i="${ii}" title="Αφαίρεση σκέλους" aria-label="Αφαίρεση σκέλους">✕</button></div>
-      </div>` + gapAfter(leg.id).map(g => `<div class="gaprow">Κενό ${fmtKm(g.d)} ως το επόμενο σκέλος · εκτός υπολογισμών <span class="row edit"><button class="btn sm" data-a="gap" data-c="line" data-from="${g.from}">Ευθεία</button><button class="btn sm acc" data-a="gap" data-c="route" data-from="${g.from}">Μέσω δικτύου</button></span></div>`).join('');
+      </div>` + gapAfter(leg.id).map(g => `<div class="gaprow">Κενό ${fmtKm(g.d)} ως το επόμενο σκέλος · εκτός υπολογισμών${helpQ('s9', 'κενά ανάμεσα στα σκέλη')} <span class="row edit"><button class="btn sm" data-a="gap" data-c="line" data-from="${g.from}">Ευθεία</button><button class="btn sm acc" data-a="gap" data-c="route" data-from="${g.from}">Μέσω δικτύου</button></span></div>`).join('');
     }).join('');
     return `<div class="day"><div class="dayh"><span class="dot" style="background:${DAYC[di % DAYC.length]}"></span>
       <input value="${esc(d.name)}" placeholder="Ημέρα ${di + 1}" data-a="dname" data-d="${di}" aria-label="Όνομα ημέρας ${di + 1}" ${S.view ? 'readonly' : ''}>
@@ -483,6 +483,35 @@ async function addEntry(en, { reverse = false, stages = false } = {}) {
 }
 
 // ================= κατάλογος =================
+// Οδηγός χρήσης: σελίδα του site, σε νέα καρτέλα, στην ενότητα που ταιριάζει
+const helpUrl = a => (window.ATP_HELP || '') + (a ? '#' + a : '');
+const helpQ = (a, label) => window.ATP_HELP ? ` <a class="help-q" data-help="${esc(a)}" href="${esc(helpUrl(a))}" title="Βοήθεια" aria-label="Βοήθεια: ${esc(label)}">?</a>` : '';
+// Η προβολή «Βοήθεια»: ο οδηγός φορτώνεται μία φορά από το site και δείχνεται μέσα στον σχεδιαστή
+let helpLoad = null;
+function loadHelp() {
+  helpLoad ||= fetch(helpUrl('') + '?fragment=1', { headers: { Accept: 'text/html' } })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(html => { $('#helpBody').innerHTML = html; })
+    .catch(() => { helpLoad = null; $('#helpBody').innerHTML = '<p class="warn">Ο οδηγός δεν φορτώθηκε. Έλεγξε τη σύνδεση και ξαναπάτα «Βοήθεια».</p>'; });
+  return helpLoad;
+}
+async function openHelp(anchor) {
+  if ($('#view-help').hidden) showView('help');
+  await loadHelp();
+  $$('#helpBody .hl').forEach(x => x.classList.remove('hl'));
+  const el = anchor ? document.getElementById(anchor) : null;
+  // κύλιση μόνο μέσα στον σχεδιαστή (όχι και της σελίδας του site γύρω του), κάτω από την κεφαλίδα του οδηγού
+  const top = el && $('#helpBody').contains(el) ? el : $('#view-help');
+  if (top !== $('#view-help')) top.classList.add('hl');
+  const head = top === $('#view-help') ? 0 : $('.help-head').offsetHeight + 10;
+  scrollTo({ top: Math.max(0, top.getBoundingClientRect().top + scrollY - head) });
+}
+// «?» του σχεδιαστή και σύνδεσμοι μέσα στον οδηγό: μένουν στη σελίδα (όχι νέα καρτέλα, όχι αλλαγή του # του πλάνου)
+document.addEventListener('click', e => {
+  const q = e.target.closest('a.help-q, #helpBody a[href^="#"]'); if (!q) return;
+  e.preventDefault();
+  openHelp(q.classList.contains('help-q') ? q.dataset.help || '' : q.getAttribute('href').slice(1));
+});
 const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return null; } };
 const API = window.ATP_API || '/api/v1';
 async function apiGet(path) {
@@ -785,7 +814,7 @@ async function showDetail(id, zoom) {
     const geom = en.geomState === 'none' ? `<p class="warn"><b>Δεν υπάρχει διαθέσιμη χάραξη</b> γι' αυτή τη διαδρομή. Μπορείς να τη σχεδιάσεις μόνος σου με «Χάραξη» ή «Δικό μου σκέλος».</p>` : '';
     const isMulti = en.type === 'multi' || en.geomState === 'children' || !!en.siteStages;
     const stagesHtml = en.siteStages ? `<p class="small" style="margin:.4rem 0 .2rem"><b>${en.siteStages.length} σκέλη</b> από το GPX της διαδρομής:</p><ol class="small" style="margin:0 0 .6rem 1.1rem;padding:0">${en.siteStages.map((st, i) => `<li>${esc(st.name || 'Σκέλος ' + (i + 1))}${st.km != null ? ' · ' + fmtKm(st.km * 1000) : ''}</li>`).join('')}</ol>` : '';
-    box.innerHTML = `<button class="ibtn x" aria-label="Κλείσιμο">✕</button><h3>${esc(en.name)}</h3>
+    box.innerHTML = `<button class="ibtn x" aria-label="Κλείσιμο">✕</button><h3>${esc(en.name)}${helpQ(en.siteStages ? 'site-stages' : 's5', 'η καρτέλα μονοπατιού')}</h3>
       <div class="meta">${kindBadge(en)}<span class="badge b-${en.status}">${STATUS[en.status]}</span>${geomLabel(en)}</div>
       ${long ? `<div class="long-note">Σκέλος της μεγάλης διαδρομής <b>${esc(long.name)}</b>. <button class="btn ghost" data-d="long" type="button">Όλη η διαδρομή</button></div>` : ''}
       ${geom}
@@ -823,7 +852,7 @@ async function showDetail(id, zoom) {
 // Μεγάλη διαδρομή (λίστα του site): τα σκέλη της από το OSM, με τη σειρά τους
 function paintLong(box, en) {
   const kids = [...S.cat.values()].filter(e => e.longSlug === en.longSlug && !e.longNet);
-  box.innerHTML = `<button class="ibtn x" aria-label="Κλείσιμο">✕</button><h3>${esc(en.name)}</h3>
+  box.innerHTML = `<button class="ibtn x" aria-label="Κλείσιμο">✕</button><h3>${esc(en.name)}${helpQ('s6', 'μεγάλες διαδρομές')}</h3>
     <div class="meta">${kindBadge(en)}${geomLabel(en)}</div>
     ${en.stagesWithLines ? '' : `<p class="warn"><b>Δεν υπάρχει χάραξη αυτής της διαδρομής στο OpenStreetMap.</b> Δεν σχεδιάζουμε τίποτα που δεν υπάρχει· δες τη διαδρομή στον ιστότοπο του φορέα ή σχεδίασέ τη με «Χάραξη».</p>`}
     <dl class="kv">
@@ -1071,7 +1100,7 @@ function paintMode() {
       L.circleMarker([pl.lat, pl.lon], { pane: 'mode', radius: 7, color: '#fff', weight: 2, fillColor: '#FF6B00', fillOpacity: 1, bubblingMouseEvents: false })
         .bindTooltip(esc(pl.name)).on('click', () => cutLegHere(m.legId, pl.at, pl.name)).addTo(modeLayer);
     }
-    bar.innerHTML = `<p><b>Κόψιμο σκέλους «${esc(x.it.leg.name)}»:</b> πάτα στον χάρτη πάνω στο σκέλος το σημείο όπου θα κοπεί στα δύο${places.length ? ', ή μία από τις πορτοκαλί κουκκίδες (χωριά και σημεία του GPX)' : ''}.</p><div class="row"><button class="btn sm ghost" data-m="cancel">Άκυρο</button></div>`;
+    bar.innerHTML = `<p><b>Κόψιμο σκέλους «${esc(x.it.leg.name)}»${helpQ('cut', 'κόψιμο σκέλους')}:</b> πάτα στον χάρτη πάνω στο σκέλος το σημείο όπου θα κοπεί στα δύο${places.length ? ', ή μία από τις πορτοκαλί κουκκίδες (χωριά και σημεία του GPX)' : ''}.</p><div class="row"><button class="btn sm ghost" data-m="cancel">Άκυρο</button></div>`;
     return;
   }
   const label = i => i === 0 ? 'Αφετηρία' : i === m.pts.length - 1 ? 'Τερματισμός' : `Ενδιάμεσο ${i}`;
@@ -1091,7 +1120,7 @@ function paintMode() {
     res = `<div class="meta" style="margin-bottom:8px">${statLine(s)}</div>`;
   }
   if (m.error) res = `<p class="small warn">${esc(m.error)}</p>`;
-  bar.innerHTML = `<p><b>${m.type === 'route' ? 'Χάραξη στην περιοχή' : 'Δικό μου σκέλος'}:</b> ${m.type === 'route' ? 'πάτα στον χάρτη αφετηρία, ενδιάμεσα και τερματισμό. Η χάραξη ακολουθεί το καταγεγραμμένο δίκτυο OSM (BRouter).' : 'πάτα σημεία· ενώνονται με ευθείες.'} Σύρε σημείο για μετακίνηση, πάτα το για αφαίρεση.</p>
+  bar.innerHTML = `<p><b>${m.type === 'route' ? 'Χάραξη στην περιοχή' : 'Δικό μου σκέλος'}${helpQ('s10', 'χάραξη και τμήμα')}:</b> ${m.type === 'route' ? 'πάτα στον χάρτη αφετηρία, ενδιάμεσα και τερματισμό. Η χάραξη ακολουθεί το καταγεγραμμένο δίκτυο OSM (BRouter).' : 'πάτα σημεία· ενώνονται με ευθείες.'} Σύρε σημείο για μετακίνηση, πάτα το για αφαίρεση.</p>
     ${m.pts.length ? `<ol>${m.pts.map((p, i) => `<li>${label(i)}${i === 0 && m.fromEnd ? ' (τέλος πλάνου)' : ''}</li>`).join('')}</ol>` : ''}
     ${res}
     <div class="row wrap">
@@ -1555,6 +1584,7 @@ function showView(v) {
   if (v === 'planner') setTimeout(() => { map.invalidateSize(); drawCatalogMap(); drawProfile(); }, 50);
   if (v === 'saved') renderSaved();
   if (v === 'compare') renderComparePick();
+  if (v === 'help') loadHelp();
 }
 function setMobile(m) {
   $('#workbench').dataset.mobileView = m;
@@ -1663,6 +1693,10 @@ async function importTransfer() {
 // ================= εκκίνηση =================
 async function boot() {
   loadIcons();
+  $$('[data-help]').forEach(a => { if (window.ATP_HELP) a.href = helpUrl(a.dataset.help); else a.hidden = true; });
+  if (!window.ATP_HELP) $('#tabs [data-view=help]').hidden = true;
+  if (window.ATP_HELP_PDF) $('#helpPdf').href = window.ATP_HELP_PDF; else $('#helpPdf').hidden = true;
+  $('#helpTop').addEventListener('click', () => openHelp('toc'));
   loadCatalog();
   await loadBundled();
   await syncAccount();

@@ -11,6 +11,7 @@ use App\Support\Discovery\PlannerOsmCatalog;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 
@@ -44,10 +45,44 @@ class PlannerV2Controller extends Controller
         return redirect()->to(lroute('trips.plan').($query ? '?'.$query : ''), 301);
     }
 
+    /**
+     * The planner's user guide: one HTML source (resources/planner-help/odigos.html)
+     * that is also printed to the downloadable PDF. Its pictures and the PDF are in
+     * public/planner-v2/help and carry ?v= (hosts cache static files for a year).
+     * ?fragment=1 gives only the guide's content, which the planner shows in its
+     * «Βοήθεια» view with the site's styles.
+     */
+    public function help(Request $request): Response
+    {
+        $html = (string) file_get_contents(resource_path('planner-help/odigos.html'));
+        $html = preg_replace_callback('/src="shots\/([A-Za-z0-9._-]+)"/', fn (array $m) => 'src="'.self::helpAsset('shots/'.$m[1]).'"', $html);
+        $html = strtr($html, [
+            '{{PLANNER}}' => lroute('trips.plan'),
+            '{{PDF}}' => self::helpAsset(self::HELP_PDF),
+        ]);
+
+        if ($request->boolean('fragment')) {
+            preg_match('/<body[^>]*>(.*)<\/body>/s', $html, $body);
+            $html = preg_replace('/<nav class="webbar".*?<\/nav>/s', '', $body[1] ?? '');
+        }
+
+        return response($html)->header('Content-Type', 'text/html; charset=UTF-8')->header('Cache-Control', 'public, max-age=600');
+    }
+
+    public const HELP_PDF = 'AltaRoam-Sxediase-Taxidi-Odigos.pdf';
+
+    /** A file of public/planner-v2/help with ?v= its modification time. */
+    public static function helpAsset(string $file): string
+    {
+        $path = public_path('planner-v2/help/'.$file);
+
+        return '/planner-v2/help/'.$file.'?v='.(is_file($path) ? filemtime($path) : 0);
+    }
+
     /** The planner app document, framed by page(); ?locale= is the framing page's language (for its links). */
     public function app(Request $request): View
     {
-        return view('trips.plan-v2-app', ['locale' => self::locale($request->query('locale')), 'v' => self::assetVersion()]);
+        return view('trips.plan-v2-app', ['locale' => self::locale($request->query('locale')), 'v' => self::assetVersion(), 'helpPdf' => self::helpAsset(self::HELP_PDF)]);
     }
 
     /** Changes whenever one of the app's own scripts or styles changes, so a browser holding a year-cached copy fetches it again. */
