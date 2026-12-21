@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Discovery;
 
 use App\Http\Controllers\Controller;
 use App\Models\PlannerLongTrail;
+use App\Models\PlannerOsmPoi;
 use App\Models\PlannerSharedPlan;
 use App\Models\PlannerUserPlan;
 use App\Support\Discovery\PlannerCatalog;
@@ -143,6 +144,25 @@ class PlannerV2Controller extends Controller
             && ($bbox[2] - $bbox[0]) <= 3 && ($bbox[3] - $bbox[1]) <= 4, 422, 'bbox: south,west,north,east (at most 3° × 4°)');
 
         return response()->json(['data' => (object) PlannerOsmCatalog::lines($bbox)])->header('Cache-Control', 'public, max-age=600');
+    }
+
+    /**
+     * Water points and places of interest (OpenStreetMap) in a box: ?bbox=south,west,north,east, at
+     * most 2° × 2°. Each as [id, kind, sub, lat, lng, name, ele, seasonal]; the planner keeps the ones
+     * next to the legs of a plan. From the site's own table, so visitors never query OpenStreetMap.
+     */
+    public function osmPois(Request $request): JsonResponse
+    {
+        $bbox = array_map('floatval', explode(',', (string) $request->query('bbox')));
+        abort_unless(count($bbox) === 4 && $bbox[0] < $bbox[2] && $bbox[1] < $bbox[3]
+            && ($bbox[2] - $bbox[0]) <= 2 && ($bbox[3] - $bbox[1]) <= 2, 422, 'bbox: south,west,north,east (at most 2° × 2°)');
+        $data = Cache::remember('planner-v2-pois:'.implode(',', $bbox), now()->addHour(), fn () => PlannerOsmPoi::query()
+            ->whereBetween('lat', [$bbox[0], $bbox[2]])->whereBetween('lng', [$bbox[1], $bbox[3]])
+            ->limit(6000)->get()
+            ->map(fn (PlannerOsmPoi $p) => [$p->osm_type.$p->osm_id, $p->kind, $p->sub, $p->lat, $p->lng, $p->name ?: $p->name_en, $p->ele, $p->seasonal ? 1 : 0])
+            ->all());
+
+        return response()->json(['data' => $data])->header('Cache-Control', 'public, max-age=3600');
     }
 
     /** One OSM route with its lines. */

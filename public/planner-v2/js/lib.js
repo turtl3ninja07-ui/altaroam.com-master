@@ -4,6 +4,8 @@ export const GAP_M = 25;
 export const uid = (p = 'id') => p + '_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const clone = o => JSON.parse(JSON.stringify(o));
+// μόνο σύνδεσμοι http(s): μπλοκάρει javascript:, data: κ.λπ. (π.χ. από ετικέτες OSM ή εισαγόμενους καταλόγους)
+export const safeUrl = u => { const s = String(u ?? '').trim(); return /^https?:\/\//i.test(s) ? s : null; };
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 export function hav(a, b) {
@@ -526,7 +528,6 @@ function decPoly(s) {
   while (i < s.length) { la += d(); ln += d(); el += d(); out.push([la / 1e5, ln / 1e5, el === -99999 ? null : el]); }
   return out;
 }
-const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 async function streamBytes(stream) { return new Uint8Array(await new Response(stream).arrayBuffer()); }
 export async function encodeShare(plan) {
@@ -545,7 +546,6 @@ export async function decodeShare(str) {
     days: lite.d.map(d => ({ id: uid('day'), name: d.n, items: d.i.map(it => it.s ? { type: 'stop', id: uid('stop'), name: it.s[0], kind: it.s[1], lat: it.s[2], lon: it.s[3] } : { type: 'leg', leg: makeLeg(it.l[1], it.l[0], it.l[2].map(([e, t]) => { const p = decPoly(e); const tt = t ? t.split('|') : []; return { p, t: p.slice(1).map((_, i) => tt[i] || ';') }; })) }) }))
   };
 }
-void b64u;
 // Πλάνο λογαριασμού: όλο το πλάνο χωρίς απώλειες (σε αντίθεση με την κοινοποίηση), συμπιεσμένο
 export async function packPlan(plan) {
   const comp = await streamBytes(new Blob([new TextEncoder().encode(JSON.stringify(plan))]).stream().pipeThrough(new CompressionStream('deflate-raw')));

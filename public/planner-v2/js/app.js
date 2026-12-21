@@ -2,7 +2,7 @@ import {
   GAP_M, uid, esc, clone, hav, fmtKm, fmtM, fmtH, fmtPct, fmtDate, UNKNOWN, wayClass, surfClass, parseT, WAYCLASS_LABEL, SURF_LABEL,
   makeLeg, densify, legEnds, reverseLeg, internalGaps, joinPieces, legStats, sumStats, overpass, osmEntry, stitchWays, relationWays,
   piecesLength, fetchRelationsGeom, fetchChildRelations, reverseRegion, routeBRouter, fillElevation, parseGPX, buildGPX,
-  encodeShare, decodeShare, packPlan, unpackPlan, download, safeName, wmtList, wmtSearch, wmtDetails, wmtEntry, wmtApply, joinLines, regionOf
+  encodeShare, decodeShare, packPlan, unpackPlan, download, safeName, safeUrl, wmtList, wmtSearch, wmtDetails, wmtEntry, wmtApply, joinLines, regionOf
 } from './lib.js';
 import { loadIcons } from './icons.js';
 
@@ -176,7 +176,9 @@ function gapPopup(g) {
 function render(opts = {}) {
   planLayer.clearLayers();
   drawPlan(S.plan, planLayer, x => DAYC[x.di % DAYC.length]);
+  drawPois();
   renderPlanPanel();
+  ensurePois();
   renderSaved();
   drawCatalogMap();
   if (opts.fit) fitPlan();
@@ -257,7 +259,7 @@ function renderDays(st) {
       }
       const leg = it.leg, s = legStats(leg);
       const ig = gapIn(leg.id);
-      const src = leg.sourceUrl ? `<a href="${esc(leg.sourceUrl)}" target="_blank" rel="noopener">${esc(leg.source || 'Πηγή')}</a>` : esc(leg.source || KIND[leg.kind] || '');
+      const src = safeUrl(leg.sourceUrl) ? `<a href="${esc(safeUrl(leg.sourceUrl))}" target="_blank" rel="noopener">${esc(leg.source || 'Πηγή')}</a>` : esc(leg.source || KIND[leg.kind] || '');
       return `<div class="leg ${S.sel === leg.id ? 'sel' : ''}" data-leg="${leg.id}">
         <div class="nm" data-a="sel" data-id="${leg.id}"><span style="color:${DAYC[di % DAYC.length]}">●</span>${esc(leg.name)} <small>${KIND[leg.kind] || ''}${leg.reversed ? ' · αντίστροφα' : ''}</small></div>
         <div class="meta">${statLine(s)}</div>
@@ -272,7 +274,7 @@ function renderDays(st) {
     return `<div class="day"><div class="dayh"><span class="dot" style="background:${DAYC[di % DAYC.length]}"></span>
       <input value="${esc(d.name)}" placeholder="Ημέρα ${di + 1}" data-a="dname" data-d="${di}" aria-label="Όνομα ημέρας ${di + 1}" ${S.view ? 'readonly' : ''}>
       <span class="small muted">Ημ. ${di + 1}</span>${p.days.length > 1 ? `<button class="ibtn edit" data-a="dday" data-d="${di}" title="Κατάργηση ημέρας (τα σκέλη πάνε στη διπλανή)" aria-label="Κατάργηση ημέρας">✕</button>` : ''}</div>
-      ${legs.length ? `<div class="daysum">${statLine(ds)}</div>` : ''}
+      ${legs.length ? `<div class="daysum">${statLine(ds)}</div>${dayPoiHtml(d)}` : ''}
       ${items || `<div class="empty">Κενή ημέρα. Πρόσθεσε μονοπάτι από τον κατάλογο, χάραξε ή μετέφερε σκέλος εδώ.</div>`}</div>`;
   }).join('');
   $('#days').innerHTML = html;
@@ -397,6 +399,7 @@ let eleBusy = false; const eleQueue = new Set();
 async function ensureEle(ids) {
   ids.forEach(i => eleQueue.add(i));
   if (eleBusy) return; eleBusy = true;
+  let failed = false;
   try {
     while (eleQueue.size) {
       const id = eleQueue.values().next().value; eleQueue.delete(id);
@@ -407,16 +410,16 @@ async function ensureEle(ids) {
       const ok = await fillElevation(work, m => toast(`${leg.name}: ${m}`, 0));
       const y = findLeg(id);
       if (y) { y.it.leg.pieces = work.pieces; y.it.leg.eleSource = work.eleSource; saveDraft(); render(); }
-      if (!ok) toast('Τα υψόμετρα δεν ήταν διαθέσιμα για όλο το σκέλος· εμφανίζονται ως «Άγνωστο».');
+      if (!ok) failed = true;
     }
-    toast('Τα υψομετρικά ενημερώθηκαν', 1800);
+    toast(failed ? 'Τα υψόμετρα δεν ήταν διαθέσιμα για όλα τα σκέλη· όπου λείπουν εμφανίζονται ως «Άγνωστο».' : 'Τα υψομετρικά ενημερώθηκαν', failed ? 6000 : 1800);
   } finally { eleBusy = false; }
 }
 
 // ================= προσθήκη σκελών =================
 function targetDay() { return S.plan.days.length - 1; }
-function addLegs(legs, { dayEach = false, day = targetDay() } = {}) {
-  pushUndo();
+function addLegs(legs, { dayEach = false, day = targetDay(), undo = true } = {}) {
+  if (undo) pushUndo();
   if (dayEach) {
     const d = S.plan.days;
     if (d.length === 1 && !d[0].items.length) d.pop();
@@ -454,7 +457,7 @@ async function legsFromEntry0(en, { stages = false } = {}) {
         return makeLeg('trail', k.tags?.name || k.tags?.ref || `Σκέλος ${k.id}`, pieces, { ...base, source: `OSM σχέση ${k.id}`, sourceUrl: `https://www.openstreetmap.org/relation/${k.id}`, operator: k.tags?.operator || en.operator, declared: { asc: k.tags?.ascent, desc: k.tags?.descent } });
       }).filter(l => l.pieces.length);
       toast('', 1);
-      return stages ? legs : legs;
+      return legs;
     }
     const { rels, tags } = await fetchRelationsGeom([en.osmId], status);
     const r = rels[en.osmId]; toast('', 1);
@@ -825,9 +828,9 @@ async function showDetail(id, zoom) {
         <dt>Περιοχή</dt><dd>${esc(en.region || UNKNOWN)}${en.regionApprox ? ' (κατά προσέγγιση, από το κέντρο αναζήτησης)' : ''}</dd>
         ${en.from || en.to ? `<dt>Από / προς</dt><dd>${esc(en.from || '—')} → ${esc(en.to || '—')}</dd>` : ''}
         ${en.declaredAscent ? `<dt>Δηλωμένα υψομετρικά</dt><dd>↑ ${esc(en.declaredAscent)} μ · ↓ ${esc(en.declaredDescent ?? '?')} μ (${en.eleNote ? 'πηγή: ' + esc(en.eleNote) : 'ετικέτες OSM'})</dd>` : ''}
-        <dt>${en.managed ? 'Φορέας' : 'Διαχειριστής'}</dt><dd>${en.managed && en.website ? `<a href="${esc(en.website)}" target="_blank" rel="noopener">${esc(en.operator || en.website)}</a> <span class="muted">(φορέας διαχείρισης στο AltaRoam)</span>` : en.operator ? esc(en.operator) + (en.source === 'OpenStreetMap' ? ' <span class="muted">(δηλωμένος στο OSM — δεν σημαίνει επίσημη πιστοποίηση ή επιβεβαιωμένη συντήρηση)</span>' : '') : UNKNOWN}</dd>
+        <dt>${en.managed ? 'Φορέας' : 'Διαχειριστής'}</dt><dd>${en.managed && safeUrl(en.website) ? `<a href="${esc(safeUrl(en.website))}" target="_blank" rel="noopener">${esc(en.operator || en.website)}</a> <span class="muted">(φορέας διαχείρισης στο AltaRoam)</span>` : en.operator ? esc(en.operator) + (en.source === 'OpenStreetMap' ? ' <span class="muted">(δηλωμένος στο OSM — δεν σημαίνει επίσημη πιστοποίηση ή επιβεβαιωμένη συντήρηση)</span>' : '') : UNKNOWN}</dd>
         ${en.network ? `<dt>Δίκτυο</dt><dd>${esc({ iwn: 'Διεθνές', nwn: 'Εθνικό', rwn: 'Περιφερειακό', lwn: 'Τοπικό' }[en.network] || en.network)}</dd>` : ''}
-        <dt>Πηγή</dt><dd>${en.sourceUrl ? `<a href="${esc(en.sourceUrl)}" target="_blank" rel="noopener">${esc(en.source)}</a>` : esc(en.source)}${en.website ? ` · <a href="${esc(en.website)}" target="_blank" rel="noopener">ιστότοπος</a>` : ''}</dd>
+        <dt>Πηγή</dt><dd>${safeUrl(en.sourceUrl) ? `<a href="${esc(safeUrl(en.sourceUrl))}" target="_blank" rel="noopener">${esc(en.source)}</a>` : esc(en.source)}${safeUrl(en.website) ? ` · <a href="${esc(safeUrl(en.website))}" target="_blank" rel="noopener">ιστότοπος</a>` : ''}</dd>
         ${en.nameAlt ? `<dt>Λοιπά</dt><dd>${esc(en.nameAlt)}</dd>` : ''}
       </dl>
       ${stagesHtml}
@@ -859,7 +862,7 @@ function paintLong(box, en) {
       <dt>Σκέλη στο OSM</dt><dd>${en.stagesWithLines || 0}${en.stages > en.stagesWithLines ? ` (και ${en.stages - en.stagesWithLines} χωρίς γραμμή)` : ''}</dd>
       <dt>Μήκος</dt><dd>${en.lengthKm ? fmtKm(en.lengthKm * 1000) + ' (άθροισμα σκελών OSM)' : UNKNOWN}</dd>
       <dt>Φορέας</dt><dd>${esc(en.operator || UNKNOWN)}</dd>
-      ${en.website ? `<dt>Ιστότοπος</dt><dd><a href="${esc(en.website)}" target="_blank" rel="noopener">${esc(en.website.replace(/^https?:\/\//, ''))}</a></dd>` : ''}
+      ${safeUrl(en.website) ? `<dt>Ιστότοπος</dt><dd><a href="${esc(safeUrl(en.website))}" target="_blank" rel="noopener">${esc(en.website.replace(/^https?:\/\//, ''))}</a></dd>` : ''}
       <dt>Πηγή χάραξης</dt><dd>OpenStreetMap (κοινοτικά δεδομένα — όχι επίσημη πιστοποίηση)</dd>
     </dl>
     ${kids.length ? `<ol class="small" style="margin:.3rem 0 .6rem 1.1rem;padding:0">${kids.slice(0, 40).map(k => `<li><a href="#" data-kid="${esc(k.id)}">${esc(k.name)}</a>${k.lengthKm ? ' · ' + fmtKm(k.lengthKm * 1000) : ''}</li>`).join('')}</ol>` : ''}
@@ -1206,6 +1209,131 @@ async function connectGap(g, how) {
   toast('Το κενό συνδέθηκε');
 }
 
+// ================= νερό και σημεία κατά μήκος του πλάνου =================
+// Από τον πίνακα του site με τα σημεία του OpenStreetMap (ποτέ απευθείας από το OpenStreetMap):
+// μετράνε μόνο όσα είναι έως POI_NEAR μ. από το ίχνος· προειδοποίηση όταν το νερό λείπει πάνω από WATER_GAP μ.
+const POI_NEAR = 150, WATER_GAP = 8000, POI_ZOOM = 11, POI_TILE = 0.5;
+const POI_SUB = { drinking_water: 'Βρύση πόσιμου νερού', spring: 'Πηγή', water_tap: 'Βρύση', alpine_hut: 'Ορειβατικό καταφύγιο', wilderness_hut: 'Καταφύγιο ανάγκης' };
+const POI_KIND = { water: 'Νερό', viewpoint: 'Θέα', hut: 'Καταφύγιο', peak: 'Κορυφή', cave: 'Σπηλιά' };
+const POI_SVG = {
+  water: '<path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11Z"/>',
+  viewpoint: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/>',
+  hut: '<path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M10 19.5v-5h4v5"/>',
+  peak: '<path d="M2.5 20 9.5 7l3.5 6 2-3 6.5 10Z"/>',
+  cave: '<path d="M3 20v-6a9 9 0 0 1 18 0v6M8.5 20v-4a3.5 3.5 0 0 1 7 0v4"/>'
+};
+const kmN = m => (Math.round(m / 100) / 10).toLocaleString('el-GR');
+const poiIcon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${POI_SVG[k]}</svg>`;
+const poiLayer = L.layerGroup().addTo(map);
+const poiTiles = new Map(), poiCache = new Map();
+let poiError = false, poiBusy = false, poiAgain = false;
+const legSig = leg => leg.pieces.map(pc => pc.p.length + ':' + pc.p[0]?.slice(0, 2) + ':' + pc.p.at(-1)?.slice(0, 2)).join('|');
+const poiReady = leg => poiCache.get(leg.id)?.sig === legSig(leg);
+function poiTile(la, lo) {
+  const key = la.toFixed(1) + ',' + lo.toFixed(1);
+  if (!poiTiles.has(key)) poiTiles.set(key, apiGet(`/osm/pois?bbox=${la.toFixed(1)},${lo.toFixed(1)},${(la + POI_TILE).toFixed(1)},${(lo + POI_TILE).toFixed(1)}`)
+    .then(r => (r.data || []).map(([id, kind, sub, lat, lon, name, ele, seasonal]) => ({ id, kind, sub, lat, lon, name, ele, seasonal: !!seasonal })))
+    .catch(e => { poiTiles.delete(key); throw e; }));
+  return poiTiles.get(key);
+}
+// Τα σημεία έως POI_NEAR μ. από το σκέλος, με την απόσταση από την αρχή του (d) και από το ίχνος (off)
+async function computeLegPois(leg) {
+  const pts = leg.pieces.flatMap(pc => pc.p); if (pts.length < 2) { poiCache.set(leg.id, { sig: legSig(leg), list: [] }); return; }
+  const pad = 0.0025;
+  const s = Math.min(...pts.map(q => q[0])) - pad, n = Math.max(...pts.map(q => q[0])) + pad, w = Math.min(...pts.map(q => q[1])) - pad, e = Math.max(...pts.map(q => q[1])) + pad;
+  const tiles = [];
+  for (let la = Math.floor(s / POI_TILE) * POI_TILE; la < n; la += POI_TILE) for (let lo = Math.floor(w / POI_TILE) * POI_TILE; lo < e; lo += POI_TILE) tiles.push(poiTile(la, lo));
+  const cand = (await Promise.all(tiles)).flat().filter(p => p.lat >= s && p.lat <= n && p.lon >= w && p.lon <= e);
+  const kx = Math.cos(((s + n) / 2) * Math.PI / 180) * 111320, ky = 110540;
+  const list = [], seen = new Set();
+  for (const p of cand) {
+    if (seen.has(p.id)) continue;
+    let best = null, along = 0;
+    for (const pc of leg.pieces) {
+      for (let i = 1; i < pc.p.length; i++) {
+        const a = pc.p[i - 1], b = pc.p[i];
+        const ax = (a[1] - p.lon) * kx, ay = (a[0] - p.lat) * ky, bx = (b[1] - p.lon) * kx, by = (b[0] - p.lat) * ky;
+        const dx = bx - ax, dy = by - ay, len2 = dx * dx + dy * dy;
+        const t = len2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len2)) : 0;
+        const m = Math.hypot(ax + t * dx, ay + t * dy), seg = Math.sqrt(len2);
+        if (!best || m < best.off) best = { off: m, d: along + t * seg };
+        along += seg;
+      }
+    }
+    if (best && best.off <= POI_NEAR) { seen.add(p.id); list.push({ ...p, d: best.d, off: best.off }); }
+  }
+  list.sort((a, b) => a.d - b.d);
+  poiCache.set(leg.id, { sig: legSig(leg), list });
+}
+async function ensurePois() {
+  if (poiBusy) { poiAgain = true; return; }
+  poiBusy = true;
+  try {
+    do {
+      poiAgain = false;
+      const legs = allLegs().map(x => x.it.leg).filter(l => !poiReady(l));
+      if (!legs.length) break;
+      let done = 0;
+      for (const leg of legs) {
+        try { await computeLegPois(leg); done++; poiError = false; } catch (e) { console.warn('Σημεία OSM:', e); poiError = true; }
+      }
+      if (done || poiError) { drawPois(); renderPlanPanel(); }
+    } while (poiAgain);
+  } finally { poiBusy = false; }
+}
+// Τα σημεία μιας ημέρας με την απόσταση από την αρχή της, και το μεγαλύτερο κομμάτι χωρίς γνωστό νερό
+function dayPois(d) {
+  let off = 0; const list = [];
+  for (const it of d.items) {
+    if (it.type !== 'leg') continue;
+    const c = poiCache.get(it.leg.id);
+    if (!c || c.sig !== legSig(it.leg)) return null;
+    for (const p of c.list) list.push({ ...p, dd: off + p.d });
+    off += legStats(it.leg).dist || 0;
+  }
+  if (!off) return null;
+  const marks = [0, ...list.filter(p => p.kind === 'water').map(p => p.dd).sort((a, b) => a - b), off];
+  let gap = 0, from = 0;
+  for (let i = 1; i < marks.length; i++) if (marks[i] - marks[i - 1] > gap) { gap = marks[i] - marks[i - 1]; from = marks[i - 1]; }
+  const count = k => list.filter(p => p.kind === k).length;
+  return { list, len: off, gap, from, water: count('water') };
+}
+function dayPoiHtml(d) {
+  if (!allLegs().length) return '';
+  const info = dayPois(d);
+  if (!info) return d.items.some(i => i.type === 'leg') ? `<div class="poiline small muted">${poiError ? 'Τα σημεία νερού δεν φορτώθηκαν (δοκίμασε ξανά αργότερα).' : 'Νερό και σημεία: φόρτωση…'}</div>` : '';
+  const n = k => info.list.filter(p => p.kind === k).length;
+  const parts = [['water', 'σημεία νερού', 'σημείο νερού'], ['viewpoint', 'θέες', 'θέα'], ['hut', 'καταφύγια', 'καταφύγιο'], ['peak', 'κορυφές', 'κορυφή'], ['cave', 'σπηλιές', 'σπηλιά']]
+    .filter(([k]) => n(k)).map(([k, many, one]) => `<span class="poic poi-${k}">${poiIcon(k)}${n(k)} ${n(k) === 1 ? one : many}</span>`);
+  const warn = info.gap > WATER_GAP
+    ? `<div class="small warn water-warn">${poiIcon('water')}${info.water ? `Χωρίς γνωστό σημείο νερού για ${fmtKm(info.gap)} (χλμ ${kmN(info.from)}–${kmN(info.from + info.gap)} της ημέρας).` : `Κανένα γνωστό σημείο νερού σε όλη την ημέρα (${fmtKm(info.len)}).`} Πάρε αρκετό νερό μαζί σου.${helpQ('water', 'νερό και σημεία')}</div>` : '';
+  return `${parts.length ? `<div class="poiline small">${parts.join('')}</div>` : `<div class="poiline small muted">Κανένα γνωστό σημείο κοντά στο ίχνος.</div>`}${warn}`;
+}
+function drawPois() {
+  poiLayer.clearLayers();
+  if (map.getZoom() < POI_ZOOM) return;
+  const days = S.plan.days, shown = new Set();
+  days.forEach((d, di) => {
+    let off = 0;
+    for (const it of d.items) {
+      if (it.type !== 'leg') continue;
+      const c = poiCache.get(it.leg.id);
+      if (c && c.sig === legSig(it.leg)) for (const p of c.list) {
+        if (shown.has(p.id)) continue; shown.add(p.id);
+        const title = p.name || POI_SUB[p.sub] || POI_KIND[p.kind];
+        L.marker([p.lat, p.lon], { icon: L.divIcon({ className: `poi poi-${p.kind}${p.seasonal ? ' seasonal' : ''}`, html: poiIcon(p.kind), iconSize: [22, 22] }), title, keyboard: false })
+          .bindPopup(`<b>${esc(title)}</b>${p.name || p.ele ? `<br><span class="muted">${p.name ? esc(POI_SUB[p.sub] || POI_KIND[p.kind]) : ''}${p.name && p.ele ? ' · ' : ''}${p.ele ? fmtM(p.ele) : ''}</span>` : ''}
+            <br>Ημέρα ${di + 1}, χλμ ${kmN(off + p.d)} της ημέρας · ${Math.round(p.off)} μ. από το ίχνος
+            ${p.seasonal ? '<br><span class="warn">Εποχική: μπορεί να μην έχει νερό.</span>' : ''}
+            <br><a href="https://www.openstreetmap.org/${{ n: 'node', w: 'way', r: 'relation' }[p.id[0]]}/${p.id.slice(1)}" target="_blank" rel="noopener">OpenStreetMap</a>`)
+          .addTo(poiLayer);
+      }
+      off += legStats(it.leg).dist || 0;
+    }
+  });
+}
+map.on('zoomend', drawPois);
+
 // ================= χωρισμός σε ημέρες =================
 // Κόψιμο σκέλους: τα σημεία της χάραξης με την απόσταση από την αρχή (μόνο μέσα στα κομμάτια· τα κενά δεν μετρούν)
 function legTrack(leg) {
@@ -1215,7 +1343,7 @@ function legTrack(leg) {
 }
 // Σημεία με όνομα κοντά στο σκέλος: τα σημεία του GPX της διαδρομής του καταλόγου και οι στάσεις του πλάνου
 function legPlaces(leg, track = legTrack(leg)) {
-  const src = [...(S.cat.get(leg.ref)?.wpts || []), ...allItems().filter(x => x.it.type === 'stop').map(x => ({ lat: x.it.lat, lon: x.it.lon, name: x.it.name }))];
+  const src = [...(S.cat.get(leg.ref)?.wpts || []), ...(poiReady(leg) ? poiCache.get(leg.id).list.filter(p => p.name).map(p => ({ lat: p.lat, lon: p.lon, name: p.name })) : []), ...allItems().filter(x => x.it.type === 'stop').map(x => ({ lat: x.it.lat, lon: x.it.lon, name: x.it.name }))];
   const out = [];
   for (const w of src) {
     let best = null;
@@ -1471,8 +1599,9 @@ $('#gpxFile').addEventListener('change', async e => {
     try {
       const { legs, stops } = parseGPX(await f.text(), f.name);
       if (!legs.length && !stops.length) { toast(`${f.name}: δεν βρέθηκαν ίχνη ή σημεία`); continue; }
-      if (legs.length) addLegs(legs);
-      if (stops.length) { pushUndo(); S.plan.days[targetDay()].items.push(...stops); changed(); }
+      pushUndo(); // ένα βήμα αναίρεσης για όλο το αρχείο
+      if (legs.length) addLegs(legs, { undo: false });
+      if (stops.length) { S.plan.days[targetDay()].items.push(...stops); changed(); }
       nl += legs.length; ns += stops.length;
     } catch (err) { ask(`<h3>${esc(f.name)}</h3><p>${esc(err.message)}</p>`); }
   }
