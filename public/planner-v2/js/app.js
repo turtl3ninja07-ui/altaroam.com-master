@@ -2,7 +2,7 @@ import {
   GAP_M, uid, esc, clone, hav, fmtKm, fmtM, fmtH, fmtPct, fmtDate, UNKNOWN, wayClass, surfClass, parseT, WAYCLASS_LABEL, SURF_LABEL,
   makeLeg, densify, legEnds, reverseLeg, internalGaps, joinPieces, legStats, sumStats, overpass, osmEntry, stitchWays, relationWays,
   piecesLength, fetchRelationsGeom, fetchChildRelations, reverseRegion, routeBRouter, fillElevation, parseGPX, buildGPX,
-  encodeShare, decodeShare, packPlan, unpackPlan, download, safeName, wmtList, wmtSearch, wmtDetails, wmtEntry, wmtApply, joinLines, regionOf
+  encodeShare, decodeShare, packPlan, unpackPlan, download, safeName, safeUrl, wmtList, wmtSearch, wmtDetails, wmtEntry, wmtApply, joinLines, regionOf
 } from './lib.js';
 import { loadIcons } from './icons.js';
 
@@ -259,7 +259,7 @@ function renderDays(st) {
       }
       const leg = it.leg, s = legStats(leg);
       const ig = gapIn(leg.id);
-      const src = leg.sourceUrl ? `<a href="${esc(leg.sourceUrl)}" target="_blank" rel="noopener">${esc(leg.source || 'Πηγή')}</a>` : esc(leg.source || KIND[leg.kind] || '');
+      const src = safeUrl(leg.sourceUrl) ? `<a href="${esc(safeUrl(leg.sourceUrl))}" target="_blank" rel="noopener">${esc(leg.source || 'Πηγή')}</a>` : esc(leg.source || KIND[leg.kind] || '');
       return `<div class="leg ${S.sel === leg.id ? 'sel' : ''}" data-leg="${leg.id}">
         <div class="nm" data-a="sel" data-id="${leg.id}"><span style="color:${DAYC[di % DAYC.length]}">●</span>${esc(leg.name)} <small>${KIND[leg.kind] || ''}${leg.reversed ? ' · αντίστροφα' : ''}</small></div>
         <div class="meta">${statLine(s)}</div>
@@ -399,6 +399,7 @@ let eleBusy = false; const eleQueue = new Set();
 async function ensureEle(ids) {
   ids.forEach(i => eleQueue.add(i));
   if (eleBusy) return; eleBusy = true;
+  let failed = false;
   try {
     while (eleQueue.size) {
       const id = eleQueue.values().next().value; eleQueue.delete(id);
@@ -409,16 +410,16 @@ async function ensureEle(ids) {
       const ok = await fillElevation(work, m => toast(`${leg.name}: ${m}`, 0));
       const y = findLeg(id);
       if (y) { y.it.leg.pieces = work.pieces; y.it.leg.eleSource = work.eleSource; saveDraft(); render(); }
-      if (!ok) toast('Τα υψόμετρα δεν ήταν διαθέσιμα για όλο το σκέλος· εμφανίζονται ως «Άγνωστο».');
+      if (!ok) failed = true;
     }
-    toast('Τα υψομετρικά ενημερώθηκαν', 1800);
+    toast(failed ? 'Τα υψόμετρα δεν ήταν διαθέσιμα για όλα τα σκέλη· όπου λείπουν εμφανίζονται ως «Άγνωστο».' : 'Τα υψομετρικά ενημερώθηκαν', failed ? 6000 : 1800);
   } finally { eleBusy = false; }
 }
 
 // ================= προσθήκη σκελών =================
 function targetDay() { return S.plan.days.length - 1; }
-function addLegs(legs, { dayEach = false, day = targetDay() } = {}) {
-  pushUndo();
+function addLegs(legs, { dayEach = false, day = targetDay(), undo = true } = {}) {
+  if (undo) pushUndo();
   if (dayEach) {
     const d = S.plan.days;
     if (d.length === 1 && !d[0].items.length) d.pop();
@@ -456,7 +457,7 @@ async function legsFromEntry0(en, { stages = false } = {}) {
         return makeLeg('trail', k.tags?.name || k.tags?.ref || `Σκέλος ${k.id}`, pieces, { ...base, source: `OSM σχέση ${k.id}`, sourceUrl: `https://www.openstreetmap.org/relation/${k.id}`, operator: k.tags?.operator || en.operator, declared: { asc: k.tags?.ascent, desc: k.tags?.descent } });
       }).filter(l => l.pieces.length);
       toast('', 1);
-      return stages ? legs : legs;
+      return legs;
     }
     const { rels, tags } = await fetchRelationsGeom([en.osmId], status);
     const r = rels[en.osmId]; toast('', 1);
@@ -827,9 +828,9 @@ async function showDetail(id, zoom) {
         <dt>Περιοχή</dt><dd>${esc(en.region || UNKNOWN)}${en.regionApprox ? ' (κατά προσέγγιση, από το κέντρο αναζήτησης)' : ''}</dd>
         ${en.from || en.to ? `<dt>Από / προς</dt><dd>${esc(en.from || '—')} → ${esc(en.to || '—')}</dd>` : ''}
         ${en.declaredAscent ? `<dt>Δηλωμένα υψομετρικά</dt><dd>↑ ${esc(en.declaredAscent)} μ · ↓ ${esc(en.declaredDescent ?? '?')} μ (${en.eleNote ? 'πηγή: ' + esc(en.eleNote) : 'ετικέτες OSM'})</dd>` : ''}
-        <dt>${en.managed ? 'Φορέας' : 'Διαχειριστής'}</dt><dd>${en.managed && en.website ? `<a href="${esc(en.website)}" target="_blank" rel="noopener">${esc(en.operator || en.website)}</a> <span class="muted">(φορέας διαχείρισης στο AltaRoam)</span>` : en.operator ? esc(en.operator) + (en.source === 'OpenStreetMap' ? ' <span class="muted">(δηλωμένος στο OSM — δεν σημαίνει επίσημη πιστοποίηση ή επιβεβαιωμένη συντήρηση)</span>' : '') : UNKNOWN}</dd>
+        <dt>${en.managed ? 'Φορέας' : 'Διαχειριστής'}</dt><dd>${en.managed && safeUrl(en.website) ? `<a href="${esc(safeUrl(en.website))}" target="_blank" rel="noopener">${esc(en.operator || en.website)}</a> <span class="muted">(φορέας διαχείρισης στο AltaRoam)</span>` : en.operator ? esc(en.operator) + (en.source === 'OpenStreetMap' ? ' <span class="muted">(δηλωμένος στο OSM — δεν σημαίνει επίσημη πιστοποίηση ή επιβεβαιωμένη συντήρηση)</span>' : '') : UNKNOWN}</dd>
         ${en.network ? `<dt>Δίκτυο</dt><dd>${esc({ iwn: 'Διεθνές', nwn: 'Εθνικό', rwn: 'Περιφερειακό', lwn: 'Τοπικό' }[en.network] || en.network)}</dd>` : ''}
-        <dt>Πηγή</dt><dd>${en.sourceUrl ? `<a href="${esc(en.sourceUrl)}" target="_blank" rel="noopener">${esc(en.source)}</a>` : esc(en.source)}${en.website ? ` · <a href="${esc(en.website)}" target="_blank" rel="noopener">ιστότοπος</a>` : ''}</dd>
+        <dt>Πηγή</dt><dd>${safeUrl(en.sourceUrl) ? `<a href="${esc(safeUrl(en.sourceUrl))}" target="_blank" rel="noopener">${esc(en.source)}</a>` : esc(en.source)}${safeUrl(en.website) ? ` · <a href="${esc(safeUrl(en.website))}" target="_blank" rel="noopener">ιστότοπος</a>` : ''}</dd>
         ${en.nameAlt ? `<dt>Λοιπά</dt><dd>${esc(en.nameAlt)}</dd>` : ''}
       </dl>
       ${stagesHtml}
@@ -861,7 +862,7 @@ function paintLong(box, en) {
       <dt>Σκέλη στο OSM</dt><dd>${en.stagesWithLines || 0}${en.stages > en.stagesWithLines ? ` (και ${en.stages - en.stagesWithLines} χωρίς γραμμή)` : ''}</dd>
       <dt>Μήκος</dt><dd>${en.lengthKm ? fmtKm(en.lengthKm * 1000) + ' (άθροισμα σκελών OSM)' : UNKNOWN}</dd>
       <dt>Φορέας</dt><dd>${esc(en.operator || UNKNOWN)}</dd>
-      ${en.website ? `<dt>Ιστότοπος</dt><dd><a href="${esc(en.website)}" target="_blank" rel="noopener">${esc(en.website.replace(/^https?:\/\//, ''))}</a></dd>` : ''}
+      ${safeUrl(en.website) ? `<dt>Ιστότοπος</dt><dd><a href="${esc(safeUrl(en.website))}" target="_blank" rel="noopener">${esc(en.website.replace(/^https?:\/\//, ''))}</a></dd>` : ''}
       <dt>Πηγή χάραξης</dt><dd>OpenStreetMap (κοινοτικά δεδομένα — όχι επίσημη πιστοποίηση)</dd>
     </dl>
     ${kids.length ? `<ol class="small" style="margin:.3rem 0 .6rem 1.1rem;padding:0">${kids.slice(0, 40).map(k => `<li><a href="#" data-kid="${esc(k.id)}">${esc(k.name)}</a>${k.lengthKm ? ' · ' + fmtKm(k.lengthKm * 1000) : ''}</li>`).join('')}</ol>` : ''}
@@ -1598,8 +1599,9 @@ $('#gpxFile').addEventListener('change', async e => {
     try {
       const { legs, stops } = parseGPX(await f.text(), f.name);
       if (!legs.length && !stops.length) { toast(`${f.name}: δεν βρέθηκαν ίχνη ή σημεία`); continue; }
-      if (legs.length) addLegs(legs);
-      if (stops.length) { pushUndo(); S.plan.days[targetDay()].items.push(...stops); changed(); }
+      pushUndo(); // ένα βήμα αναίρεσης για όλο το αρχείο
+      if (legs.length) addLegs(legs, { undo: false });
+      if (stops.length) { S.plan.days[targetDay()].items.push(...stops); changed(); }
       nl += legs.length; ns += stops.length;
     } catch (err) { ask(`<h3>${esc(f.name)}</h3><p>${esc(err.message)}</p>`); }
   }
