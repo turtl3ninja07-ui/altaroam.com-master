@@ -76,7 +76,7 @@
                         @if ($mapToken)
                             <div id="stage-map-{{ $stage->id }}" class="ar-md-public-map">
                                 <template x-if="open === {{ $stage->id }}">
-                                    <x-site.map :url="route('gpx.stage.map', $mapToken)" height="380px" compact :label="__('routes.md_map_label', ['stage' => $stageTitle ?: trim($start.' → '.$finish)])" />
+                                    <x-site.map :url="route('gpx.stage.map', $mapToken)" height="380px" osm :profile="false" :label="__('routes.md_map_label', ['stage' => $stageTitle ?: trim($start.' → '.$finish)])" />
                                 </template>
                             </div>
                         @endif

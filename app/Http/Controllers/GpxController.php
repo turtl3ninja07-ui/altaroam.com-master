@@ -122,9 +122,8 @@ class GpxController extends Controller
     {
         [$stage, $route, $body] = $this->stageFile($request, $token);
         abort_if($body === null, 404);
-        $data = RouteMap::stage($route, $stage, $body);
 
-        return response()->json(['type' => 'FeatureCollection', 'features' => $data['features'], 'profile' => $data['profile']])
+        return response()->json(['type' => 'FeatureCollection', 'features' => RouteMap::stage($route, $stage, $body)])
             ->header('Cache-Control', $route->status === 'published' ? 'public, max-age=300' : 'private, no-store');
     }
 

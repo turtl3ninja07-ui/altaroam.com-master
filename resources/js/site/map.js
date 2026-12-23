@@ -12,7 +12,6 @@
  */
 const STYLE = 'https://tiles.openfreemap.org/styles/liberty';
 const desktop = () => !window.matchMedia('(max-width: 1023px)').matches;
-const camera = () => (desktop() ? { pitch: 45, bearing: -10 } : { pitch: 0, bearing: 0 });
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Free global elevation tiles (Mapzen Terrarium on AWS Open Data) for hillshade + 3D terrain
@@ -23,6 +22,22 @@ const DEM = {
     tileSize: 256,
     maxzoom: 15,
     attribution: '<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Terrain: Mapzen / AWS</a>',
+};
+
+// Classic OpenStreetMap look (config.osm, stage maps): plain raster tiles, flat camera, no terrain
+const OSM_STYLE = {
+    version: 8,
+    glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+    sources: {
+        osm: {
+            type: 'raster',
+            tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+            tileSize: 256,
+            maxzoom: 19,
+            attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+        },
+    },
+    layers: [{ id: 'osm', type: 'raster', source: 'osm' }],
 };
 
 const COLORS = { track: '#ff6b00', casing: '#0b1d2a', context: '#44525e', start: '#22c55e', end: '#ef4444', water: '#0ea5e9', poi: '#0b1d2a', refuge: '#ff6b00', me: '#7c3aed' };
@@ -42,10 +57,12 @@ export default (config = {}) => {
 
     let destroyed = false;
 
-    // Compact (stage) maps are narrow: keep the track clear of the buttons on the right
+    const camera = () => (desktop() && !config.osm ? { pitch: 45, bearing: -10 } : { pitch: 0, bearing: 0 });
+
+    // Stage maps are narrow: keep the track clear of the buttons on the right
     const padding = () => {
         const edge = desktop() ? 56 : 28;
-        return config.compact ? { top: edge, bottom: edge, left: edge, right: edge + 40 } : edge;
+        return config.osm ? { top: edge, bottom: edge, left: edge, right: edge + 40 } : edge;
     };
 
     return {
@@ -115,7 +132,7 @@ export default (config = {}) => {
 
                 map = new maplibregl.Map({
                     container: this.$refs.canvas,
-                    style: STYLE,
+                    style: config.osm ? OSM_STYLE : STYLE,
                     ...camera(),
                     ...(empty ? { center: [config.center.lng, config.center.lat], zoom: config.center.zoom ?? 6 }
                         : single ? { center: bounds.getCenter(), zoom: config.zoom ?? 13 } : { bounds, fitBoundsOptions: { padding: padding(), ...camera() } }),
@@ -124,7 +141,7 @@ export default (config = {}) => {
                 });
                 // Compass shows the heading (click = back to north); orbit slowly circles the route
                 map.addControl(new maplibregl.NavigationControl({ showCompass: true, visualizePitch: true }), 'bottom-right');
-                if (!reducedMotion) {
+                if (!reducedMotion && !config.osm) {
                     map.addControl(this.orbitControl(config.labels?.rotate || 'Rotate'), 'bottom-right');
                 }
                 map.addControl(new maplibregl.GeolocateControl({ trackUserLocation: false }), 'bottom-right');
@@ -133,10 +150,6 @@ export default (config = {}) => {
                     this.addPhotos(maplibregl);
                     // The container can still change size while the page settles (mobile): fit again once loaded
                     map.resize();
-                    // Small maps: start with the credits folded behind their (i) button, they would cover the track
-                    if (config.compact && !desktop()) {
-                        map.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
-                    }
                     if (config.pick) {
                         map.on('click', (e) => {
                             // A click on a marker opens its popup instead of picking a new point
@@ -179,7 +192,7 @@ export default (config = {}) => {
         },
 
         addLayers(maplibregl, data) {
-            this.addTerrain();
+            if (!config.osm) this.addTerrain();
             marker = new maplibregl.Marker({ element: Object.assign(document.createElement('div'), { className: 'ar-map-hover-dot' }) });
             map.addSource('ar', { type: 'geojson', data });
 

@@ -3,10 +3,10 @@
      Optional `photos`: GeoJSON url of community photos → toggleable photo layer; a click dispatches window "ar-photo-open" {id}.
      map-id: target of the window "ar-map-load" event (swaps the data); pick: dispatches "ar-map-pick" on clicks;
      center: [lat, lng, zoom] shows the map even without features;
-     compact: for narrow maps; keeps the track clear of the buttons and, on phones, folds the credits behind their (i) button. --}}
-@props(['url' => null, 'markers' => [], 'zoom' => null, 'height' => null, 'label' => null, 'profile' => true, 'photos' => null, 'mapId' => null, 'pick' => false, 'center' => null, 'compact' => false])
+     osm: classic flat OpenStreetMap tiles instead of the tilted terrain map. --}}
+@props(['url' => null, 'markers' => [], 'zoom' => null, 'height' => null, 'label' => null, 'profile' => true, 'photos' => null, 'mapId' => null, 'pick' => false, 'center' => null, 'osm' => false])
 <div {{ $attributes->merge(['class' => 'ar-map-wrap']) }}
-     x-data="arMap(@js(array_filter(['url' => $url, 'markers' => $markers ?: null, 'zoom' => $zoom, 'photosUrl' => $photos, 'labels' => ['rotate' => __('maps.rotate'), 'photos' => __('maps.photos')], 'id' => $mapId, 'pick' => $pick ?: null, 'compact' => $compact ?: null, 'center' => $center ? ['lat' => $center[0], 'lng' => $center[1], 'zoom' => $center[2] ?? 6] : null], fn ($v) => $v !== null)))">
+     x-data="arMap(@js(array_filter(['url' => $url, 'markers' => $markers ?: null, 'zoom' => $zoom, 'photosUrl' => $photos, 'labels' => ['rotate' => __('maps.rotate'), 'photos' => __('maps.photos')], 'id' => $mapId, 'pick' => $pick ?: null, 'osm' => $osm ?: null, 'center' => $center ? ['lat' => $center[0], 'lng' => $center[1], 'zoom' => $center[2] ?? 6] : null], fn ($v) => $v !== null)))">
     <div class="ar-map" @if ($height) style="--ar-map-height: {{ $height }}" @endif>
         <div class="ar-map-canvas" x-ref="canvas" role="region" aria-label="{{ $label ?? __('routes.section_map') }}" x-show="!failed"></div>
         <p class="ar-map-fallback" x-show="failed" x-cloak>{{ __('maps.unavailable') }}</p>

@@ -32,8 +32,7 @@ it('serves the stage track on top of the whole route', function () {
     $json = $this->getJson($this->url)->assertOk()->json();
 
     expect(collect($json['features'])->pluck('properties.kind')->all())->toBe(['context', 'track', 'start', 'end'])
-        ->and($json['features'][1]['geometry']['coordinates'])->toBe([[24.8, 37.7], [24.8, 37.75]])
-        ->and($json['profile'])->toHaveCount(2);
+        ->and($json['features'][1]['geometry']['coordinates'])->toBe([[24.8, 37.7], [24.8, 37.75]]);
 });
 
 it('offers the map only on stages with an uploaded GPX', function () {

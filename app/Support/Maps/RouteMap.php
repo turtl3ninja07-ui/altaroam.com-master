@@ -60,20 +60,20 @@ final class RouteMap
     /**
      * One stage: its track and start/finish on top of the whole route ("context", drawn faintly).
      *
-     * @return array{features: list<array>, profile: list<array>}
+     * @return list<array>
      */
     public static function stage(Route $trail, RouteStage $stage, string $xml): array
     {
         $segments = TrackGeometry::fromGpx($xml);
         if (! $segments) {
-            return ['features' => [], 'profile' => []];
+            return [];
         }
         $features = self::track($segments, $stage->tr('start'), $stage->tr('finish'));
         if (($full = $trail->gpx?->contents()) && ($route = TrackGeometry::fromGpx($full))) {
             array_unshift($features, self::line($route, 'context'));
         }
 
-        return ['features' => $features, 'profile' => TrackGeometry::profile($xml)];
+        return $features;
     }
 
     /** Track line plus start/finish points (no finish on loops). */
