@@ -60,6 +60,8 @@ return [
 
     // Contact form notifications go here (messages are always stored in contact_messages)
     'contact_email' => env('CONTACT_EMAIL'),
+    // Their sender: not the CONTACT_EMAIL mailbox itself, which its spam filter distrusts (replies go to the visitor)
+    'contact_from' => env('CONTACT_FROM', 'forma@altaroam.com'),
 
     'social' => [
         'facebook' => 'https://www.facebook.com/AltaRoam',
