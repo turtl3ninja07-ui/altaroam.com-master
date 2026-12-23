@@ -24,6 +24,7 @@ Route::middleware(DashboardLocale::class)->group(function () {
         Route::get('routes/{trail:id}/edit', [RouteController::class, 'edit'])->whereNumber('trail')->name('routes.edit');
         Route::put('routes/{trail:id}', [RouteController::class, 'update'])->whereNumber('trail')->name('routes.update');
         Route::post('media', [RouteController::class, 'uploadImage'])->middleware('throttle:60,1')->name('media.store');
+        Route::post('stage-gpx', [RouteController::class, 'uploadStageGpx'])->middleware('throttle:60,1')->name('stage-gpx.store');
         Route::post('import/wikiloc', [RouteController::class, 'wikiloc'])->middleware('throttle:10,1')->name('import.wikiloc');
 
         Route::get('profile', [ProfileController::class, 'edit'])->name('profile.edit');

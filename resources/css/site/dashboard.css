@@ -259,6 +259,11 @@
 .ar-authority-form-note { display: flex; gap: 10px; color: var(--ar-d-muted); font-size: 13px; margin-top: 14px; }
 .ar-authority-form-note p { margin: 0; }
 .ar-stage-tools { display: flex; gap: 6px; }
+.ar-stage-gpx-btn { position: relative; display: inline-flex !important; align-items: center; min-height: 44px; margin: 8px 0 0 !important; padding: 0 18px; border: 1px solid rgba(255, 107, 0, .6); border-radius: 12px; cursor: pointer; }
+.ar-stage-gpx-btn:hover, .ar-stage-gpx-btn:focus-within { background: rgba(255, 107, 0, .14); }
+.ar-stage-gpx-btn:focus-within { outline: 2px solid #ff6b00; outline-offset: 2px; }
+.ar-stage-gpx-btn.is-busy { opacity: .6; cursor: progress; }
+.ar-help.is-error { color: #ff9d8a; }
 .ar-stage-tools button { margin: 0; padding: 4px 10px; }
 .ar-moderator-fields { margin-top: 10px; padding-top: 4px; border-top: 1px dashed var(--ar-d-line); }
 

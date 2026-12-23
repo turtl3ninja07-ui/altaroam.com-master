@@ -166,6 +166,22 @@ class RouteController extends Controller
         return response()->json(['ok' => true, 'id' => $media->id, 'key' => "media:{$media->id}", 'url' => upload_url($media->path)]);
     }
 
+    /** GPX of one multi-day stage; the form puts the returned URL in the stage's gpx_url. */
+    public function uploadStageGpx(Request $request): JsonResponse
+    {
+        $request->validate(['gpx' => array_merge(['required'], array_diff(Uploads::gpxRules(), ['nullable']))]);
+        $stored = Uploads::storeStageGpx($request->file('gpx'));
+        if ($stored === null) {
+            throw ValidationException::withMessages(['gpx' => __('dashboard.errors.gpx_invalid')]);
+        }
+
+        return response()->json([
+            'ok' => true,
+            'url' => route('gpx.stage', $stored['token']),
+            'distance_km' => $stored['stats']['distance_km'],
+        ]);
+    }
+
     public function wikiloc(Request $request): JsonResponse
     {
         $data = $request->validate(['url' => ['required', 'string', 'max:1000']]);

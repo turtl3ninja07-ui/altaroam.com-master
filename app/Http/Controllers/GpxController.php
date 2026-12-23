@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Route;
 use App\Models\RouteGpxFile;
+use App\Models\RouteStage;
+use App\Support\Dashboard\Uploads;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\HeaderUtils;
@@ -98,6 +100,22 @@ class GpxController extends Controller
         }
 
         return $this->send($body, self::downloadName($gpx), true, ['Cache-Control' => 'no-cache, must-revalidate, max-age=0, no-store, private']);
+    }
+
+    /** GPX uploaded for one stage: available when a route the visitor may see uses it. */
+    public function stage(Request $request, string $token): Response
+    {
+        $stages = RouteStage::query()->where('gpx_url', 'like', "%/gpx/stages/{$token}.gpx")->get();
+        $routes = Route::query()->whereIn('id', $stages->pluck('route_id'))->get()->keyBy('id');
+        $stage = $stages->first(fn (RouteStage $s) => ($route = $routes->get($s->route_id)) && $this->canAccess($request, $route));
+        $body = $stage ? Storage::disk('local')->get(Uploads::stageGpxPath($token)) : null;
+        if ($body === null) {
+            return $this->unavailable(404, 'GPX file not found.');
+        }
+
+        $name = rawurldecode($routes->get($stage->route_id)->slug).'-stage-'.($stage->day ?: $stage->position + 1).'.gpx';
+
+        return $this->send($body, $name, true, ['Cache-Control' => 'no-cache, must-revalidate, max-age=0, no-store, private']);
     }
 
     /** A bare file name: no directories, traversal, control characters or odd extensions. */

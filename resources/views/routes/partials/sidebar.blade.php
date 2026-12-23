@@ -10,9 +10,10 @@
         : '';
     // Route Status emblem by source, same emoji as the admin (RouteResource): 🏅 certified, 🤝 official partner, 👤 community
     $statusEmblem = match ($source) { 'certified' => '🏅', 'official' => '🤝', default => '👤' };
-    $updated = $source !== 'community' && $trail->last_inspection_at
-        ? $date($trail->last_inspection_at)
-        : ($trail->last_verified_at ? $date($trail->last_verified_at) : $date($trail->updated_at));
+    // Official/certified cards say "last inspection": never show the save date there
+    $updated = $source === 'community'
+        ? $date($trail->last_verified_at ?? $trail->updated_at)
+        : ($date($trail->last_inspection_at ?? $trail->last_verified_at) ?? __('routes.trust_not_recorded'));
     // Best-season strip: month indexes 0-11 parsed from the free-text season ("Άνοιξη – Φθινόπωρο" etc.)
     $seasonMonths = \App\Support\SeasonMonths::months($season);
     $icons = [

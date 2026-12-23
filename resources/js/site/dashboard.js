@@ -148,6 +148,25 @@ document.addEventListener('alpine:init', () => {
         },
         removeStage(index) { this.stages.splice(index, 1); this.schedule(); },
         moveStage(index, delta) { move(this.stages, index, delta); this.schedule(); },
+        async uploadStageGpx(stage, event) {
+            const file = event.target.files[0];
+            event.target.value = '';
+            if (!file) return;
+            stage.gpxUploading = true;
+            stage.gpxError = '';
+            const body = new FormData();
+            body.append('gpx', file);
+            try {
+                const json = await postForm(config.stageGpxUrl, body);
+                stage.gpx_url = json.url;
+                if (!stage.distance_km && json.distance_km) stage.distance_km = json.distance_km;
+                this.$nextTick(() => this.schedule());
+            } catch (e) {
+                stage.gpxError = e.payload?.errors ? e.message : config.messages.gpxError;
+            } finally {
+                stage.gpxUploading = false;
+            }
+        },
         // Trail Passport repeaters
         addTimeline() { this.timeline.push({ date: '', title: '', description: '', organization_id: '' }); },
         addCertification() { this.certifications.push({ title: '', issuer: '', date: '', url: '' }); },
