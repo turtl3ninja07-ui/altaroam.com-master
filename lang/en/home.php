@@ -54,21 +54,4 @@ return [
     'newsletter_title' => 'Stay connected with the community',
     'newsletter_text' => 'Subscribe to be the first to hear about new actions, camps, trainings and outdoor experiences from the AltaRoam community.',
     'newsletter_button' => 'Subscribe',
-
-    'entry' => [
-        'brand' => 'ALTAROAM',
-        'tagline' => 'EXPLORE BEYOND',
-        'title' => 'Take AltaRoam with you',
-        'lead' => 'Quick access to routes, favourites and outdoor tools.',
-        'install' => 'Install the AltaRoam App',
-        'preparing' => 'Preparing the installation…',
-        'continue' => 'Continue to the website',
-        'never_show' => 'Don’t show this again',
-        'ios_title' => 'Install on iPhone',
-        'ios_text' => 'In Safari tap Share and then “Add to Home Screen”.',
-        'close' => 'Close',
-        'dismissed' => 'The installation was cancelled. You can try again from the Chrome menu.',
-        'failed' => 'Chrome did not open the install window. Please try again in a moment.',
-        'not_ready' => 'Chrome has not enabled installation yet. Stay on the page for a little while and tap again once it becomes available.',
-    ],
 ];

@@ -27,6 +27,8 @@ use App\Http\Controllers\RouteMapController;
 use App\Http\Controllers\Safety\HikePlanController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SiteGateController;
+use App\Support\LegacyUrls;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 // GPX files uploaded per multi-day stage (dashboard)
@@ -43,28 +45,31 @@ $paths = [
     'en' => ['routes' => 'routes', 'refuges' => 'refuges', 'refuge' => 'refuges', 'actions' => 'actions', 'action' => 'actions', 'privacy' => 'privacy-policy', 'regions' => 'regions', 'region' => 'regions'],
 ];
 
+// Pages renamed while on WordPress keep their old addresses
+$renamed = fn (Request $request) => LegacyUrls::renamed($request);
+
 foreach ($paths as $locale => $p) {
     Route::middleware("locale:{$locale}")
         ->prefix($locale === 'el' ? '' : $locale)
         ->name($locale === 'el' ? '' : "{$locale}.")
-        ->group(function () use ($p) {
+        ->group(function () use ($p, $renamed) {
             Route::get('/', HomeController::class)->name('home');
             Route::get('search', SearchController::class)->name('search');
 
             Route::get($p['routes'], [RouteController::class, 'index'])->name('routes.index');
-            Route::get('routes/{trail:slug}', [RouteController::class, 'show'])->name('routes.show');
+            Route::get('routes/{trail:slug}', [RouteController::class, 'show'])->name('routes.show')->missing($renamed);
 
             Route::get($p['refuges'], [RefugeController::class, 'index'])->name('refuges.index');
             Route::get("{$p['refuge']}/{refuge:slug}", [RefugeController::class, 'show'])->name('refuges.show');
 
             Route::get('tips', [GuideController::class, 'index'])->name('guides.index');
-            Route::get('tips-guides/{guide:slug}', [GuideController::class, 'show'])->name('guides.show');
+            Route::get('tips-guides/{guide:slug}', [GuideController::class, 'show'])->name('guides.show')->missing($renamed);
 
             Route::get($p['actions'], [ActionController::class, 'index'])->name('actions.index');
-            Route::get("{$p['action']}/{action:slug}", [ActionController::class, 'show'])->name('actions.show');
+            Route::get("{$p['action']}/{action:slug}", [ActionController::class, 'show'])->name('actions.show')->missing($renamed);
 
             Route::get('ecosystem', [EcosystemController::class, 'index'])->name('ecosystem.index');
-            Route::get('ecosystem/{organization:slug}', [EcosystemController::class, 'show'])->name('ecosystem.show');
+            Route::get('ecosystem/{organization:slug}', [EcosystemController::class, 'show'])->name('ecosystem.show')->missing($renamed);
 
             Route::get('author/{user:slug}', PassportController::class)->name('passport');
 

@@ -22,7 +22,6 @@ Alpine.store('auth', {
 
 window.Alpine = Alpine;
 Alpine.start();
-import './site/mobile-entry';
 import './site/routes';
 import './site/ecosystem';
 import './site/dashboard';

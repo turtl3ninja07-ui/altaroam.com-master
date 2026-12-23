@@ -36,8 +36,7 @@ it('renders the Greek homepage with legacy markup and data', function () {
         ->assertSee('We4All') // fallback partners when none are featured
         ->assertSee(route('newsletter.store'), false)
         ->assertSee("\$store.auth.open('login')", false)
-        ->assertSee('altaroam-mobile-entry', false)
-        ->assertSee('altaroam_mobile_entry_hidden_v2', false);
+        ->assertDontSee('altaroam-mobile-entry', false);
 });
 
 it('uses the editable copy stored on page 2988', function () {
@@ -64,15 +63,10 @@ it('renders a fully translated English homepage', function () {
         ->assertSee('Latest action from the community')
         ->assertSee('Together for the Greek mountains')
         ->assertSee('Stay connected with the community')
-        ->assertSee('Take AltaRoam with you')
         ->assertSee('△ Moderate', false)
         ->assertSee(lroute('routes.show', 'zagori-vikos', 'en'), false)
         ->assertDontSee('Ελληνικός τίτλος')
         ->assertDontSee('Λίγες αλλά ξεχωριστές διαδρομές');
-});
-
-it('only shows the mobile entry overlay on the homepage', function () {
-    $this->get('/about')->assertOk()->assertDontSee('altaroam-mobile-entry', false);
 });
 
 it('renders valid JSON-LD in the head', function () {
