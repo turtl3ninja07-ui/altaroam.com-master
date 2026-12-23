@@ -192,6 +192,9 @@ return [
     'md_view_stage' => 'View stage',
     'md_full_description' => 'Full description ↗',
     'md_stage_gpx' => 'Stage GPX ↓',
+    'md_map_open' => 'View on map',
+    'md_map_close' => 'Close map',
+    'md_map_label' => 'Stage map: :stage',
     'stage_difficulty' => ['easy' => 'Easy', 'moderate' => 'Moderate', 'difficult' => 'Difficult'],
 
     // Sidebar

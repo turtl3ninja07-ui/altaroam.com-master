@@ -192,6 +192,9 @@ return [
     'md_view_stage' => 'Δες το στάδιο',
     'md_full_description' => 'Πλήρης περιγραφή ↗',
     'md_stage_gpx' => 'GPX σταδίου ↓',
+    'md_map_open' => 'Προβολή στο χάρτη',
+    'md_map_close' => 'Κλείσιμο χάρτη',
+    'md_map_label' => 'Χάρτης σταδίου: :stage',
     'stage_difficulty' => ['easy' => 'Εύκολη', 'moderate' => 'Μέτρια', 'difficult' => 'Δύσκολη'],
 
     // Sidebar

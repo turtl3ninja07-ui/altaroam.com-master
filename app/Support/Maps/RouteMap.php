@@ -3,6 +3,7 @@
 namespace App\Support\Maps;
 
 use App\Models\Route;
+use App\Models\RouteStage;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -30,21 +31,10 @@ final class RouteMap
 
     public static function features(Route $trail): array
     {
-        $features = [];
         $segments = ($xml = $trail->gpx?->contents()) ? TrackGeometry::fromGpx($xml) : [];
+        $features = $segments ? self::track($segments, $trail->tr('start_point'), $trail->tr('end_point')) : [];
 
-        if ($segments) {
-            $features[] = self::feature(count($segments) === 1
-                ? ['type' => 'LineString', 'coordinates' => $segments[0]]
-                : ['type' => 'MultiLineString', 'coordinates' => $segments], ['kind' => 'track']);
-            $first = $segments[0][0];
-            $lastSegment = $segments[array_key_last($segments)];
-            $last = $lastSegment[array_key_last($lastSegment)];
-            $features[] = self::point($first, 'start', __('maps.start'), $trail->tr('start_point'));
-            if (hypot($last[0] - $first[0], $last[1] - $first[1]) > 0.0004) {
-                $features[] = self::point($last, 'end', __('maps.end'), $trail->tr('end_point'));
-            }
-        } elseif ($trail->start_lat !== null && $trail->start_lng !== null) {
+        if (! $segments && $trail->start_lat !== null && $trail->start_lng !== null) {
             $features[] = self::point([(float) $trail->start_lng, (float) $trail->start_lat], 'start', __('maps.start'), $trail->tr('start_point'));
         }
 
@@ -65,6 +55,47 @@ final class RouteMap
         }
 
         return $features;
+    }
+
+    /**
+     * One stage: its track and start/finish on top of the whole route ("context", drawn faintly).
+     *
+     * @return array{features: list<array>, profile: list<array>}
+     */
+    public static function stage(Route $trail, RouteStage $stage, string $xml): array
+    {
+        $segments = TrackGeometry::fromGpx($xml);
+        if (! $segments) {
+            return ['features' => [], 'profile' => []];
+        }
+        $features = self::track($segments, $stage->tr('start'), $stage->tr('finish'));
+        if (($full = $trail->gpx?->contents()) && ($route = TrackGeometry::fromGpx($full))) {
+            array_unshift($features, self::line($route, 'context'));
+        }
+
+        return ['features' => $features, 'profile' => TrackGeometry::profile($xml)];
+    }
+
+    /** Track line plus start/finish points (no finish on loops). */
+    private static function track(array $segments, ?string $startText, ?string $endText): array
+    {
+        $first = $segments[0][0];
+        $lastSegment = $segments[array_key_last($segments)];
+        $last = $lastSegment[array_key_last($lastSegment)];
+
+        $features = [self::line($segments, 'track'), self::point($first, 'start', __('maps.start'), $startText)];
+        if (hypot($last[0] - $first[0], $last[1] - $first[1]) > 0.0004) {
+            $features[] = self::point($last, 'end', __('maps.end'), $endText);
+        }
+
+        return $features;
+    }
+
+    private static function line(array $segments, string $kind): array
+    {
+        return self::feature(count($segments) === 1
+            ? ['type' => 'LineString', 'coordinates' => $segments[0]]
+            : ['type' => 'MultiLineString', 'coordinates' => $segments], ['kind' => $kind]);
     }
 
     private static function point(array $coordinates, string $kind, string $title, ?string $text = null, bool $label = true): array

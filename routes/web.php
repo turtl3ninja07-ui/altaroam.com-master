@@ -31,6 +31,7 @@ use Illuminate\Support\Facades\Route;
 
 // GPX files uploaded per multi-day stage (dashboard)
 Route::get('gpx/stages/{token}.gpx', [GpxController::class, 'stage'])->where('token', '[a-z0-9]{40}')->name('gpx.stage');
+Route::get('gpx/stages/{token}/map.json', [GpxController::class, 'stageMap'])->where('token', '[a-z0-9]{40}')->middleware('throttle:120,1')->name('gpx.stage.map');
 
 /*
 | Public pages are registered once per locale. Greek (default) keeps the legacy

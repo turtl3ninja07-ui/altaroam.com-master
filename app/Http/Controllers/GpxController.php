@@ -6,6 +6,8 @@ use App\Models\Route;
 use App\Models\RouteGpxFile;
 use App\Models\RouteStage;
 use App\Support\Dashboard\Uploads;
+use App\Support\Maps\RouteMap;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\HeaderUtils;
@@ -105,17 +107,37 @@ class GpxController extends Controller
     /** GPX uploaded for one stage: available when a route the visitor may see uses it. */
     public function stage(Request $request, string $token): Response
     {
-        $stages = RouteStage::query()->where('gpx_url', 'like', "%/gpx/stages/{$token}.gpx")->get();
-        $routes = Route::query()->whereIn('id', $stages->pluck('route_id'))->get()->keyBy('id');
-        $stage = $stages->first(fn (RouteStage $s) => ($route = $routes->get($s->route_id)) && $this->canAccess($request, $route));
-        $body = $stage ? Storage::disk('local')->get(Uploads::stageGpxPath($token)) : null;
+        [$stage, $route, $body] = $this->stageFile($request, $token);
         if ($body === null) {
             return $this->unavailable(404, 'GPX file not found.');
         }
 
-        $name = rawurldecode($routes->get($stage->route_id)->slug).'-stage-'.($stage->day ?: $stage->position + 1).'.gpx';
+        $name = rawurldecode($route->slug).'-stage-'.($stage->day ?: $stage->position + 1).'.gpx';
 
         return $this->send($body, $name, true, ['Cache-Control' => 'no-cache, must-revalidate, max-age=0, no-store, private']);
+    }
+
+    /** GeoJSON of one stage for the map that opens inside its card. Same access rules as the file. */
+    public function stageMap(Request $request, string $token): JsonResponse
+    {
+        [$stage, $route, $body] = $this->stageFile($request, $token);
+        abort_if($body === null, 404);
+        $data = RouteMap::stage($route, $stage, $body);
+
+        return response()->json(['type' => 'FeatureCollection', 'features' => $data['features'], 'profile' => $data['profile']])
+            ->header('Cache-Control', $route->status === 'published' ? 'public, max-age=300' : 'private, no-store');
+    }
+
+    /** @return array{0: ?RouteStage, 1: ?Route, 2: ?string} the stage, its route and the GPX body the visitor may see */
+    private function stageFile(Request $request, string $token): array
+    {
+        $stages = RouteStage::query()->where('gpx_url', 'like', "%/gpx/stages/{$token}.gpx")->get();
+        $routes = Route::query()->whereIn('id', $stages->pluck('route_id'))->get()->keyBy('id');
+        $stage = $stages->first(fn (RouteStage $s) => ($route = $routes->get($s->route_id)) && $this->canAccess($request, $route));
+
+        return $stage
+            ? [$stage, $routes->get($stage->route_id), Storage::disk('local')->get(Uploads::stageGpxPath($token))]
+            : [null, null, null];
     }
 
     /** A bare file name: no directories, traversal, control characters or odd extensions. */

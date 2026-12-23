@@ -43,6 +43,18 @@ document.addEventListener('alpine:init', () => {
         },
     }));
 
+    /** Multi-day stages: one stage map open at a time, without moving the page under the visitor. */
+    window.Alpine.data('stageMaps', () => ({
+        open: null,
+
+        toggle(stage, button) {
+            const top = button.getBoundingClientRect().top;
+            this.open = this.open === stage ? null : stage;
+            // Closing a map higher up pulls the page: keep the pressed button where it was
+            this.$nextTick(() => window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: 'instant' }));
+        },
+    }));
+
     /** Single route: nav scroll-spy, lightbox over the gallery images, copy-link button. */
     window.Alpine.data('singleRoute', (config) => ({
         images: config.images || [],
