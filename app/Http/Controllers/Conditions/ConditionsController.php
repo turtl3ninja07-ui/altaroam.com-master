@@ -24,11 +24,16 @@ class ConditionsController extends Controller
 
     public function route(Request $request, Route $trail): JsonResponse|Response
     {
-        abort_unless($trail->status === 'published', 404);
+        $published = $trail->status === 'published';
+        $user = $request->user();
+        abort_unless($published || ($user && ($user->id === $trail->user_id || $user->canModerate())), 404);
 
         $point = RoutePoints::for($trail)[$request->query('at') === 'summit' ? 'summit' : 'start'];
 
-        return $this->respond($point['lat'] ?? null, $point['lng'] ?? null, $point['ele'] ?? null);
+        $response = $this->respond($point['lat'] ?? null, $point['lng'] ?? null, $point['ele'] ?? null);
+
+        // Only the author and moderators see an unpublished route: keep it out of shared caches
+        return $published ? $response : $response->header('Cache-Control', 'private, no-store');
     }
 
     public function refuge(Refuge $refuge): JsonResponse|Response
