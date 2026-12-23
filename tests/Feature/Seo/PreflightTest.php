@@ -21,7 +21,7 @@ it('reports failures in the testing environment and exits non-zero', function ()
         ->and($checks['llms.txt']['status'])->toBe('pass')
         ->and($checks['llms-full.txt']['status'])->toBe('pass')
         ->and($checks['Public pages 200']['status'])->toBe('pass')
-        ->and($checks)->toHaveKeys(['APP_DEBUG', 'APP_URL https', 'Site gate off', 'CONTACT_EMAIL', 'Storage link', 'Redirects', 'GPX files', 'PWA in public/app']);
+        ->and($checks)->toHaveKeys(['APP_DEBUG', 'APP_URL https', 'Site gate off', 'CONTACT_EMAIL', 'Storage link', 'Redirects', 'GPX files', 'Old PWA removed from public/app']);
 });
 
 it('prints a table without --json', function () {

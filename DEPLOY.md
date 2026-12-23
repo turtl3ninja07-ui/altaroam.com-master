@@ -26,7 +26,7 @@ php artisan migrate --force
 php artisan storage:link          # uploads are served from /storage/uploads
 ```
 
-Copy the PWA package from the WordPress docroot (`public_html/app/`) to `public/app/`; the mobile-entry overlay and manifest point to `/app/`.
+The old PWA (`public_html/app/` on WordPress) is retired: do **not** copy it to `public/app/`. `/app` redirects to the homepage and `/app/sw.js` removes the old service worker from phones that installed it (`routes/legacy.php`).
 
 ## Content cut-over
 

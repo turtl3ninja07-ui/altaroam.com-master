@@ -261,9 +261,9 @@ class Preflight extends Command
 
     private function pwa(): void
     {
-        $dir = public_path('app');
-        $ok = is_dir($dir) && (file_exists("{$dir}/index.html") || file_exists("{$dir}/index.php"));
-        $this->result($ok, 'PWA in public/app', $ok ? $dir : "{$dir} missing (or no index.html)");
+        // The old PWA is retired: its files would hide the /app redirect and its closing service worker (routes/legacy.php)
+        $gone = ! is_dir(public_path('app'));
+        $this->result($gone, 'Old PWA removed from public/app', $gone ? '/app redirects to the homepage' : public_path('app').' still exists: move it away');
     }
 
     // ---- helpers ------------------------------------------------------------

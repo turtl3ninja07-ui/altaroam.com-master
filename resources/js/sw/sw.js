@@ -9,7 +9,7 @@
  *  - Navigations: network first; offline → the saved page, else the cached /offline page.
  *  - Map tiles, glyphs, sprites, built assets, uploads: from a saved route's cache when present
  *    (cache first), otherwise straight from the network. Nothing is cached implicitly.
- *  - The PWA under /app/ (its own service worker), admin, dashboards and all APIs are never touched.
+ *  - The retired PWA path /app/ (its closing service worker), admin, dashboards and all APIs are never touched.
  */
 /* global SW_VERSION, CACHE_PREFIX */
 const SHELL_CACHE = `${CACHE_PREFIX}shell:${SW_VERSION}`;

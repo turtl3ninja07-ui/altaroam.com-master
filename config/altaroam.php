@@ -72,9 +72,6 @@ return [
     'favicon_192' => 'images/site/cropped-icon-192x192.png',
     'apple_touch_icon' => 'images/site/cropped-icon-180x180.png',
 
-    // PWA install entry (legacy altaroam-mobile-entry)
-    'app_url' => env('ALTAROAM_APP_URL', 'https://altaroam.com/app/'),
-
     // /embed/* widgets (third-party iframes): bypass the site gate and allow framing by any origin.
     // Set to false to keep embeds behind the gate on staging.
     'embeds_public' => (bool) env('ALTAROAM_EMBEDS_PUBLIC', true),
@@ -113,11 +110,11 @@ return [
     ],
 
     'pwa_manifest' => [
-        'id' => '/app/',
+        'id' => '/app/', // the id of the old /app/ PWA, so phones that installed it move to the new start_url
         'name' => 'AltaRoam',
         'short_name' => 'AltaRoam',
         'description' => 'Οι διαδρομές της Ελλάδας στο κινητό σου.',
-        'start_url' => '/app/?source=pwa',
+        'start_url' => '/?source=pwa',
         'scope' => '/',
         'display' => 'standalone',
         'display_override' => ['standalone', 'minimal-ui'],
@@ -126,10 +123,10 @@ return [
         'orientation' => 'portrait-primary',
         'prefer_related_applications' => false,
         'icons' => [
-            ['src' => '/app/icons/icon-192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any'],
-            ['src' => '/app/icons/icon-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any'],
-            ['src' => '/app/icons/icon-maskable-192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'maskable'],
-            ['src' => '/app/icons/icon-maskable-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'maskable'],
+            ['src' => '/images/site/pwa/icon-192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any'],
+            ['src' => '/images/site/pwa/icon-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any'],
+            ['src' => '/images/site/pwa/icon-maskable-192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'maskable'],
+            ['src' => '/images/site/pwa/icon-maskable-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'maskable'],
         ],
     ],
 ];

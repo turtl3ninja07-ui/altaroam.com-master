@@ -271,8 +271,4 @@
         @endphp
         <link rel="preload" as="image" href="{{ $heroUrl }}" fetchpriority="high">
     </x-slot:head>
-
-    <x-slot:after>
-        <x-site.home.mobile-entry />
-    </x-slot:after>
 </x-layouts.site>
