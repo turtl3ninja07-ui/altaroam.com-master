@@ -123,6 +123,21 @@ it('renders the conditions card only for routes with coordinates', function () {
     Http::assertNothingSent();
 });
 
+it('shows the weather of an unpublished route to its author and to moderators only', function () {
+    Http::fake(['api.open-meteo.com/*' => Http::response(openMeteoSample())]);
+    $this->andros->forceFill(['status' => 'draft'])->save();
+    $url = '/conditions/route/andros-route-100-km';
+
+    $this->getJson($url)->assertNotFound();
+    $this->actingAs(User::factory()->create(['role' => 'member']))->getJson($url)->assertNotFound();
+
+    foreach ([$this->author, User::factory()->create(['role' => 'editor'])] as $user) {
+        $response = $this->actingAs($user)->getJson($url)->assertOk()->assertJsonPath('current.temp', 7);
+        expect($response->headers->get('Cache-Control'))->toContain('no-store')->not->toContain('public');
+        $this->get('/routes/andros-route-100-km')->assertOk()->assertSee('ar-cond--route', false);
+    }
+});
+
 it('404s for unpublished routes', function () {
     Route::create(['title' => 'Draft', 'slug' => 'draft-route', 'status' => 'pending', 'start_lat' => 38.1, 'start_lng' => 22.1]);
 

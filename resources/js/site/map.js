@@ -12,7 +12,6 @@
  */
 const STYLE = 'https://tiles.openfreemap.org/styles/liberty';
 const desktop = () => !window.matchMedia('(max-width: 1023px)').matches;
-const camera = () => (desktop() ? { pitch: 45, bearing: -10 } : { pitch: 0, bearing: 0 });
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Free global elevation tiles (Mapzen Terrarium on AWS Open Data) for hillshade + 3D terrain
@@ -25,7 +24,23 @@ const DEM = {
     attribution: '<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Terrain: Mapzen / AWS</a>',
 };
 
-const COLORS = { track: '#ff6b00', casing: '#0b1d2a', start: '#22c55e', end: '#ef4444', water: '#0ea5e9', poi: '#0b1d2a', refuge: '#ff6b00', me: '#7c3aed' };
+// Classic OpenStreetMap look (config.osm, stage maps): plain raster tiles, flat camera, no terrain
+const OSM_STYLE = {
+    version: 8,
+    glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+    sources: {
+        osm: {
+            type: 'raster',
+            tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+            tileSize: 256,
+            maxzoom: 19,
+            attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+        },
+    },
+    layers: [{ id: 'osm', type: 'raster', source: 'osm' }],
+};
+
+const COLORS = { track: '#ff6b00', casing: '#0b1d2a', context: '#44525e', start: '#22c55e', end: '#ef4444', water: '#0ea5e9', poi: '#0b1d2a', refuge: '#ff6b00', me: '#7c3aed' };
 
 export default (config = {}) => {
     // The MapLibre instance must stay out of Alpine's reactive proxy (it breaks MapLibre internals)
@@ -37,6 +52,18 @@ export default (config = {}) => {
 
     // Latest data handed to reload() while the map was still being created
     let latest = null;
+
+    let observer = null;
+
+    let destroyed = false;
+
+    const camera = () => (desktop() && !config.osm ? { pitch: 45, bearing: -10 } : { pitch: 0, bearing: 0 });
+
+    // Stage maps are narrow: keep the track clear of the buttons on the right
+    const padding = () => {
+        const edge = desktop() ? 56 : 28;
+        return config.osm ? { top: edge, bottom: edge, left: edge, right: edge + 40 } : edge;
+    };
 
     return {
         failed: false,
@@ -57,13 +84,21 @@ export default (config = {}) => {
                     if (e.detail?.id === config.id) this.reload(e.detail);
                 });
             }
-            const observer = new IntersectionObserver((entries) => {
+            observer = new IntersectionObserver((entries) => {
                 if (entries.some((e) => e.isIntersecting)) {
                     observer.disconnect();
                     if (!map && !this.loading) this.load();
                 }
             }, { rootMargin: '200px' });
             observer.observe(this.$el);
+        },
+
+        /** Alpine calls this when the element goes away (stage maps): free the WebGL context. */
+        destroy() {
+            destroyed = true;
+            observer?.disconnect();
+            map?.remove();
+            map = null;
         },
 
         async load(preloaded = null) {
@@ -80,6 +115,7 @@ export default (config = {}) => {
                     maplibregl.setWorkerUrl(worker.default);
                 }
                 const data = preloaded || (config.url ? await (await fetch(config.url, { headers: { Accept: 'application/json' } })).json() : this.markersToGeojson(config.markers || []));
+                if (destroyed) return; // closed while loading
                 this.buildChart(data.profile || []);
                 if (!data.features?.length && !config.center) {
                     this.failed = true;
@@ -89,22 +125,23 @@ export default (config = {}) => {
                 lib = maplibregl;
 
                 const bounds = new maplibregl.LngLatBounds();
-                data.features.forEach((f) => this.coordinates(f).forEach((c) => bounds.extend(c)));
+                // The faint whole-route line ("context") must not zoom the map out
+                data.features.filter((f) => f.properties?.kind !== 'context').forEach((f) => this.coordinates(f).forEach((c) => bounds.extend(c)));
                 const empty = !data.features.length;
                 const single = !empty && data.features.length === 1 && data.features[0].geometry.type === 'Point';
 
                 map = new maplibregl.Map({
                     container: this.$refs.canvas,
-                    style: STYLE,
+                    style: config.osm ? OSM_STYLE : STYLE,
                     ...camera(),
                     ...(empty ? { center: [config.center.lng, config.center.lat], zoom: config.center.zoom ?? 6 }
-                        : single ? { center: bounds.getCenter(), zoom: config.zoom ?? 13 } : { bounds, fitBoundsOptions: { padding: desktop() ? 56 : 28, ...camera() } }),
+                        : single ? { center: bounds.getCenter(), zoom: config.zoom ?? 13 } : { bounds, fitBoundsOptions: { padding: padding(), ...camera() } }),
                     attributionControl: { compact: true },
                     cooperativeGestures: true,
                 });
                 // Compass shows the heading (click = back to north); orbit slowly circles the route
                 map.addControl(new maplibregl.NavigationControl({ showCompass: true, visualizePitch: true }), 'bottom-right');
-                if (!reducedMotion) {
+                if (!reducedMotion && !config.osm) {
                     map.addControl(this.orbitControl(config.labels?.rotate || 'Rotate'), 'bottom-right');
                 }
                 map.addControl(new maplibregl.GeolocateControl({ trackUserLocation: false }), 'bottom-right');
@@ -123,7 +160,7 @@ export default (config = {}) => {
                         map.getCanvas().style.cursor = 'crosshair';
                     }
                     if (!single && !empty) {
-                        map.fitBounds(bounds, { padding: desktop() ? 56 : 28, ...camera(), duration: 0 });
+                        map.fitBounds(bounds, { padding: padding(), ...camera(), duration: 0 });
                     }
                 });
             } catch (e) {
@@ -150,15 +187,17 @@ export default (config = {}) => {
                 map.easeTo({ center: coords[0], zoom: Math.max(map.getZoom(), config.zoom ?? 11) });
             } else if (coords.length > 1) {
                 const bounds = coords.reduce((b, c) => b.extend(c), new lib.LngLatBounds(coords[0], coords[0]));
-                map.fitBounds(bounds, { padding: desktop() ? 56 : 28, ...camera(), maxZoom: 14 });
+                map.fitBounds(bounds, { padding: padding(), ...camera(), maxZoom: 14 });
             }
         },
 
         addLayers(maplibregl, data) {
-            this.addTerrain();
+            if (!config.osm) this.addTerrain();
             marker = new maplibregl.Marker({ element: Object.assign(document.createElement('div'), { className: 'ar-map-hover-dot' }) });
             map.addSource('ar', { type: 'geojson', data });
 
+            map.addLayer({ id: 'ar-context', type: 'line', source: 'ar', filter: ['==', ['get', 'kind'], 'context'],
+                layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': COLORS.context, 'line-width': 4, 'line-opacity': 0.75 } });
             map.addLayer({ id: 'ar-track-casing', type: 'line', source: 'ar', filter: ['==', ['get', 'kind'], 'track'],
                 layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': COLORS.casing, 'line-width': 7, 'line-opacity': 0.55 } });
             map.addLayer({ id: 'ar-track', type: 'line', source: 'ar', filter: ['==', ['get', 'kind'], 'track'],

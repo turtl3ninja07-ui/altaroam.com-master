@@ -95,6 +95,12 @@ class Uploads
         return ['token' => $token, 'stats' => $stats];
     }
 
+    /** Token of a stage GPX uploaded here; null for external links. */
+    public static function stageGpxToken(?string $url): ?string
+    {
+        return preg_match('#/gpx/stages/([a-z0-9]{40})\.gpx$#', (string) $url, $m) ? $m[1] : null;
+    }
+
     public static function stageGpxPath(string $token): string
     {
         return "stage-gpx/{$token}.gpx";

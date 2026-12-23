@@ -1,6 +1,7 @@
 {{-- Live weather at the route start and at its highest point (App\Services\Weather\RoutePoints, Open-Meteo) --}}
 @php
-    $condRoutePoints = $trail->status === 'published' && \Illuminate\Support\Facades\Route::has('conditions.route')
+    // Previews of unpublished routes get the card too; the page and the endpoint both check who may see them
+    $condRoutePoints = \Illuminate\Support\Facades\Route::has('conditions.route')
         ? \App\Services\Weather\RoutePoints::for($trail)
         : ['start' => null, 'summit' => null];
     $condPoints = [];

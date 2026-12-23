@@ -12,7 +12,7 @@
         <div class="ar-md-public-count"><strong>{{ $stageCount }}</strong><span>{{ __('routes.md_stages') }}</span></div>
     </div>
 
-    <div class="ar-md-public-list">
+    <div class="ar-md-public-list" x-data="stageMaps">
         @foreach ($stages as $i => $stage)
             @php
                 $day = max(1, (int) ($stage->day ?: $i + 1));
@@ -24,6 +24,7 @@
                 $internal = $linked ? lroute('routes.show', $linked) : null;
                 $link = $internal ?: \App\Support\RoutePresenter::externalUrl($stage->source_url);
                 $gpx = \App\Support\RoutePresenter::externalUrl($stage->gpx_url);
+                $mapToken = $gpx ? \App\Support\Dashboard\Uploads::stageGpxToken($gpx) : null;
                 $difficultyLabel = $stage->difficulty ? (__('routes.stage_difficulty')[$stage->difficulty] ?? null) : null;
                 $distance = $stage->distance_km ? rtrim(rtrim(number_format($stage->distance_km, 1, ',', ''), '0'), ',') : null;
             @endphp
@@ -66,7 +67,19 @@
                             @if ($gpx)
                                 <a class="is-gpx" href="{{ $gpx }}" target="_blank" rel="noopener" download>{{ __('routes.md_stage_gpx') }}</a>
                             @endif
+                            @if ($mapToken)
+                                <button type="button" class="is-map" aria-controls="stage-map-{{ $stage->id }}" :aria-expanded="(open === {{ $stage->id }}).toString()"
+                                        @click="toggle({{ $stage->id }}, $el)"
+                                        x-text="open === {{ $stage->id }} ? @js(__('routes.md_map_close')) : @js(__('routes.md_map_open'))">{{ __('routes.md_map_open') }}</button>
+                            @endif
                         </div>
+                        @if ($mapToken)
+                            <div id="stage-map-{{ $stage->id }}" class="ar-md-public-map">
+                                <template x-if="open === {{ $stage->id }}">
+                                    <x-site.map :url="route('gpx.stage.map', $mapToken)" height="380px" osm :profile="false" :label="__('routes.md_map_label', ['stage' => $stageTitle ?: trim($start.' → '.$finish)])" />
+                                </template>
+                            </div>
+                        @endif
                     @endif
                 </div>
             </article>

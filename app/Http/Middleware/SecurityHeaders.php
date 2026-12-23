@@ -20,9 +20,9 @@ use Symfony\Component\HttpFoundation\Response;
 class SecurityHeaders
 {
     /** Third-party origins the pages load from (MapLibre tiles/terrain, analytics, embeds). */
-    public const CONNECT = ['https://tiles.openfreemap.org', 'https://s3.amazonaws.com', 'https://detabunseki.com'];
+    public const CONNECT = ['https://tiles.openfreemap.org', 'https://s3.amazonaws.com', 'https://detabunseki.com', 'https://tile.openstreetmap.org'];
 
-    public const SCRIPTS = ['https://detabunseki.com'];
+    public const SCRIPTS = ['https://detabunseki.com', 'https://tile.openstreetmap.org'];
 
     public const FRAMES = ['https://www.wikiloc.com', 'https://www.youtube.com', 'https://www.youtube-nocookie.com'];
 
