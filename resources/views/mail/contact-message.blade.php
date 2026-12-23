@@ -1,7 +1,13 @@
-Νέο μήνυμα από τη φόρμα επικοινωνίας του altaroam.com
+<x-mail::message>
+# Νέο μήνυμα από τη φόρμα επικοινωνίας
 
-Όνομα: {{ $contact->name }}
-Email: {{ $contact->email }}
-Θέμα: {{ $contact->subject ?: '—' }}
+**Όνομα:** {{ $literal($contact->name) }}<br>
+**Email:** {{ $literal($contact->email) }}<br>
+**Θέμα:** {{ $literal($contact->subject ?: '—') }}
 
-{{ $contact->message }}
+<x-mail::panel>
+{{ $literal($contact->message) }}
+</x-mail::panel>
+
+Απάντησε σε αυτό το email για να γράψεις απευθείας στον αποστολέα.
+</x-mail::message>

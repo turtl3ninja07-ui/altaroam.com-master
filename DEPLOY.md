@@ -11,6 +11,7 @@ Beyond the usual Laravel settings (`APP_KEY`, `APP_URL=https://altaroam.com`, `D
 | `MOBILE_SITE_URL=https://altaroam.com` | Host used inside mobile API payloads (the PWA hard-codes it) |
 | `MOBILE_AUTO_SNAPSHOT=true` | Rebuild the PWA snapshot files when content is saved |
 | `CONTACT_EMAIL` | Contact-form notifications (messages are always stored in the DB) |
+| `CONTACT_FROM` | Sender of those notifications (default `forma@altaroam.com`; its domain must be authenticated in Brevo) |
 | `OPENAI_API_KEY` / `GEMINI_API_KEY` (+ `_MODEL`, `AI_PROVIDER`) | AI builders in /admin; optional |
 | `LEGACY_DB_*`, `LEGACY_UPLOADS_PATH` | Only needed when running the importer |
 
