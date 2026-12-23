@@ -75,6 +75,32 @@ class Uploads
     }
 
     /**
+     * Store the GPX of one stage. Kept on the private disk and served by
+     * GpxController::stage(), so the GPX of an unpublished route is not public.
+     *
+     * @return array{token: string, stats: array}|null null when the file is not a valid GPX
+     */
+    public static function storeStageGpx(UploadedFile $file): ?array
+    {
+        $body = (string) file_get_contents($file->getRealPath());
+        $stats = GpxParser::parse($body);
+        if ($stats === null) {
+            return null;
+        }
+        $token = Str::lower(Str::random(40));
+        if (! Storage::disk('local')->put(self::stageGpxPath($token), $body)) {
+            throw new RuntimeException('upload_failed');
+        }
+
+        return ['token' => $token, 'stats' => $stats];
+    }
+
+    public static function stageGpxPath(string $token): string
+    {
+        return "stage-gpx/{$token}.gpx";
+    }
+
+    /**
      * storeGpx() for GPX XML that is not an upload (`altaroam:attach-gpx`).
      *
      * @return array|null the parsed stats, or null when the body is not a valid GPX

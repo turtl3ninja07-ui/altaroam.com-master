@@ -11,6 +11,7 @@ use App\Http\Controllers\Discovery\RegionController;
 use App\Http\Controllers\Discovery\TripController;
 use App\Http\Controllers\EcosystemController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\GpxController;
 use App\Http\Controllers\GuideController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LegacyController;
@@ -27,6 +28,9 @@ use App\Http\Controllers\Safety\HikePlanController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SiteGateController;
 use Illuminate\Support\Facades\Route;
+
+// GPX files uploaded per multi-day stage (dashboard)
+Route::get('gpx/stages/{token}.gpx', [GpxController::class, 'stage'])->where('token', '[a-z0-9]{40}')->name('gpx.stage');
 
 /*
 | Public pages are registered once per locale. Greek (default) keeps the legacy

@@ -152,6 +152,7 @@ return [
         'untitled' => 'Νέο στάδιο', 'day' => 'Ημέρα', 'title' => 'Τίτλος σταδίου', 'start' => 'Αφετηρία', 'finish' => 'Τερματισμός',
         'distance' => 'Απόσταση (km)', 'ascent' => 'Ανάβαση (m)', 'linked_route' => 'Συνδεδεμένη διαδρομή',
         'gpx_url' => 'GPX σταδίου (URL)', 'source_url' => 'Πηγή (URL)', 'description' => 'Περιγραφή σταδίου', 'add' => 'Προσθήκη σταδίου',
+        'gpx_upload' => 'Ανέβασμα GPX', 'gpx_replace' => 'Αλλαγή GPX', 'gpx_help' => 'Αρχείο .gpx έως 5 MB, μόνο για αυτό το στάδιο.',
         'verification' => 'Επαλήθευση', 'verification_reason' => 'Σημείωση επαλήθευσης', 'managed_by' => 'Διαχείριση από', 'evidence_url' => 'Τεκμήριο (URL)',
         'verification_options' => ['verified' => 'Επαληθευμένο', 'partial' => 'Μερικώς', 'unverified' => 'Μη επαληθευμένο', 'needs_review' => 'Χρειάζεται έλεγχο'],
     ],

@@ -24,9 +24,11 @@
         'maxGallery' => RouteForm::MAX_GALLERY,
         'autosaveUrl' => route('dashboard.routes.autosave'),
         'mediaUrl' => route('dashboard.media.store'),
+        'stageGpxUrl' => route('dashboard.stage-gpx.store'),
         'wikilocUrl' => route('dashboard.import.wikiloc'),
         'messages' => [
             'imageError' => __('dashboard.errors.image_invalid'),
+            'gpxError' => __('dashboard.errors.gpx_invalid'),
             'wikiLoading' => __('dashboard.wikiloc.loading'),
             'wikiError' => __('dashboard.wikiloc.errors.description_not_found'),
         ],

@@ -46,7 +46,14 @@
                         </select>
                     </div>
                     <div><label>{{ __('dashboard.stages.linked_route') }}</label><input type="number" min="1" :name="`stages[${i}][linked_route_id]`" x-model="stage.linked_route_id" placeholder="ID"></div>
-                    <div class="ar-span-2"><label>{{ __('dashboard.stages.gpx_url') }}</label><input type="url" :name="`stages[${i}][gpx_url]`" x-model="stage.gpx_url" placeholder="https://..."></div>
+                    <div class="ar-span-2"><label>{{ __('dashboard.stages.gpx_url') }}</label><input type="url" :name="`stages[${i}][gpx_url]`" x-model="stage.gpx_url" placeholder="https://...">
+                        <label class="ar-stage-gpx-btn" :class="{ 'is-busy': stage.gpxUploading }">
+                            <input type="file" accept=".gpx,application/gpx+xml" class="sr-only" :disabled="!!stage.gpxUploading" @change="uploadStageGpx(stage, $event)">
+                            <span x-show="!stage.gpxUploading" x-text="stage.gpx_url ? @js(__('dashboard.stages.gpx_replace')) : @js(__('dashboard.stages.gpx_upload'))"></span>
+                            <span x-show="stage.gpxUploading" x-cloak>{{ __('dashboard.form.uploading') }}</span>
+                        </label>
+                        <small class="ar-help" :class="{ 'is-error': stage.gpxError }" role="status" x-text="stage.gpxError || @js(__('dashboard.stages.gpx_help'))"></small>
+                    </div>
                     <div class="ar-span-2"><label>{{ __('dashboard.stages.source_url') }}</label><input type="url" :name="`stages[${i}][source_url]`" x-model="stage.source_url" placeholder="https://..."></div>
                 </div>
                 <label>{{ __('dashboard.stages.description') }}</label>

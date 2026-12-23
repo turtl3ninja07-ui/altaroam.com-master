@@ -152,6 +152,7 @@ return [
         'untitled' => 'New stage', 'day' => 'Day', 'title' => 'Stage title', 'start' => 'Start', 'finish' => 'Finish',
         'distance' => 'Distance (km)', 'ascent' => 'Ascent (m)', 'linked_route' => 'Linked route',
         'gpx_url' => 'Stage GPX (URL)', 'source_url' => 'Source (URL)', 'description' => 'Stage description', 'add' => 'Add stage',
+        'gpx_upload' => 'Upload GPX', 'gpx_replace' => 'Replace GPX', 'gpx_help' => '.gpx file up to 5 MB, for this stage only.',
         'verification' => 'Verification', 'verification_reason' => 'Verification note', 'managed_by' => 'Managed by', 'evidence_url' => 'Evidence (URL)',
         'verification_options' => ['verified' => 'Verified', 'partial' => 'Partial', 'unverified' => 'Unverified', 'needs_review' => 'Needs review'],
     ],
