@@ -6,6 +6,7 @@ use App\Models\Action;
 use App\Models\Guide;
 use App\Models\Organization;
 use App\Models\Page;
+use App\Models\Redirect;
 use App\Models\Refuge;
 use App\Models\Route;
 use Illuminate\Http\RedirectResponse;
@@ -67,6 +68,15 @@ class LegacyUrls
         $query = $request->getQueryString();
 
         return redirect(route($name, $slug).($query ? '?'.$query : ''), 301);
+    }
+
+    /** Profiles whose old address contained the member's email: kept in the redirects table, never in the code */
+    public static function author(Request $request): RedirectResponse
+    {
+        $to = Redirect::where('from_path', '/author/'.$request->route()->originalParameter('user'))->value('to_path');
+        abort_if($to === null, 404);
+
+        return redirect(route((string) $request->route()->getName(), basename($to)), 301);
     }
 
     public static function forWordPressId(int $id): ?string

@@ -71,7 +71,8 @@ foreach ($paths as $locale => $p) {
             Route::get('ecosystem', [EcosystemController::class, 'index'])->name('ecosystem.index');
             Route::get('ecosystem/{organization:slug}', [EcosystemController::class, 'show'])->name('ecosystem.show')->missing($renamed);
 
-            Route::get('author/{user:slug}', PassportController::class)->name('passport');
+            Route::get('author/{user:slug}', PassportController::class)->name('passport')
+                ->missing(fn (Request $request) => LegacyUrls::author($request));
 
             Route::get('about', [PageController::class, 'about'])->name('about');
             Route::get('contact', [ContactController::class, 'show'])->name('contact');
